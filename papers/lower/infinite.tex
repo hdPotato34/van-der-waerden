@@ -1,0 +1,77 @@
+\section{All positive steps}\label{sec:all}
+
+Take the assignment from Proposition~\ref{prop:sign} and
+let $f(a)$ be its value on $W(a)$. This fixes $f$ independently
+of every length or error parameter below.
+
+\begin{proof}[Proof of Theorem~\ref{thm:infinite}]
+Suppose $A_u\le d<A_{u+1}$ and first take a length $h\le\ell_u$.
+The span is less than $\ell_u A_{u+1}<A_{u+2}$. Every boundary
+of every grid at levels $\ge u+2$ is a multiple of $A_{u+2}$.
+Thus at most one cut is needed to divide the progression into
+pieces with constant suffix at levels $\ge u+2$. This remains
+true for negative starts because the grids use the floor function.
+On pieces of length at least $\eta_u\ell_u$ the tests apply.
+All shorter pieces together contribute at most $2\eta_u\ell_u$
+in absolute value. Hence
+\[
+                  |S_h(f;a,d)|\le 3\eta_u\ell_u.
+\]
+For $k\ge\ell_u$, splitting into consecutive pieces of length
+$\ell_u$ and a remainder gives
+\begin{equation}\label{eq:inband}
+                  |S_k(f;a,d)|\le 6\eta_u k .
+\end{equation}
+
+Next let $u_0\le v\le u$, $k\ge\max\{A_v\ell_v,\ell_u\}$.
+For $A_v\le d<A_{u+1}$ apply \eqref{eq:inband} at the
+appropriate level to get $|S_k(f;a,d)|\le6\eta_v k$.
+For $1\le d<A_v$ take $m=\lceil A_v/d\rceil\le A_v$.
+Then $A_v\le md<2A_v<A_{v+1}$. Splitting the slots into
+residue classes modulo $m$ gives progressions of step $md$
+with lengths at least $\lfloor k/m\rfloor\ge\ell_v$.
+Summing \eqref{eq:inband} over the classes gives the same
+bound. We have proved
+\begin{equation}\label{eq:uniform}
+         \sup_{a\in\Z,\ 1\le d<A_{u+1}} |S_k(f;a,d)|\le6\eta_v k .
+\end{equation}
+
+Choose $u$ by $\ell_u\le k<\ell_{u+1}$. Then
+\[
+ \log_2 k=6u^8+O(u^7),\qquad
+ \log\log A_{u+1}=(8u^{12}-5u^{11})\log 2+\log\log 2 .
+\]
+For each $c<\cst$ this gives
+$\exp\exp(c(\log k)^{3/2})< A_{u+1}$ for large $k$.
+For any fixed $v\ge u_0$ the hypotheses of \eqref{eq:uniform}
+hold eventually. Letting $v$ tend to infinity proves \eqref{eq:inf}.
+Choosing $0<c<\cst$ shows that for each fixed $d>0$ the relative discrepancy
+tends uniformly to zero, so $L_f(d)$ is finite.
+
+For the inverted estimate, given $C>C_*$ choose
+$C^{-3/2}<c<\cst$. As soon as $d$ is large,
+$k\ge\exp(C(\log\log d)^{2/3})$ implies
+$d\le\exp\exp(c(\log k)^{3/2})$. The minimum such $k$ tends
+to infinity. Applying \eqref{eq:inf} proves the asserted
+discrepancy bound and then the run bound by taking $\eps=1/2$.
+\end{proof}
+
+\paragraph{Rates in the construction.}
+One may use a particular loss tending to zero in \eqref{eq:inf}.
+The calculations above give a step range through
+\[
+          \exp\exp\big(\cst(\log k)^{3/2}
+                           -C_1(\log k)^{11/8}\big)
+\]
+for a sufficiently large absolute $C_1$. Choosing the largest
+$v\le u$ with $A_v\ell_v\le k$ gives
+$v\gg(\log\log k)^{1/12}$ by the formula for $A_{v+1}$.
+In the case $v=u$ this follows directly from $k<\ell_{u+1}$.
+Thus the relative discrepancy is at most
+$\exp(-\Omega((\log\log k)^{1/12}))$. One can improve $1/12$
+to $7/12$ here by taking $\eta_v=2^{-v^7}$ throughout the
+infinite construction. Indeed the only changed comparison
+in Proposition~\ref{prop:sign} is
+$6(v+3)^8-2v^4-3v^7-1\ge 6(u+1)^8+2$ for $v=u-1,u$,
+which follows already from the term $48(u+1)^7$ in
+$6(u+2)^8-6(u+1)^8$.

@@ -1,0 +1,219 @@
+\section{Moving from one fixed description}\label{sec:propagate}
+
+Two different quantities decrease in the argument that follows.
+During a stage the explicit functions lose active variables.
+Between stages the packets left to substitute lose free axes.
+The present section explains how to make substitutions from one
+description. Section~\ref{sec:transfer} carries out a round within
+a stage, and Section~\ref{sec:finish} combines the stages.
+
+A current box has indices $x\in X=[N]^n$, physical coordinates
+$o_i+vx_i$ and $vN\le p$. The offset lists of the preceding
+section are fixed in the original field throughout all further
+restrictions. For each axis keep a finite set $C_i\subseteq\F$
+of additional values that can be fixed there. An available
+packet is specified by a free set $S$ and one choice from $C_i$
+at every $i\notin S$. Evaluate it at $x$ by using the physical
+coordinates on $S$ and the specified constants elsewhere.
+The number of packets available is $\prod_i(1+|C_i|)$.
+
+\subsection{Reaching almost all indices from each of several sets}
+
+The following elementary expansion argument gives the same
+sequence of proposals for many starting sets. Use cyclic
+translations on the indices modulo $N$ only in this argument.
+Write $\mu$ for uniform measure on $X$.
+
+\begin{lemma}\label{lem:growth}
+Let $E\subseteq X$ have complement of measure $\beta\le1/(100n)$.
+There is $\Omega\subseteq E$ of measure at least $1-8n\beta$
+with the following property. For $Q\ge1$ subsets $F_a$ of
+$\Omega$, each of relative density at least $e^{-P}$,
+$P\ge1$, and $0<\gamma\le1/4$, for each integer
+\[
+                 J\ge 100n(1+P+\log(100Q/\gamma))
+\]
+there is a sequence of $J$ coordinate translations such that outside a set of relative
+measure at most $\gamma/10$ in $\Omega$, every point can be
+reached from each $F_a$ while staying in $\Omega$. At each
+step one may apply the proposed translation or stay put.
+The choices along the path may depend on the point and $a$.
+\end{lemma}
+
+\begin{proof}
+Let $P_0(A,B)$ be the probability that a uniform point of
+$X$ lies in $A$ and after a random coordinate translation
+lies in $B$. Choose the axis and the cyclic displacement
+uniformly and independently. The form is symmetric, and
+\begin{equation}\label{eq:ambient}
+             P_0(A,X\setminus A)\ge\mu(A)(1-\mu(A))/n .
+\end{equation}
+Indeed replace the coordinates of one uniform point in order
+by those of an independent uniform point. Whenever we start
+in $A$ and end outside, one step leaves $A$. Summing these
+probabilities gives $nP_0(A,X\setminus A)$.
+
+Start with $Y=E$. While possible remove a nonempty $A\subset Y$
+with $|A|\le|Y|/2$ and $P_0(A,Y\setminus A)<\mu(A)/(8n)$.
+For $B=X\setminus Y$, including the initial complement, we have
+$P_0(B,X\setminus B)\le\beta+\mu(B)/(8n)$. The initial flux
+is at most $\beta$ and each removal increases it by at most
+$\mu(A)/(8n)$. Whenever
+$\mu(B)\le3/4$, \eqref{eq:ambient} implies $\mu(B)\le8n\beta$.
+This applies throughout, since from the latter bound the
+next removal gives total measure at most $(1+8n\beta)/2<3/4$.
+Take $\Omega$ to be the final $Y$. By symmetry the flux
+from $A\subseteq\Omega$ into $\Omega\setminus A$ is at least
+$\min(\mu(A),\mu(\Omega\setminus A))/(8n)$.
+
+For one starting set let $A$ be the current reached set,
+of relative density $\theta>0$ in $\Omega$. At a fresh
+uniform coordinate translation $h$ replace it by
+$A'=A\cup((A+h)\cap\Omega)$, of density $\theta'$.
+The translation is injective, so $\theta\le\theta'\le2\theta$,
+and
+\[
+       \E(\theta'-\theta)=P_0(A,\Omega\setminus A)/\mu(\Omega)
+                          \ge \theta(1-\theta)/(8n).
+\]
+It follows that
+\[
+   \frac{1-\theta}{\theta}-
+           \E\frac{1-\theta'}{\theta'}
+       =\E\frac{\theta'-\theta}{\theta\theta'}
+       \ge\frac1{16n}\frac{1-\theta}{\theta}.
+\]
+Iterate with independent proposals. The expected sum over
+all starting sets of the unreached fractions is at most
+$Q\exp(P-J/(16n))<\gamma/10$. Fix the proposals and take
+a union bound.
+\end{proof}
+
+\subsection{Simultaneous choices of bridges}
+
+On $E$ suppose all available packets are good, and that $Q$
+tasks have each been assigned a description at every point,
+with assignments allowed to depend on the whole point.
+For each task let $F_a\subseteq\Omega$ be a set of relative
+density at least $e^{-P}$ lying within a single description
+class. We specify these sets in Section~\ref{sec:transfer}.
+Use Lemma~\ref{lem:growth} to choose one sequence of proposals
+for all tasks. For each reached endpoint and task choose one
+path before drawing any bridges.
+
+A proposal adding $d\in[N]$ on axis $i$ has possible physical
+moves $\Delta=vd$ or $v(d-N)$, depending on wrap, as well as
+a hold. At each proposal choose
+\begin{equation}\label{eq:bridgecount}
+       b_*\ge10\log(100 Q J Q_*/\gamma)
+\end{equation}
+fresh independent uniform bridges, shared by all tasks.
+Enlarge $C_i$ by $A_i+A_i-A_i$ and by
+$\{r,-r,\Delta-r,r-\Delta\}+A_i$ for each of the two
+moves and each bridge $r$. No earlier values are removed.
+Here $Q_*$ is any prior bound such that
+\begin{equation}\label{eq:menu}
+       \prod_i(1+|C_i|+\ell^3+8J b_*\ell)\le Q_*,
+            \qquad
+       1000 Q J^2 Q_* b_*\eta\le\gamma ,
+\end{equation}
+where $C_i$ on the left is the set before these $J$ proposals.
+We verify both inequalities uniformly in Section~\ref{sec:finish}.
+
+\begin{lemma}\label{lem:paths}
+The bridges can be fixed so that outside a subset of $X$ of
+measure at most $8n\beta+\gamma$, all enlarged packets
+are good at the endpoint and the following holds in every
+task. Along the chosen path, at each moving step every packet
+available just before the step admits both directions of
+recovery using the other endpoint of that step and children
+in the enlarged sets at that step, with coefficient cost at
+most $B_0$. Different packets may use different bridges of
+the same proposal.
+\end{lemma}
+
+\begin{proof}
+Fix one path and require all available packets to remain good
+at all its at most $J+1$ vertices as the sets $C_i$ increase.
+Initially this holds. Conditional on earlier bridges and
+success so far, every newly available packet fixes one axis
+of some previously available packet. That parent is good at
+every path vertex, including vertices yet to be visited.
+Its children at core values in $A_i+A_i-A_i$ are good.
+At each vertex the other children cost failure probability
+at most $8b_*\eta$ per parent, since each of the translated
+groups in \eqref{eq:bridge} uses a uniform shift. Over the
+path this costs at most $8J(J+1)Q_*b_*\eta$.
+
+At a moving step both endpoints of the step are good for all
+previously available packets. For each of them on which
+the axis is free the chance that none of the bridges works
+is at most $0.04^{b_*}$. A further bound $JQ_*0.04^{b_*}$
+therefore suffices. Both estimates are for first failures,
+conditioning only on earlier proposals' bridges. Together
+they are bounded by $\gamma/(10Q)$ by
+\eqref{eq:bridgecount}--\eqref{eq:menu}. Average over endpoints
+and sum over the tasks. Fix bridges with total failed fraction
+at most $\gamma/10$ in $X$ among the chosen paths, counting
+each task separately. Including unreachable points and the
+complement of $\Omega$ gives the stated result.
+\end{proof}
+
+\subsection{One translated term}
+
+For a task choose a primary packet $K$ with free set $I$.
+Call the available packets with free sets strictly contained
+in $I$ its auxiliary packets. At every $x\in E$ suppose the
+following identity holds in $\F$ for the entire vector $K(x)$
+\begin{equation}\label{eq:task}
+             K(x)=F(x)+C(x)\mathcal K(x)+\xi(x).
+\end{equation}
+Here $F$ is specified by the assigned description,
+$\mathcal K$ is the column of all available auxiliary entries,
+$C(x)$ is an integer matrix with maximum absolute row sum
+$\|C(x)\|_{\rm row}\le e^L$, $L\ge2$, and the error satisfies
+$\|v\xi_j(x)/p\|\le N^{-4}$ in each component. The description
+need specify neither the coefficients on $\mathcal K$ nor
+the error. Write $\mathcal K'$ for the enlarged auxiliary column.
+
+\begin{lemma}\label{lem:substitute}
+On the retained endpoints of Lemma~\ref{lem:paths} we have
+\begin{equation}\label{eq:endpoint}
+                K(x)=P_x F(x+c)+C'_x\mathcal K'(x)+\xi'_x,
+\end{equation}
+where $F$ is from the single chosen starting class and $x+c$
+is its actual starting index, with ordinary differences.
+There are at most $3^J$ choices of $c$. The matrices are
+integral and satisfy
+\begin{equation}\label{eq:row}
+ \|P_x\|_{\rm row}\le B_0^J,\quad
+ \|C'_x\|_{\rm row}\le e^L(3B_0^2)^J,\quad
+                    \|v\xi'_{x,j}/p\|\le B_0^J N^{-4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Start with \eqref{eq:task} at the first vertex.
+At a move, express the new primary packet in terms of the
+old primary packet and children. Every child is auxiliary.
+Substitute the preceding identity for the old primary packet.
+Now express every previously occurring auxiliary packet
+\emph{backwards}, using its value at the new vertex and
+its children. These reverse substitutions are available
+because the old auxiliary packets were already in the sets
+just before the move. All new children have identical values
+at both vertices since the moving coordinate has been fixed.
+When the coordinate is already fixed the packet is unchanged.
+
+Thus the coefficient of the starting vector and its error
+are multiplied by a matrix of norm at most $B_0$, while
+a previous auxiliary row bound $A$ becomes at most
+$B_0^2 A+B_0$. This proves \eqref{eq:row} by induction and
+the triangle inequality on the circle. Only the original
+starting vector occurs with a displacement. At each proposal
+the contribution to $c$, the source index minus the endpoint
+index, is one of $0,-d,N-d$ on the chosen axis. This gives
+the count. In particular, even after a long path all auxiliary
+packets in \eqref{eq:endpoint} are evaluated at the \emph{final}
+free coordinates.
+\end{proof}

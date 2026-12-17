@@ -1,0 +1,105 @@
+Mathlib checkout fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Target VanDerWaerden, 383 source modules
+Replaying existing objects. No source compilation in this mode.
+Skipped auxiliary DEntArray: Scales.Double.Entropy.iterateConv._unsafe_rec (unsafe=false, partial=true)
+Skipped auxiliary Progression: Scales.Upper.Progression.moment._unsafe_rec (unsafe=false, partial=true)
+Skipped auxiliary DTransportReach: Scales.Double.Transport.Walk.reach._unsafe_rec (unsafe=false, partial=true)
+Skipped auxiliary DPacketGood: Scales.Double.Delete.Good._unsafe_rec (unsafe=false, partial=true)
+Skipped auxiliary DTransport: Scales.Double.Transport.offsets._unsafe_rec (unsafe=false, partial=true)
+Skipped auxiliary WeylDegree: Scales.Upper.Weyl.Leading._unsafe_rec (unsafe=false, partial=true)
+Skipped auxiliary DEntInterpolate: Scales.Double.Records.decay._unsafe_rec (unsafe=false, partial=true)
+Skipped auxiliary DEntReference: Scales.Double.Records.retained._unsafe_rec (unsafe=false, partial=true)
+Skipped auxiliary Certificate: Scales.Upper.Batch.Cert._unsafe_rec (unsafe=false, partial=true)
+Skipped auxiliary LCStar: Scales.Convolution.Carry.power._unsafe_rec (unsafe=false, partial=true)
+Skipped auxiliary Pinning.Arrangement: Pinning.Arrangement.cost._unsafe_rec (unsafe=false, partial=true)
+Skipped auxiliary LBranch: Scales.Convolution.branch._unsafe_rec (unsafe=false, partial=true)
+Skipped auxiliary LCPath: Scales.Convolution.Carry.kernels._unsafe_rec (unsafe=false, partial=true)
+Skipped auxiliary LCPath: Scales.Convolution.Carry.walk._unsafe_rec (unsafe=false, partial=true)
+Replaying 6378 safe declarations from 383 modules
+Replayed Scales.Double.Grid.predict
+Replayed Scales.Double.Grid.completion_table
+Replayed Scales.Double.Table.replace_row
+Replayed Scales.Double.Guard.extract
+Replayed Scales.Double.Records.prepare
+Replayed Scales.Double.Transport.propagate
+Replayed Scales.Double.Transfer.terminal_round
+Replayed Scales.Double.Transfer.reduce_round
+Replayed Scales.Double.Schedule.Frame.make_stage
+Replayed Scales.Double.Schedule.Parameters.Packet.stages
+Replayed Scales.Double.Schedule.Parameters.Packet.bounds
+Replayed Scales.Double.Initial.spectral
+Replayed Scales.Double.Initial.spectral_zero_cost
+Replayed Scales.Double.spectral
+Replayed Scales.Double.Order.pad_score
+Replayed Scales.Double.Order.Capped.sub
+Replayed Scales.Double.Order.score_tiny
+Replayed Scales.Double.Order.approximate
+Replayed Scales.Double.Density.interval_increment
+Replayed Scales.Double.Density.log_budget
+Replayed Scales.Double.Density.step
+Replayed Scales.Double.Density.upper
+Replayed Scales.Double.upper
+Replayed Scales.Double.density
+Replayed Scales.Double.least
+Replayed Scales.Double.interval
+Replayed Scales.Double.van_der_waerden
+Replayed Scales.Double.double_exponential
+Replayed Scales.Double.forcing_length
+Replayed Scales.Double.density_real
+Replayed Scales.Double.avoiding_card
+Replayed Scales.Double.arithmetic_progressions
+Replayed Scales.Double.VectorGrid.punctured
+Replayed Scales.Double.VectorGrid.table
+Replayed Scales.Double.Approx.common
+Replayed Scales.Double.General.dual
+Replayed Scales.Double.common_approximation
+Replayed Scales.Double.uniformity_tests
+Replayed Scales.Convolution.Hankel.support
+Replayed Scales.Convolution.Hankel.detect
+Replayed Scales.Convolution.lift_coordinate
+Replayed Scales.Convolution.multiplicity
+Replayed Scales.Convolution.radix_ordinary
+Replayed Scales.Convolution.radix_floor
+Replayed Scales.Convolution.Carry.child_rep
+Replayed Scales.Convolution.Carry.code_path
+Replayed Scales.Convolution.Carry.all_coded
+Replayed Scales.Convolution.Num.log_cost
+Replayed Scales.Convolution.Num.growth
+Replayed Scales.Convolution.Num.binary_growth
+Replayed Scales.Convolution.Num.near_budget
+Replayed Scales.Convolution.Num.all_radix_coded
+Replayed Scales.Convolution.Num.prime_colours
+Replayed Scales.Convolution.Num.all_colours
+Replayed Scales.Convolution.Num.lower_bound
+Replayed Scales.Convolution.weighted_count
+Replayed Scales.Convolution.signed_coded
+Replayed Scales.Convolution.Num.binary_cycle
+Replayed Scales.Convolution.Num.balanced_primes
+Replayed Scales.Convolution.Num.step_mult
+Replayed Scales.Convolution.Num.staircase_coded
+Replayed Scales.Convolution.signed_hierarchy
+Replayed Scales.Convolution.signed_compact
+Replayed Scales.Convolution.Trial.count_nearby
+Replayed Scales.Convolution.signed_bands
+Replayed Scales.Convolution.Num.uniform_discrepancy
+Replayed Scales.Convolution.Num.signed_grids
+Replayed Scales.Convolution.Num.one_signing
+Replayed Scales.Convolution.Num.InfiniteGood.inverse
+Replayed Scales.Convolution.Num.InfiniteGood.both
+Replayed Scales.Convolution.Num.InfiniteGood.both_fixed
+Replayed Scales.Convolution.colours
+Replayed Scales.Convolution.discrepancy_primes
+Replayed Scales.Convolution.integers
+Replayed VanDerWaerden.same_forcing
+Replayed VanDerWaerden.bounds
+Replayed VanDerWaerden.least_interval
+Replayed VanDerWaerden.largest_avoiding
+Replayed VanDerWaerden.prime_sandwich
+Replayed VanDerWaerden.two_sided
+Replayed VanDerWaerden.superexponential
+Checked 81 endpoints. Axioms in their dependencies: [Quot.sound, Classical.choice, propext]
+Audited all 6378 safe declarations. Axioms: [Quot.sound, Classical.choice, propext]
+Unsafe or partial project declarations skipped: 14
+replaying VanDerWaerden with --fresh
+PASS VanDerWaerden

@@ -1,0 +1,80 @@
+\section{Uniformity norm tests}\label{sec:dual}
+
+Theorem~\ref{thm:approx} also gives a near match, in the
+dependence on the order, to the obstruction in \cite{Triple}.
+For $s\ge2$ write
+\[
+   \|f\|_{U^s}^{2^s}
+      =\E_{x,h}\prod_{\nu\in\{0,1\}^s}
+                                  \mathcal C^{|\nu|} f(x+\nu\cdot h),
+                 \qquad \mathcal C z=\overline z .
+\]
+The right side is nonnegative by averaging in the last
+shift and $x$.
+
+\begin{corollary}\label{cor:dual}
+Let $R\ge1$ be an integer, $K\ge1$ and $0<\epsilon\le1/2$.
+Let $D_j:\F\to\mathbb C$, $1\le j\le R$, be one-bounded
+and satisfy
+\[
+              |\E f\overline{D_j}|\le K\|f\|_{U^s}
+                     \qquad(f:\F\to\mathbb C).
+\]
+For an absolute $C$ put
+\[
+             H=\big(R(2K/\epsilon)^{2^s}\big)^{(s+2)^C}.
+\]
+If $\log p\ge H$, there is a common partition of $[p]$ into
+ordinary progressions each of length at least $p^{1/H}$ and
+one-bounded functions $D_{j,*}$ constant on the parts with
+$\E|D_j-D_{j,*}|\le\epsilon$ for every $j$.
+\end{corollary}
+
+\begin{proof}
+For each $V=(\Re D_j)/K$ or $(\Im D_j)/K$ we have
+$|\E f V|\le\|f\|_{U^s}$ for real $f$. Put
+$\eta=\epsilon/(8K)$ and $B=(2/\eta)^{2^s}$.
+Choose a real one-bounded $g$ maximizing
+\[
+                   \E gV-B\|g\|_{U^s}^{2^s}/2^s .
+\]
+The gradient of $\|g\|_{U^s}^{2^s}/2^s$ for normalized
+counting measure is
+$G_g(x)=\E_h\prod_{\nu\ne0}g(x+\nu\cdot h)$.
+Indeed differentiating at any vertex gives the same
+expression by translating the base point to that vertex
+and reversing its active shifts. Taking the directional
+derivative towards $\operatorname{sign}(V-BG_g)$ gives
+\[
+     \E|V-BG_g|
+       \le\E g(V-BG_g)\le t-Bt^{2^s}\le\eta,\quad
+                                t=\|g\|_{U^s}.
+\]
+For the last inequality, $t\le1$, and if $t>\eta$ the
+negative term dominates.
+
+For all $2R$ choices of $g$ round their values in $[-1,1]$
+to precision $\eta/(2^s B)$, changing the products by at
+most $\eta/B$. At each nonzero vertex $\nu$ group the
+rounded values of all these functions. Choose one $i$
+with $\nu_i=1$ and assign the vertex to group $i$.
+The group is invariant under $(x,h)\mapsto(x+z,h-ze_i)$
+and the total log alphabet size is
+$O(R2^s\log(4\cdot 2^s B/\eta))$.
+Apply Theorem~\ref{thm:approx} to the $2R$ rounded products,
+affinely rescaling their values to $[0,1]$, at error
+$\eta/(2B)$. The length parameter there is at most $H$
+after increasing $C$, by $\log B=2^s\log(2/\eta)$.
+Undoing the rescaling and multiplying by $B$ gives error at
+most $3\eta$ per real part of the scaled target, including
+the initial approximation and rounding. Recombine and
+multiply by $K$ for error at most $6K\eta$. Projection
+onto the closed unit disc does not increase the errors.
+\end{proof}
+
+For a single test the power of $2K/\epsilon$ in this bound is
+$2^s(s+2)^C$. The lower bound $2^s/(176s)$ at error $1/1024$ in \cite{Triple}
+therefore leaves a polynomial factor in $s$. The power
+$2^s$ entered here when rescaling a cube correlation. In the
+argument for progressions the bounded table comes directly
+from the original inputs.

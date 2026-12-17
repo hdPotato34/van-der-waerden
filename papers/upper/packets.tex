@@ -1,0 +1,211 @@
+\section{Recovering lists of frequencies}\label{sec:packets}
+
+We now prove a general form of Theorem~\ref{thm:partition}. We use the word \emph{packet}
+for a list consisting of the entries at a bounded set of translates.
+The idea of using expansion to propagate recovery from a small
+set is motivated by work on two-query locally correctable codes
+\cite{BGT}. Here the entries are field elements and the relations
+used to recover them are allowed to depend on the input.
+
+\begin{theorem}\label{thm:abstract}
+Let $n\ge1$, $R,L_0\ge2$ and $0<\epsilon\le1/4$.
+Suppose lists $\Lambda(t)\subseteq\F$ for $t\in\F^n$ satisfy
+the following conditions.
+\begin{enumerate}
+\item On every coordinate line and for every pair of lists
+of $m\ge1$ nodes,
+\begin{equation}\label{eq:rank}
+           \ds\bigcup_{j,k\le m}\Lambda(t[i:v_j-u_k])
+                                     \le Rm.
+\end{equation}
+\item Outside a set of input measure at most $\epsilon/8$,
+an ordered maximal dissociated sublist at each input has
+the following description. For each position a fixed family
+of at most $e^{L_0}$ recorded functions, of size and budget
+at most $L_0$, supplies the entry at that position wherever
+present. These are records on the original field axes.
+\end{enumerate}
+For some absolute $C$ put
+\[
+                E=(2+R+L_0+1/\epsilon)^{(n+2)^C}.
+\]
+If $\log p\ge E$, for each $g:\F^n\to[-1,1]$ there is a box
+$o+v[W]^n$ with $vW\le p$, $W\ge p^{1/E}$, such that
+\[
+ \E_{x\in[W]^n}g_{v,W}(o+vx)\ge\E_t g(t)-\epsilon ,
+\]
+where $g_{v,W}$ is defined by \eqref{eq:part} using $\Lambda$
+in place of $\Gamma$.
+\end{theorem}
+
+Take $R$ integral by rounding up. On the exceptional inputs
+in the second hypothesis replace the lists by empty lists,
+and on the other inputs keep only the maximal dissociated
+sublists. Each now has at most $R$ entries, by $m=1$. In
+the next lemma write $D(t)$ for the lists after a further
+deletion. We use $\sgnspan S$ as in Section~\ref{sec:smooth}
+and write $\mathcal P_b(S)$ for integer combinations of
+elements of $S$ with sum of absolute coefficients at most $b$.
+Thus $\mathcal P_a(\mathcal P_b(S))\subseteq\mathcal P_{ab}(S)$.
+Lists may contain repetitions. For membership in spans we use
+the set of their entries.
+
+\subsection{One deletion on the original group}
+
+\begin{lemma}\label{lem:delete}
+Fix $m\ge2$. Emptying lists on an additional set of measure
+at most $2nR/m$ suffices to ensure the following property
+of the resulting lists $D$. For every $t,i$, prescribe any
+$u_1,v_1$ with $v_1-u_1=t_i$, and choose all other $u_k,v_j$
+independently and uniformly in $\F$. With probability at
+least $1/2$,
+\begin{equation}\label{eq:stable}
+          D(t)\subseteq
+         \sgnspan{\bigcup_{(j,k)\ne(1,1)}D(t[i:v_j-u_k])}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Whenever \eqref{eq:stable} fails with probability greater
+than $1/2$ for the current lists at some input, empty the
+list there and charge it to a witnessing axis. The choice of
+the two prescribed nodes with that difference is immaterial
+by translating all nodes. An empty target cannot fail, so
+the process terminates.
+
+Fix an axis and a line and consider one full grid on it.
+Mark a cell if its input is deleted on charge of this axis
+and \eqref{eq:stable} fails on this grid with that cell
+distinguished just before its deletion. Choose a frequency
+outside the stated span for each mark. The chosen frequencies
+are distinct and dissociated. A repetition or a signed relation
+would express one of them at the earliest involved deletion
+in terms of the others, still present at that time. This
+also rules out ties from repeated inputs in the grid.
+Thus there are at most $Rm$ marks. On a uniform random grid
+each of the $m^2$ cells has uniform input on the line. Conditional
+on that input its test at the time of its deletion has exactly
+the prescribed-node law, up to a permutation and translation.
+The deletion history was fixed independently of this grid.
+Hence the fraction of the line charged to the axis is at most
+$2R/m$. Average over lines and sum over axes.
+\end{proof}
+
+Set the payoff to $-1$ on both deleted sets at the outset.
+All identities below use the final lists $D$,
+even on fixed slices and outside later boxes. Padding by zeros
+uses the identically zero recorded function.
+
+\subsection{Offset lists and a single move}
+
+Let $H\ge1$ be an integer and set
+\[
+        \ell=1+2(m-1)(H+1),\qquad b=Rm^2,\qquad B_0=b^2 .
+\]
+On each axis $i$ independently take an indexed list $A_i$ of
+$\ell$ offsets. Its initial entry is zero and the others are
+independent uniform elements of $\F$. Split the latter indices
+into $H+1$ blocks of two parts of size $m-1$. For any set $S$
+of free axes define the packet
+\[
+      K_S(t)=\big(D(t+a): a_i\in A_i\ (i\in S),\
+                                    a_i=0\ (i\notin S)\big).
+\]
+Use a fixed order, padding each list with zeros, so each packet
+has at most $\rho=R\ell^n$ entries. An axis outside $S$ is
+to be held at a fixed field value. For $i\in S$ write
+$S^-=S\setminus\{i\}$ and use the following collections of
+smaller packets, viewing unions as sets of entries:
+\[
+ \begin{split}
+    B(t;z)&=\bigcup_{a\in A_i}K_{S^-}(t[i:z+a])
+                                  =K_S(t[i:z]),\\
+    C(t)&=\bigcup_{c\in A_i+A_i-A_i} K_{S^-}(t[i:c]).
+ \end{split}
+\]
+We suppress $S,i$ in $B,C$. Write $M(t;x,y)$ for
+\begin{equation}\label{eq:move}
+       K_S(t[i:x+y])\subseteq
+               \mathcal P_b\big(K_S(t[i:x])\cup B(t;y)\cup C(t)\big).
+\end{equation}
+
+\begin{lemma}\label{lem:move}
+For every fixed $S,i,t,x,y$ with $i\in S$, the probability over
+the offsets that $M(t;x,y)$ fails is at most $\ell^{|S|}2^{-H}$.
+\end{lemma}
+
+\begin{proof}
+Condition on all offsets off axis $i$. Fix a target offset
+vector on $S^-$ and the index $d$ of the target on axis $i$.
+Write $a_j$ for the offsets there and condition on $a_d$.
+For any block avoiding $d$, take the grid on this shifted line
+with column and row nodes as shown, with $j,k$ from the two
+separate parts of that block. The entry is column minus row.
+\[
+ \begin{array}{c|cc}
+       &y+a_d&a_j\\ \hline
+       -x &x+y+a_d&x+a_j\\
+       a_d-a_k&y+a_k&a_j+a_k-a_d
+ \end{array}
+\]
+All nodes other than the prescribed two are independent uniform.
+By Lemma~\ref{lem:delete} the target list at the top left is
+recoverable from the others with probability at least $1/2$.
+The lists on the right of \eqref{eq:move} include all these
+supporting lists, of total length at most $Rm^2$ for this
+grid. At least $H$ independent blocks avoid $d$. Sum the
+failure probabilities over the $\ell^{|S|}$ targets.
+\end{proof}
+
+\subsection{Good inputs and bridges}
+
+Fix $0<\eta<1$. A packet is called good at $t$ by the following
+recursion. With no free axes it is always good. Otherwise
+require, for each $i\in S$, all three conditions below, with
+$r$ uniform on $\F$ and the offset lists fixed.
+\begin{enumerate}
+\item Each of $M(t;t_i,r)$ and $M(t;t_i+r,-r)$ fails with
+probability at most $1/100$.
+\item Every packet on $S^-$ in $C(t)$ is good at its indicated
+argument.
+\item The probability that any packet on $S^-$ in $B(t;r)$ is
+not good is at most $\eta$.
+\end{enumerate}
+Goodness on $S$ uses only the offsets on $S$. For fixed $t$
+and $|S|=s$ let $\Delta_s$ bound the probability over the offsets
+of failing to be good, taking the worst choice of $S,t$.
+Then $\Delta_0=0$ and
+\begin{equation}\label{eq:good}
+ \begin{split}
+ \Delta_s&\le 200s\ell^s2^{-H}
+                       +s(\ell^3+\ell/\eta)\Delta_{s-1},\\
+ \Delta_s&\le (1000 n\ell^4/\eta)^s\,2^{-H}.
+ \end{split}
+\end{equation}
+Indeed average Lemma~\ref{lem:move} in $r$ and apply Markov
+for the first tests. For the other two, condition on $A_i$
+and, for the last test, also $r$. The children are at fixed
+arguments and their goodness uses independent remaining
+offsets. Sum over children and use Markov for the last
+requirement. The second bound follows by induction.
+
+Suppose both $t$ and $t'=t[i:t_i+\Delta]$ are good on $S$,
+with $i\in S$ and $\Delta$ arbitrary. Choose a uniform
+\emph{bridge} $r\in\F$. With probability at least $0.96$,
+each endpoint packet is contained in $\mathcal P_{B_0}$ of
+the other endpoint packet and the following children on $S^-$:
+\begin{equation}\label{eq:bridge}
+           C(t)\ \cup\
+           \bigcup_{z\in\{r,-r,\Delta-r,r-\Delta\}} B(t;z).
+\end{equation}
+For the forward direction apply \eqref{eq:move} with
+$(x,y)=(t_i,r),(t_i+r,\Delta-r)$. For the reverse direction
+use $(t_i+\Delta,r-\Delta),(t_i+r,-r)$. Each is a source
+or target test at one endpoint with a uniform parameter.
+A union bound and two substitutions prove the assertion.
+These children have the same values at both endpoints since
+the moving coordinate is now fixed. At any prescribed good
+point the children in \eqref{eq:bridge} are all good except
+with probability at most $4\eta$, by the last two conditions
+and uniformity of each $z$. When $i\notin S$ a packet with
+this axis fixed does not move at all.

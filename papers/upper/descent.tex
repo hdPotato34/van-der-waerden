@@ -1,0 +1,199 @@
+\section{Removing a shift}\label{sec:drop}
+
+The next result finds one box on which a prescribed average is
+almost preserved and the relevant frequencies are nearly constant
+at the step of the box. The box may depend on the average.
+Throughout, $o+v[W]^n$ denotes a subset of $\F^n$ with the
+coordinates reduced modulo $p$. Its points have unique indices
+in $[W]^n$ whenever $v,W$ are positive integers with $vW\le p$.
+
+\begin{theorem}[A box for the moving letters]\label{thm:partition}
+Let $0<\alpha\le1/4$, $M\ge\alpha^{-1}$, and let $\Gamma(y)$
+be as in Lemma~\ref{lem:gridrank}. There is an absolute $C_1$
+such that the following holds with $H_0=M^{(n+2)^{C_1}}$.
+If $\log p\ge H_0$, then for every $g:\F^n\to[-1,1]$
+there are $o\in\F^n$ and positive integers $v,W$ with
+$vW\le p$, $W\ge p^{1/H_0}$, and
+\begin{equation}\label{eq:part}
+ \E_{i\in[W]^n}g_{v,W}(o+vi)\ge\E_y g(y)-\alpha,
+ \qquad
+ g_{v,W}(y)=
+ \begin{cases}
+ g(y)&\text{if }\|v\xi/p\|\le W^{-2}\ \ (\xi\in\Gamma(y)),\\
+ -1&\text{otherwise}.
+ \end{cases}
+\end{equation}
+For $n=0$ both averages are over the unique empty tuple.
+\end{theorem}
+
+Sections~\ref{sec:spectra}--\ref{sec:finish} prove this result
+using the grid rank bound and the Fourier witnesses in
+Lemma~\ref{lem:smooth}. Here we deduce the common approximation
+theorem. The issue is that \eqref{eq:part} selects just one box,
+whereas we want a partition covering every root point $x$.
+We use the freedom to choose $g$ to measure the excess over the
+best payoff attainable on a partition.
+
+\subsection{Tables, weights and payoffs}
+
+Let $1\le N\le p$, $x\in[N]$ and $h\in\F^d$. A table is an
+arbitrary function of the letters
+\begin{equation}\label{eq:table}
+     \big(\phi_\nu(x+\nu\cdot h),\ \psi_\nu(\nu\cdot h)\big)_
+                      {0\ne\nu\in\{0,1\}^d}.
+\end{equation}
+The letters are maps on $\F$, each with at most $e^R$ possible
+values. Write $D(x,h)$ for the output in a finite set $Y$.
+In addition, let $w(h)\in[0,1]$ be any function of just the
+$\psi$ letters. These weights allow a restriction of the shift
+indices in a larger prime field. We shall never divide by their
+mean. Given $u:[N]\times Y\to[0,1]$, define the payoff of a
+function $a:[N]\to Y$ as $\E_x u(x,a(x))$.
+
+\begin{lemma}\label{lem:drop}
+Suppose $d\ge0$, $R\ge1$, $N\le p\le RN$, and
+\[
+ B\ge\max\{100,16(d+2),2(4(d+2))^d\},\qquad
+ M\ge16(RB^{d+1})^2,\qquad H\ge M^{(d+2)^{C_1}} .
+\]
+If $\log p\ge4M H^{d+1}$, there is an ordinary progression
+partition of $[N]$, with every part of length at least
+$p^{1/H^{d+1}}$, and a function $a:[N]\to Y$ constant on
+its parts with
+\begin{equation}\label{eq:payoff}
+ \E_{x,h}w(h)u(x,D(x,h))
+       \le (\E_h w(h))\E_x u(x,a(x))+1/R .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use induction on $d$. Since $\log N\ge\log p-\log R$,
+the whole interval is an allowable part. When $d=0$, both
+the weight and the table output are constant, so this suffices.
+For $d=n+1$ let $O$ be the maximum payoff over all the
+partitions and functions allowed in the conclusion.
+Suppose \eqref{eq:payoff} fails even at this maximum.
+Write $h=(y,t)$ with $y\in\F^n$, $t\in\F$, and put
+\[
+     g(y)=\E_{x\in[N],t\in\F}
+                w(y,t)\big(u(x,D(x,y,t))-O\big).
+\]
+We have $|g|\le1$ and $\E_y g(y)>1/R$.
+
+\paragraph{Freezing the moving letters.}
+The letters with last bit zero are independent of $t$.
+Those with last bit one are given by $A_y(x+t),B_y(-t)$ where
+\[
+ A_y(z)=(\phi_{(\nu,1)}(z+\nu\cdot y))_\nu,\qquad
+ B_y(z)=(\psi_{(\nu,1)}(-z+\nu\cdot y))_\nu .
+\]
+Their log alphabet sizes are at most $2^n R\le M$ each. At a
+fixed $x$ the pair has the conditional law $P_y(x)$ of
+Lemma~\ref{lem:smooth}, since the two uniform arguments are
+conditioned to sum to $x$. Use that lemma and
+Theorem~\ref{thm:partition} with budget $M$ and
+$\alpha=1/(16R^2)$. Thus $M\ge1/\alpha$ and there is a
+box $o+v[W]^n$ with average of $g_{v,W}$ greater than
+$1/R-\alpha$. In particular
+\[
+             \log W\ge(\log p)/H\ge4M,\qquad
+             W\ge 100e^M/\alpha .
+\]
+
+Set $V=\lfloor W/\max(2,\lceil R\rceil)\rfloor$.
+Then $W/(4R)\le V\le W/2$ and $vV\le p/R\le N$.
+Partition $[N]$ by the residues modulo $v$, splitting each
+chain into progressions $I$ with $V\le |I|<2V$.
+This has no remainders because each chain has length at least $V$.
+Choose $I$ with probability $|I|/N$, then $x,z$ independently
+uniform in $I$. Both marginals are uniform on $[N]$.
+
+On a row satisfying the phase condition in \eqref{eq:part},
+the mean $\ell^1$ error in replacing $P_y(x)$ by the
+polynomials of Lemma~\ref{lem:smooth} is at most $(p/N)\alpha$,
+and likewise at $z$. Since $x-z$ is a multiple of $v$
+of index difference less than $W$, the sum of absolute changes
+of the polynomial entries is at most
+$2\pi e^M/W$. Thus
+\[
+          \E_{I,x,z}\norm{P_y(x)-P_y(z)}_1
+                              \le 2R\alpha+2\alpha .
+\]
+Use $P_y(z)$ in place of $P_y(x)$ while retaining $x$ in $u$
+and in all stationary letters. Equivalently, with uniform $t$
+use $A_y(z+t),B_y(-t)$ for the moving pair. Call the resulting
+output $D'(x,z,y,t)$. The weight $w(y,t)$ is unchanged by this
+operation. It is computable from the stationary letters and the
+second member of the moving pair. Thus the preceding estimate
+applies to the weighted centred payoff. On every other row this
+payoff is at least $-1$. Averaging gives
+\begin{equation}\label{eq:frozen}
+ \E_{I,x,z,i,t} w(o+vi,t)\big(u(x,D'(x,z,o+vi,t))-O\big)
+   > 1/R-(2R+3)\alpha>1/(2R),
+\end{equation}
+where $i$ is uniform on $[W]^n$.
+
+\paragraph{One fewer shift.}
+Choose a prime $2dW<q<4dW$ by Bertrand's postulate.
+Fix $I,z,t$ and write $x=x_I+vj$, $j\in[|I|]$.
+On the index interval and shifts $i\in\mathbb F_q^n$ we can
+represent the frozen output on $[W]^n$ by a table as in
+\eqref{eq:table}, now with $n$ shifts. Indeed, for a vertex
+$\nu\ne0$ the new root-dependent letter at $j+\nu\cdot i$
+gives the old stationary $\phi_{(\nu,0)}$. The new pure-shift
+letter at $\nu\cdot i$ contains
+\[
+ \psi_{(\nu,0)}(b_\nu),\qquad
+ \phi_{(\nu,1)}(z+t+b_\nu),\qquad
+ \psi_{(\nu,1)}(t+b_\nu),\qquad
+ b_\nu=\nu\cdot o+v(\nu\cdot i).
+\]
+Read field indices by their standard representatives. On the
+required range all the index sums are less than $q$.
+The omitted moving pair at $\nu=0$ is constant. At each
+singleton vertex include a bit testing whether the corresponding
+shift index lies in $[W]$. Multiply the weight by all these bits,
+so all values outside the required range are immaterial.
+
+The child parameters are $RB,B,M,H$. Each new letter has
+log size at most $3R+\log2\le RB$,
+$q/|I|\le16dR\le RB$, and $\log q\ge(\log p)/H$.
+The other hypotheses follow since $(RB)B^{n+1}=RB^{d+1}$.
+The resulting subparts of $I$ are long enough because
+$q^{1/H^{n+1}}\ge p^{1/H^{d+1}}$.
+Undoing the extension of the shifts multiplies the child error by
+$(q/W)^n$, so it costs at most $(4d)^n/(RB)\le1/(2R)$.
+
+For each $I$ let $O_I$ be the best payoff on $I$ using the
+parent length requirement, in the progression indices.
+The resulting bound for fixed $I,z,t$ is
+\[
+ \E_{x\in I,\,i\in[W]^n} w(o+vi,t)\,u(x,D'(x,z,o+vi,t))
+       \le (\E_i w(o+vi,t)) O_I + 1/(2R).
+\]
+The coefficient of $O_I$ is independent of $I,z$.
+The partitions attaining $O_I$ combine to form a partition of
+$[N]$ because the increasing affine index maps preserve ordinary
+progressions. Hence $\sum_I(|I|/N)O_I\le O$.
+Averaging now contradicts \eqref{eq:frozen}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:approx} assuming
+Theorem~\ref{thm:partition}]
+Use Lemma~\ref{lem:grid} with $\eta=\epsilon/2$.
+In Lemma~\ref{lem:drop} take $N=p$, $d=s$, $w=1$,
+$Y$ the finite set of table outputs and
+$u(x,y)=1-\norm{F(x)-y}_\infty$. We may use
+\[
+ R=2/\epsilon+q^s a\log(8/\eta),\qquad
+ B=R^{(s+2)^5},\qquad M_1=16(RB^{s+1})^2 ,
+\]
+where $q$ is the grid side length and $M_1$ is the new
+alphabet budget. Put $H_1=M_1^{(s+2)^{C_1}}$.
+The table error and the error in \eqref{eq:payoff} sum to
+at most $\epsilon$. Since
+$\log R=O((s+1)\log((2+M+a)/\epsilon))$ in terms of
+the original $M$, the threshold $4M_1 H_1^{s+1}$
+is at most $((2+M+a)/\epsilon)^{(s+2)^{O(1)}}$.
+This gives both the prime condition and the minimum length.
+\end{proof}

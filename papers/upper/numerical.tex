@@ -1,0 +1,152 @@
+\section{Explicit powers}\label{sec:numerical}
+
+We check directly that the preceding proofs allow $C_1=66$ in
+Theorem~\ref{thm:partition}, $C=82$ in Theorem~\ref{thm:approx}
+and hence $C=128$ in Theorem~\ref{thm:main}. We need the intermediate
+estimates only for the parameters used in these deductions.
+
+\paragraph{Guards.}
+In Lemma~\ref{lem:row}, $\beta=b^{16}/4$ gives $H\le25h$ and
+$l\le300h$. The two lists from Lemma~\ref{lem:biased} give
+$|\Lambda|\le2^{119}(25h)^4\le2^{138}h^4$, so
+$\log(4/\rho)\le400h$. Since $\log(8/7)>1/8$, the least
+admissible $J$ is at most $1+3200\cdot2^{138}h^5\le2^{151}h^5$.
+Thus $|S|\le2^{139}h^4$ and both $\log(4J/\rho)$ and
+$\log(4\cdot2^l/\beta)$ are at most $600h$.
+In Corollary~\ref{cor:guards} we have
+$1+\log(1/b_1)=1+15000(2b+\log2)\le2^{16}b$.
+Hence $C=2^{210}$ covers the list size, the two logarithms,
+the joint density $b_1^{17}/8$ and the condition $p\ge1/b_1$.
+
+\paragraph{Preparation.}
+Take $M\ge1/\alpha\ge4$ as in Theorem~\ref{thm:partition}.
+Lemma~\ref{lem:smooth} uses $L\le3M$, $l\le13M$ and
+$m\le2^{21}M^5$, so $R=\lceil16mM\rceil\le2^{26}M^6\le M^{19}$.
+For $n\ge1$ write $d=n+2$. In Lemma~\ref{lem:prep} take
+$b=4L$ and $C_0=2^{220}$. As $8C_0\le M^{112}$ and
+$b+M+\log(8/\alpha)+\log(4n+4)\le M^{d+3}$, we have
+$b_*\le M^{120d}$. At any positive-arity node $C_0t^4\le A^4\le b_*^4$.
+The tree therefore has at most
+$(2+nb_*^4)^{n+1}\le M^{530d^2}$ nodes.
+Given the family, the log count per axis excluding child records is at most
+\[
+       2b'+A+\log(1+b_*^4)+b_*^4(A+2),
+\]
+for the graph, list length and bins. Thus $16d b_*^5$ bounds the
+log count per node, including zero-variable nodes where the cost is $2b'$.
+Reading the nodes in order from the root, the preceding choices
+determine which family is next and when to stop. Padding thereafter
+with a fixed symbol, the total log count is at most
+\[
+       M+M^{530d^2}\,16d b_*^5\le L_0:=M^{1000d^2}\le M^{d^9}.
+\]
+Here $d^7\ge3^7>1000$. This $L_0$ also covers the size, budgets
+and prime conditions.
+
+\paragraph{Reference boxes.}
+Write $D$ for the parameter denoted by $d$ in
+Lemma~\ref{lem:reference}, retaining $d=n+2$ and $n\ge1$.
+Put $Y=(q+1)(2+L+D)\ge8$. Since $d\le Y^d$,
+\[
+  2J_0\le 2^{9+20d}d(2Yd^d)^4\le Y^{20d^2},\qquad
+  (2J_0)^{d^2}\le J:=Y^{256(n+1)^4},
+\]
+using $d/(n+1)\le3/2$. Each interpolation changes the log inverse
+density $x$ to at most $3^nx+\log2$. Thus throughout the proof it is
+at most $D_*=(D+2)3^{n(n+1)}\le2^{256(n+1)^2}(1+D)$.
+After $j\le(n+1)^2$ degree steps the log width is at least
+$J^3/(2J_0)^j\ge J^2$. Indeed this lower bound suffices inductively
+for every step, since
+\[
+  \max\{3^nD_*+\log(2n),\,L+\log2,\,(2J_0)^d\log(4T)\}\le J^2
+\]
+by $T\le Yd^d$ and $D+2\le Y$. This verifies the interpolation,
+guard and flattening hypotheses, including the floors in the width.
+Thus $256$ works in both places in the lemma.
+
+\paragraph{Rounds.}
+In Section~\ref{sec:finish} use $\epsilon=\alpha$, $C_2=14$ and
+$C_3=1$. Then $X_0\le M^{d^{10}}$ and
+\[
+    4^{d^{14}}\le a_0\le M^{d^{24}},\qquad
+    z=16d^{18}\log a_0\le a_0,\qquad
+    S\ge 2^{256(n+1)^2+n+10}.
+\]
+For the middle inequality use $16d^{18}\le\sqrt{a_0}$ and
+$\log a_0\le\sqrt{a_0}$. The deletion grid has $m\le a_0^2$,
+and $H\le2a_0^2$, so $\ell\le a_0^6$,
+$\rho\le a_0^{1+6n}$ and $B_0\le a_0^{10}$, both at most $S$.
+Thus the failure bound in \eqref{eq:good} is at most
+$\exp(2nz-z^2/2)\le\gamma$, using
+$z\ge1000(n+1)(1+\log a_0)$.
+The budgets start above $2\rho(L_0+1)$ and never exceed $A$
+since $4+30(n+1)\le d^7$.
+
+We have $J=b_*\le2S^5L\le X$ in \eqref{eq:cost}.
+With $S^{10}\ell\le A^2$, the increase per axis is at most
+$\ell^3+32A^4\le\Delta$. Thus even allowing the next increase,
+the packet count is at most $(1+d(n+1)\Delta)^n\le A^{24n}\le X$.
+The second left side of \eqref{eq:menu} is at most
+$1000X^{-11}\le\gamma$. Now $\log X\le S$ and $P\le SL$,
+so $S^5L$ covers both the bound in Lemma~\ref{lem:growth}
+and \eqref{eq:bridgecount}. From \eqref{eq:pathcost},
+\[
+ B\le400S^2(L+1+2S^5L\log(2S))\le S^{14}L.
+\]
+For $s>0$ we have $\log(1/\tau)\le S^3L$ and
+\[
+ \log(1/\beta_0)=2^{256(n+1)^2}(1+\log8+2^n(L+1))\le S^5L .
+\]
+Hence the two right sides in \eqref{eq:samples} have logarithms
+at most $S^{10}L$ and $S^{21}L$, respectively, since
+$\log M\le S^{20}L+1$ for the sample count.
+With $\log K_{\rm anc}\le S^{22}L+1$, the maximum in
+\eqref{eq:Lnew} is at most $S^{30}L$.
+
+Both $Q+1$ and $2+L+\log(8/\sigma)$ are at most $X^2$, so
+$J_{\rm ref}\le X^{1024(n+1)^4}$. Thus $F=X^{d^{20}}$
+dominates both $4J_{\rm ref}$ and $4(8Q\rho+1)$.
+Starting with $\log p\ge D_0^{n+4}$, after $j\le(n+1)^2$
+rounds the log width is at least $(\log p)/F^j\ge D_0^3$.
+Indeed $\log N/F\ge F^5$ covers $B+\log2$ and $\log(n/\gamma)$,
+and $\log N/F\le\log U\le2\log N/F$ gives
+\eqref{eq:U} or \eqref{eq:terminal}. Also
+$\log R+(n+1)(X+\log2)\le D_0$ covers the final substitutions.
+The score loss in \eqref{eq:fail} including the initial failure
+is at most $4\gamma(100n)^{(n+1)^2}\le\alpha/4$,
+by summing the geometric series and using $1000n\le4^{d^2}$.
+Finally
+\[
+       D_0^{n+4}=a_0^{d^{38}(n+1)(n+4)}\le X_0^{d^{55}}\le M^{d^{65}},
+\]
+since $(n+1)(n+4)\le d^3$. This covers the width divisor too.
+For $n=0$ and $H_0=M^{2^{66}}$, we have $H_0\ge40(R+1)^2$.
+If $\log p\ge H_0$, the floor in Section~\ref{sec:finish} gives
+$W\ge p^{1/(40(R+1))}\ge\max\{p^{1/H_0},\sqrt R\}$.
+Thus $C_1=66$ suffices in all dimensions.
+
+\paragraph{Common approximation and progressions.}
+Return to the original $M$ of Theorem~\ref{thm:approx} and put
+$t=s+2\ge3$, $Z=(2+M+a)/\epsilon\ge8$. With $\eta=\epsilon/2$
+we have $q\le33Z^2\le Z^4$ in Lemma~\ref{lem:grid} and
+$\log(8/\eta)\le Z$. The parameters in Section~\ref{sec:drop}
+therefore satisfy $4\le R\le Z^{4s+3}\le Z^{t^3}$.
+Since $4t\le4^t$, $B=R^{t^5}$ meets all three lower bounds
+in Lemma~\ref{lem:drop}. Consequently
+\[
+  M_1=16R^{2+2(s+1)t^5}\le Z^{t^{11}},\qquad
+  4M_1 H_1^{s+1}\le Z^{t^{11}(2+t^{67})}\le Z^{t^{79}}.
+\]
+This includes the minimum length condition. We may therefore
+use $82$ in Theorem~\ref{thm:approx}. Since $(k+1)^3\le k^4$
+for $k\ge3$, the final factor in Section~\ref{sec:relative}
+satisfies $k^{18}(k+1)^{82}\le k^{18+110}=k^{128}$.
+
+\paragraph{Uniformity norm tests.}
+In Corollary~\ref{cor:dual} put $u=2K/\epsilon\ge4$ and
+$Z=Ru^{2^s}$. Then $\eta^{-1}=4u\le Z$ and
+$B=(8u)^{2^s}\le Z^{5/2}$. Using a mesh in $[-1,1]$ with
+both endpoints included, the log alphabet budget can be taken as
+$M=2R2^s\log(4\cdot2^sB/\eta)\le Z^4$, since $R,2^s\le Z$
+and $Z\ge256$. Thus $(2+M+2R)2B/\eta\le Z^{10}$.
+As $10(s+2)^{82}\le(s+2)^{85}$, we may take $C=85$.

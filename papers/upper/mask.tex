@@ -1,0 +1,125 @@
+\section{A common Fej\'er mask}\label{sec:mask}
+
+We use the moment and random selection arguments of
+Gowers \cite[Lemmas 9.1--9.3]{Gow} with two weights in each row.
+We count successful relations on a prescribed graph and failures in
+the entire spectrum. To preserve admissibility, we multiply all rows
+by the same product of Fej\'er factors.
+
+For an integer $a\ge1$ put $\epsilon_i=1$ for $1\le i\le a$ and
+$\epsilon_i=-1$ for $a<i\le2a$. Consider ordered lists
+$(x_i,r_i)_{i=1}^{2a}$ in $\F^2$ satisfying $\sum_i\epsilon_i x_i=0$.
+Call the relation \emph{respected} if $\sum_i\epsilon_i r_i=0$,
+and a \emph{failure} otherwise. For a nonnegative weight $V$ on
+$\F^2$ give each list weight $\prod_i V(x_i,r_i)$, counting every
+occurrence of a repeated point. Write $R_a(V)$ and $D_a(V)$ for the
+total weights of respected relations and failures, respectively,
+each divided by $p^{2a-1}$. If $\sum_r V(x,r)\le1$ for all $x$, then
+\begin{equation}\label{eq:mask-mass}
+ R_a(V)+D_a(V)\le p^{-1}\sum_{x,r}V(x,r)\le1 .
+\end{equation}
+Indeed the first $2a-1$ abscissae determine the last one. Sum over
+the $r_i$ and bound all but the first of these sums by one.
+
+\begin{lemma}\label{lem:mask}
+Let $n\ge1$, $0<\tau,\gamma\le1$ and
+$b=(\tau\gamma/2)^{15000}$. Suppose $p\ge b^{-1}$.
+For $h\in\F^{n-1}$ let $X_h$ be a nonnegative weight on $\F^2$
+with $\sum_r X_h(x,r)\le1$ for all $x$. Let
+$\phi_h\colon A_h\to\F$ with $A_h\subseteq\F$ satisfy
+\eqref{eq:pp} with parameter $\gamma$ for every nonnegative weight
+supported on $A_h$, extending $\phi_h$ arbitrarily off $A_h$.
+Assume
+\[
+ X_h(x,\phi_h(x))\ge\gamma^2\quad(x\in A_h),
+ \qquad \E_h |A_h|/p\ge\tau .
+\]
+Let $Y_h$ be $X_h$ restricted to the graph of $\phi_h$ over $A_h$
+and zero elsewhere. There is a single $W\colon\F^2\to[0,1]$ with
+$\sum_{\alpha,\beta}|\widehat W(\alpha,\beta)|\le1$ such that
+for at least a fraction $b$ of the rows $h$,
+\[
+ p^{-1}\sum_{x,r}Y_h(x,r)W(x,r)\ge b,
+ \qquad D_8(X_h W)\le 2^{-100}R_8(Y_h W).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $w_h(x)=\sum_rY_h(x,r)$ and $d_h=\E_x w_h(x)$, so
+$\E_h d_h\ge\tau\gamma^2$. As $Y_h$ is supported on a graph,
+\eqref{eq:pp} with weight $w_h$ gives $R_2(Y_h)\ge\gamma^8 d_h^4$.
+To pass to sixteen points, put
+\[
+ V_h(u,v)=p^{-1}\sum_{x,r}Y_h(x,r)e_p(ux+vr).
+\]
+Expanding and summing the two characters gives
+$R_a(Y_h)=p^{-1}\sum_{u,v}|V_h(u,v)|^{2a}$.
+H\"older's inequality with exponents $7/6$ and $7$ therefore gives
+$R_2(Y_h)\le R_1(Y_h)^{6/7}R_8(Y_h)^{1/7}$. Since
+$R_1(Y_h)\le1$, Jensen's inequality yields
+\begin{equation}\label{eq:mask-target}
+ \E_h R_8(Y_h)\ge\gamma^{56}(\E_h d_h)^{28}
+ \ge\rho,\qquad \rho=\tau^{28}\gamma^{112}.
+\end{equation}
+
+Take $m=16$ and choose $(\alpha,\beta)$ uniformly in $\F^2$.
+One random factor is
+\[
+ F_{\alpha,\beta}(x,r)
+ =\left|\frac1m\sum_{j=0}^{m-1}e_p\big(j(\alpha x+\beta r)\big)\right|^2
+ =\sum_{|d|<m}\frac{1-|d|/m}{m}\,e_p\big(d(\alpha x+\beta r)\big).
+\]
+It takes values in $[0,1]$. Its Fourier coefficients are nonnegative
+and sum to one, including when some frequencies coincide. Both
+properties persist under products, since multiplication convolves
+the Fourier coefficients.
+
+Fix a list of sixteen points satisfying $\sum_i\epsilon_i x_i=0$.
+In the expansion of $\E_{\alpha,\beta}\prod_i F_{\alpha,\beta}(x_i,r_i)$
+the surviving terms correspond to integer vectors $d$ with
+$|d_i|<m$ and
+\[
+ \sum_i d_i x_i=\sum_i d_i r_i=0\quad\text{in }\F .
+\]
+For a respected relation the three vectors $0,\epsilon,-\epsilon$
+alone give a lower bound of
+$m^{-16}(1+2(1-1/m)^{16})\ge(3/2)m^{-16}$.
+
+For a failure, the average equals $m^{-16}$ except possibly on at
+most $D p^{14}$ choices of the abscissae, where $D=(2m)^{16}$.
+Indeed, for each $d$ outside the span of $\epsilon$ over $\F$ the
+two linear equations with coefficients $\epsilon,d$ on the
+abscissae have exactly $p^{14}$ solutions. Take the union over
+fewer than $D$ such vectors. Outside this union, any surviving $d$
+is a multiple of $\epsilon$ in $\F^{16}$. The failure forces this
+multiple to vanish, so $d=0$ also over the integers since $p>m$.
+For each exceptional choice, even the sum over all ordinates of the
+unmasked product weight is at most one, by the fibre bound on $X_h$.
+Thus the exceptional contribution to the normalized failure count
+is at most $D/p$, also after any number of factors.
+
+Let $\eta=2^{-100}$ and take $W$ to be the product of
+$u=\lceil\log_{3/2}(4/(\eta\rho))\rceil$ independent factors, using
+the same draws for every row. Put $a_0=m^{-16u}$. For each fixed list
+independence raises the preceding one-factor average to the power $u$.
+Consequently
+\[
+ \E_W R_8(Y_hW)\ge(3/2)^u a_0 R_8(Y_h),\qquad
+ \E_W D_8(X_hW)\le a_0+D/p ,
+\]
+using \eqref{eq:mask-mass} for the failures outside the exception.
+
+For $B=2/(\tau\gamma)\ge2$ we have $4/(\eta\rho)\le B^{112}$.
+Since $(3/2)^2>2$, this gives $u\le225\log_2 B$, whence
+$a_0=2^{-64u}\ge B^{-14400}\ge b$ and $D/a_0\le B^{14480}\le p$.
+By \eqref{eq:mask-target},
+\[
+ \E_W\E_h\big(\eta R_8(Y_hW)-D_8(X_hW)\big)
+ \ge \eta(3/2)^u a_0\rho-a_0-D/p\ge2a_0 .
+\]
+Fix a product with row average at least $2a_0$. Each summand is
+at most one, so a fraction at least $a_0$ of the rows have summand
+at least $a_0$. These rows satisfy the failure bound and have
+$R_8(Y_hW)\ge a_0$. The required mass bound follows from
+\eqref{eq:mask-mass}.
+\end{proof}

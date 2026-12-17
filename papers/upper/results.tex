@@ -1,0 +1,181 @@
+\ifdefined\Combined
+\section{Density and common approximation}\label{sec:intro}
+Write $r_k(N)$ for the largest size of a subset of $[N]$ containing
+no ordinary progression of length $k$. We first prove a density
+bound in Szemer\'edi's theorem \cite{Sz}.
+\else
+\section{Introduction}\label{sec:intro}
+Write $[N]=\{0,\ldots,N-1\}$. An ordinary progression of length
+$k$ is $\{a+jd:0\le j<k\}$ with $a,d$ integers and $d>0$.
+Let $W(r,k)$ be the least $N$ such that every $r$-colouring of
+$[N]$ contains a monochromatic ordinary progression of length $k$.
+Write $r_k(N)$ for the largest cardinality of a subset of $[N]$
+avoiding such progressions. Our aim is quantitative dependence
+on the length in the theorems of van der Waerden \cite{vdW}
+and Szemer\'edi \cite{Sz}.
+\fi
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C$ with the following property.
+For every integer $k\ge3$ and real $r\ge2$, if
+\[
+            N\ge \exp\exp\big(k^C\log^2(2r)\big)
+\]
+then $r_k(N)<N/r$. For integer $r\ge2$ we have
+\[
+                  \log\log W(r,k)\le k^C\log^2(2r).
+\]
+\end{theorem}
+
+One can take $C=128$ in both statements. We track the form of
+the estimates in the main argument and check the explicit powers
+in Appendix~\ref{sec:numerical}.
+All logarithms are natural unless another base is indicated.
+Equivalently the density estimate gives
+\[
+           r_k(N)<2N\exp\big(-k^{-C/2}\sqrt{\log\log N}\big)
+       \qquad\big(\log\log N\ge k^C\log^2 4\big).
+\]
+For $k=2$ one has $W(r,2)=r+1$, and $W(1,k)=k$.
+
+\paragraph{Quantitative context.}
+Gowers \cite[Theorem 18.2]{Gow} gave the density threshold
+$2\uparrow2\uparrow r\uparrow2\uparrow2\uparrow(k+9)$,
+where $a\uparrow b=a^b$ and powers associate to the right.
+The companion manuscript \cite{Triple} gives
+$\log\log W(r,k)\le 2^{86k}\log^2(2r)$ by approximating
+arbitrary bounded tests controlled by a uniformity norm.
+Here we use the specific way in which a completion count depends
+on its inputs. The resulting bound is double exponential in $k$
+at fixed $r$. On the lower side, for example, the paired-scales
+construction \cite{Paired} gives
+$\log W(2,k)\gg k^{3/2}/\sqrt{\log k}$.
+\ifdefined\Combined
+Part~\ref{part:lower} uses iterated convolution to improve this bound.
+\else
+The companion paper \cite{Lower} uses iterated convolution
+to give $\log\log W(2,k)\gg(\log k)^{3/2}$.
+\fi
+
+For fixed $k\ge5$, Leng, Sah and Sawhney \cite{LSS} obtained
+$r_k(N)\ll_k N\exp(-(\log\log N)^{c_k})$.
+For each fixed $k\ge3$, as $N$ tends to infinity, the stronger
+asymptotic estimate in the preprint \cite{QP} gives
+$r_k(N)\le C_kN\exp(-c_k(\log N)^{\varepsilon_k})$ with
+positive constants depending on $k$. Theorem~\ref{thm:main}
+addresses the regime in which $k$ also grows.
+
+\subsection{Approximation at one slot}
+
+Use $\F=\Z/p\Z$ for a prime $p$, with representatives in $[p]$.
+All averages are uniform unless specified. A completion function
+at slot $i\in[k]$ has the form
+\[
+           x\longmapsto \E_{u\in\F}
+                      \prod_{j\in[k]\setminus\{i\}}
+                                  g_j(x+(j-i)u).
+\]
+With an indicator in every other slot it counts the fraction of
+common differences completing the specified point. For $p\ge k$
+and $j\ne i$ the translation by $(z,-z/(j-i))$ in $(x,u)$
+fixes the input at slot $j$. The next theorem uses such invariances
+and a bound for the log alphabet size of the inputs.
+
+\begin{theorem}[Common approximation]\label{thm:approx}
+Let $a,s\ge1$ be integers, $M\ge1$ and $0<\epsilon\le1/2$.
+Let $U$ be any finite abelian group.
+Suppose $Y_i:\F\times U\to\mathcal A_i$ for $1\le i\le s$
+take values in finite sets with $\sum_i\log|\mathcal A_i|\le M$.
+Suppose that for each $i$ there is a map $v_i:\F\to U$ with
+\begin{equation}\label{eq:invariance}
+        Y_i(x+z,u+v_i(z))=Y_i(x,u)\qquad(x,z\in\F,\ u\in U).
+\end{equation}
+Take any $T:\prod_i\mathcal A_i\to[0,1]^a$ and put
+\[
+             F(x)=\E_{u\in U}T\big((Y_i(x,u))_i\big).
+\]
+For an absolute $C$, write
+\[
+              H=\big((2+M+a)/\epsilon\big)^{(s+2)^C}.
+\]
+If $\log p\ge H$, there is a partition of $[p]$ into ordinary
+progressions, \emph{each} of length at least $p^{1/H}$, and a
+function $F_*:[p]\to[0,1]^a$ constant on each part such that
+\[
+                    \E_x\|F(x)-F_*(x)\|_\infty\le\epsilon .
+\]
+\end{theorem}
+
+The group $U$ and the directions do not enter $H$.
+For $U=\F^b$ and linear forms in $(x,u)$, group the inputs in any way
+such that the form $x$ is outside the linear span of the forms
+in each group. Indeed there is then a direction annihilating
+the group on which $x$ is one. This is the partition used to
+define Cauchy--Schwarz complexity at one slot \cite{GTlinear}.
+The theorem also permits arbitrary processing of all observations
+in a group, subject to the alphabet bound. The use of a mean
+of the maximum error allows a choice of output depending on $x$.
+
+\paragraph{Why distinguish completion functions?}
+The companion paper \cite[Theorem 9.1]{Triple} shows that for
+general one-bounded $D$ with
+$|\E_x f(x)\overline{D(x)}|\le\|f\|_{U^s}$ for all $f$,
+a bound $H=(2/\epsilon)^{A_s}$ for this approximation problem
+at $\epsilon=1/1024$ requires $A_s\ge2^s/(176s)$ for large $s$,
+even with average
+length in place of minimum length. When $p\ge k$, a completion
+function with
+$k-1=s$ other slots and inputs of modulus at most one satisfies
+that uniformity bound by successive Cauchy--Schwarz inequalities.
+For these functions the exponent in Theorem~\ref{thm:approx}
+is polynomial in the number of slots after quantization.
+Indeed, round each complex input to a net in the closed unit disc
+of mesh $\epsilon/(4s)$. The total log alphabet size is
+$O(s\log(2s/\epsilon))$, and telescoping costs at most
+$\epsilon/4$ in the product. Use the two outputs
+$(1+\Re z)/2$ and $(1+\Im z)/2$ for the rounded product $z$
+and apply Theorem~\ref{thm:approx} with accuracy $\epsilon/4$.
+The mean complex error is at most
+$\epsilon/4+2\sqrt{2}\,\epsilon/4\le\epsilon$.
+We return to general tests in Section~\ref{sec:dual}.
+
+\subsection{Plan of proof}
+
+\begin{enumerate}
+\item Section~\ref{sec:grid} predicts $F(x)$ from observations
+at the other vertices of a cube. In a grid of side $q$, the
+information in the inputs is at most $Mq^{s-1}$ across $q^s$
+outputs. At some cell, the preceding outputs already suffice to
+predict the average at that cell.
+\item In Sections~\ref{sec:smooth}--\ref{sec:drop} we remove a
+cube coordinate. We need small variation in the conditional law
+of two letters given a sum. An entropy argument both smooths that
+law and supplies a common bound on the number of independent
+frequencies used at related inputs. Theorem~\ref{thm:approx}
+then follows from a theorem selecting one box of parameters
+for any given payoff. We centre the payoff at the best value
+attainable by a partition of the root interval.
+\item Sections~\ref{sec:spectra}--\ref{sec:records} build local
+descriptions of the frequencies. On each coordinate line the
+description is affine along progressions whose step controls
+a short list of other frequencies in fewer variables. The
+same record can be used on any subsequent restriction.
+\item Sections~\ref{sec:packets}--\ref{sec:finish} prove the
+box selection theorem. In a grid of $m^2$ cells, the joint dissociated
+dimension is only $O(m)$ with the other parameters fixed.
+This makes most entries recoverable from the others. We group
+a bounded number of translates, then use recovery in both
+directions along paths in a box. It suffices to localize one
+fixed description for a whole family of endpoints. The terms
+introduced by the paths depend on fewer coordinates.
+\item Section~\ref{sec:relative} uses the upper tail of a
+completion function to obtain a relative density increment.
+Section~\ref{sec:dual} treats general uniformity norm tests.
+Section~\ref{sec:verify} describes the formal proof.
+\end{enumerate}
+
+We include proofs of the ingredients shared with \cite{Triple},
+in particular the admissible spectra, common mask, simultaneous
+return and density increment. The Lean development reuses the corresponding source
+modules from that paper. All those dependencies are included
+in the accompanying archive.

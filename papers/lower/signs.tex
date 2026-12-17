@@ -1,0 +1,81 @@
+\section{Choosing signs on the tuples}\label{sec:signs}
+
+For each test at level $u$ and of length $h$, require the
+absolute sum of the signs on the tuples, counted with
+multiplicity, to be less than $\eta_u h$. We show that
+all these requirements can hold simultaneously. The argument
+also applies when the set of all tuples is infinite.
+
+\begin{proposition}\label{prop:sign}
+There is a map from the space of tuples to $\{-1,1\}$
+satisfying every test.
+\end{proposition}
+\begin{proof}
+Start with an arbitrary finite set of tests, and give the
+finitely many tuples they involve independent uniform signs.
+For a test write $E$ for the event that its requirement fails.
+Order the tests by increasing level with arbitrary tie breaking.
+Put
+\[
+                  p'_u=2\exp\left(-\frac{\eta_u^3\ell_u}{2R_u}\right).
+\]
+We claim that, conditional on avoiding the events in \emph{any}
+subset of its predecessors, a test at level $u$ has failure
+probability at most $2p'_u$.
+
+Proceed by induction in the order of the tests. The conditioning
+has positive probability by the preceding bounds, applied
+successively to the events in the subset. Indeed $2p'_v<1$
+at every level under consideration. For the current test, let
+$\mathcal B$ be its block at level $u$. Each predecessor has
+all its variables in one block at level $u$, so conditioning
+on avoidance in other blocks can be dropped by independence.
+
+Of the remaining specified events consider first only those
+at levels $\le u-2$, and call the condition of avoiding them
+$F$. Partition the tuples in $\mathcal B$ by their suffixes
+at levels $\ge u$. Every event used in $F$ has its entire word
+in a single class of this partition, since a test at level $v$
+has constant suffix at levels $\ge v+2$. Thus $F$ is invariant
+under changing all signs of any one class. The conditional
+distribution given $F$ is unchanged if we multiply each class
+by a fresh independent uniform sign.
+
+Fix any assignment before these changes. In the current word
+let $m_i$ be the number of occurrences of class $i$ and $c_i$
+the sum of the old signs at these occurrences. We have
+$|c_i|\le m_i$, $\sum_i m_i=h$, and $m_i\le R_u$ by
+Lemma~\ref{lem:stair}, since the class specifies coordinate $u$.
+For this last bound we may extend a shorter test at the same
+step to length $\ell_u$. The suffix on the extension is irrelevant.
+After the changes the sum is $\sum_i c_i\sigma_i$ for independent
+uniform signs $\sigma_i$. By \eqref{eq:tail} and $h\ge\eta_u\ell_u$,
+\[
+               \Pr(E\mid F)\le
+             2\exp\left(-\frac{\eta_u^2 h}{2R_u}\right)\le p'_u.
+\]
+Here the bound was uniform over the assignment before the changes.
+
+The remaining specified predecessors in $\mathcal B$ have levels
+$u-1$ or $u$. Each is later than all the tests defining $F$, so
+the induction hypothesis applies to it under precisely this
+condition. For $v=u-1,u$ we have
+\[
+       \frac{\eta_v^3\ell_v}{2R_v}
+            =2^{6(v+3)^8-2v^4-3v-1}
+                    \ge 4K_{u+1}
+\]
+for large $u$. By Lemma~\ref{lem:near}, the conditional
+probability of a failure among these remaining predecessors
+is at most $4\exp(K_{u+1}-4K_{u+1})<1/2$. Conditioning further
+on avoiding them thus increases the bound by at most a factor
+of two. This proves the claim, including the base case when
+the set of predecessors is empty. Multiplying the conditional
+success bounds gives positive probability of avoiding all the
+events in the given finite set.
+
+Finally the space of all sign assignments on tuples is compact
+in the product topology. Each requirement involves finitely
+many signs and hence is closed. The finite intersection
+property proves the proposition.
+\end{proof}

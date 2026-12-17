@@ -1,0 +1,110 @@
+\section{Labels on nested grids}\label{sec:grids}
+
+For the rest of the proof take every integer level $u\ge u_0$
+for one sufficiently large $u_0$. At level $u$ set
+\[
+  t_u=2u^4,\qquad \ell_u=K_{u+3},\qquad R_u=2^{t_u},
+          \qquad \eta_u=2^{-u}.
+\]
+Take $\lab_u$ on a prime cycle of order $p_u$ as in the label
+lemma with parameters $u,t_u$. Write $B_u,H_u$ for its bin
+parameters. Set
+\[
+     A_{u_0}=1,\qquad A_{u+1}=2^{\,2^{8u^{12}-5u^{11}}}
+                             \quad (u\ge u_0).
+\]
+All are powers of two, and
+\begin{equation}\label{eq:gaps}
+   2A_u<A_{u+1},\qquad
+   2\ell_u A_{u+1}<A_{u+2},\qquad
+   100\ell_u^2 A_{u+1}<p_u .
+\end{equation}
+For the last inequality use
+$\log_2\log p_u\ge8u^{12}-4u^{11}$ and
+$\log_2\ell_u=6(u+3)^8$. For the second,
+$8(u+1)^{12}-5(u+1)^{11}-(8u^{12}-5u^{11})\gg u^{11}$.
+The grids of multiples of $A_u$ are nested. Each positive
+step $d$ belongs to exactly one band $A_u\le d<A_{u+1}$.
+
+For $a\in\Z$ use the level label
+\[
+    W_u(a)=\lab_u\left(\lambda_u\fl{a/A_u}\right),
+             \qquad \lambda_u=\fl{\frac{p_u}{10\ell_u^2}}.
+\]
+We use the periodic extension in this formula. Let
+$W(a)=(W_u(a))_{u\ge u_0}$ be the tuple of all level labels.
+
+\begin{lemma}\label{lem:stair}
+For $a\in\Z$ and $A_u\le d<A_{u+1}$, any one label occurs at
+most $R_u$ times in $(W_u(a+jd))_{j\in[\ell_u]}$.
+\end{lemma}
+\begin{proof}
+Write $\ell=\ell_u$, $p=p_u$, $\lambda=\lambda_u$ and
+\[
+                   b_j=\fl{(a+jd)/A_u}.
+\]
+These integers are strictly increasing with range less than
+$p$ by \eqref{eq:gaps}. Since $0<\lambda<p$, the $\lambda b_j$
+are pairwise distinct modulo $p$.
+
+On a set $J$ of slots with common label, the points $(j,b_j)$
+are collinear. To see this, for any three slots take the
+integer determinant $h$ with columns $1,j,b_j$. Subtracting
+the underlying affine real function from the last column
+gives $|h|\le3\ell$, since the absolute sum of the cofactors
+is at most $2\ell$. The first assertion of the label lemma
+puts the three values $\fr{\lambda b_j/p}$ in one bin.
+Their corresponding determinant differs from $\lambda h/p$
+by an integer. Subtracting the common bin endpoint gives
+\[
+              \|\lambda h/p\|_{\T}\le 3\ell B_u^{-H_u}.
+\]
+For $0<|h|\le3\ell$ we would have
+\[
+        \frac1{20\ell^2}\le |\lambda h|/p
+             \le\frac3{10\ell}<\frac12 ,
+\]
+contrary to the last bound. Thus $h=0$.
+Two distinct slots determine the line, and sets with fewer
+than three slots are automatically collinear. Consequently
+$\lambda b_j$ agrees on $J$ with a real affine function of
+the original integer slot $j$. Lemma~\ref{lem:labels}(2)
+applies and yields $|J|\le2^{t_u}$.
+\end{proof}
+
+\paragraph{Which words to test.}
+A test at level $u$ is a distinct word of tuples
+\[
+                (W(a+jd))_{j\in[h]},\qquad
+    A_u\le d<A_{u+1},\qquad \eta_u\ell_u\le h\le\ell_u,
+\]
+whose suffix of coordinates at levels $\ge u+2$ is constant
+over the word. If the same word arises several ways at the
+same level we use it only once. A \emph{block} at level $u$
+means all tuples with specified coordinates at levels
+$\ge u+2$. Every test at level $u$ uses tuples in one block.
+The blocks of earlier levels refine this partition.
+
+\begin{lemma}\label{lem:near}
+For each block at level $u$, the number of tests of levels
+$u-1$ and $u$ contained in the block is at most
+$\exp(K_{u+1})$, omitting level $u-1$ if $u=u_0$.
+\end{lemma}
+\begin{proof}
+Only the coordinates through $u+1$ remain to be counted.
+A word of either level has length at most $\ell_u$.
+For each coordinate $v$ between $u_0$ and $u+1$ we can
+extend its defining progression to length $\ell_u$. This is
+a word of the second family of Lemma~\ref{lem:labels}(3)
+at level $v$, regardless of its actual step. Taking prefixes
+only adds a choice of length. We thus have a log count at most
+\[
+         \log(2\ell_u)+(1+\log\ell_u)
+                 \sum_{v=u_0}^{u+1}2^{6v^8-v^7/2}
+                         \le K_{u+1}.
+\]
+The last inequality follows by bounding the sum by $u+2$
+times its last summand. In particular this counts the possible
+values at $u+1$ for the preceding level, where that coordinate
+is constant but its value was not prescribed.
+\end{proof}

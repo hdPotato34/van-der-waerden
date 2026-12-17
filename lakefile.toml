@@ -1,0 +1,96 @@
+name = "van_der_waerden"
+version = "1.0.0"
+# Use ordinary, single-object Lean files. The replay tool checks this convention.
+allowNonModules = true
+defaultTargets = ["VanDerWaerden"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "VanDerWaerden"
+srcDir = "lean"
+# The original modules have separate top-level names. List them explicitly
+# so Lake and the language server can resolve every local import.
+roots = [
+  "Admissible", "AdmissibleBox", "AdmissibleMask", "AdmissibleProduct", "Anchors",
+  "BalanceCount", "Base", "BatchPeel", "Blocks", "Bohr",
+  "BohrData", "BohrGeometry", "BoxCount", "Boxes", "Certificate",
+  "Colour", "CommonIncrements", "Completion", "CompletionTail", "CountGap",
+  "CubeApprox", "CubeBridge", "CubeDefs", "CubeSplit", "CyclicPrime",
+  "CyclicRadix", "DApprox", "DApproxBest", "DApproxBlock", "DApproxChoose",
+  "DApproxError", "DApproxFreeze", "DApproxGame", "DApproxGlue", "DApproxHeight",
+  "DApproxInduct", "DApproxLoss", "DApproxMix", "DApproxNum", "DApproxPad",
+  "DApproxPair", "DApproxPart", "DApproxScale", "DApproxSelect", "DApproxWidth",
+  "DApproxZero", "DCapIncrement", "DDelete", "DDeleteAverage", "DDeleteCount",
+  "DDeleteGrid", "DDeleteRank", "DDensity", "DEnt", "DEntAnchorSample",
+  "DEntAnchors", "DEntApprox", "DEntArray", "DEntAssemble", "DEntBase",
+  "DEntBiased", "DEntBiasedApprox", "DEntBin", "DEntBohr", "DEntChang",
+  "DEntCodes", "DEntCost", "DEntCut", "DEntData", "DEntDeck",
+  "DEntDeckStep", "DEntFlatten", "DEntFourier", "DEntGrid", "DEntInterpolate",
+  "DEntKL", "DEntKernel", "DEntLevel", "DEntMark", "DEntOne",
+  "DEntPatch", "DEntPatchBox", "DEntPhase", "DEntPrepCost", "DEntPrepCount",
+  "DEntPrepRadius", "DEntPrepScale", "DEntPrepare", "DEntProbe", "DEntProject",
+  "DEntPull", "DEntReady", "DEntRecord", "DEntRefBudget", "DEntReference",
+  "DEntReplace", "DEntRiesz", "DEntSmooth", "DEntTV", "DEntTest",
+  "DEntWeight", "DEntWidth", "DGeneral", "DGeneralAlphabet", "DGeneralClose",
+  "DGeneralCost", "DGeneralParts", "DGeneralProduct", "DGeneralScale", "DGridArray",
+  "DGridCompletion", "DGridCube", "DGridPredict", "DGridTable", "DGuard",
+  "DGuardAxis", "DGuardBudget", "DGuardChoose", "DGuardCount", "DGuardMask",
+  "DGuardModal", "DGuardPair", "DGuardParams", "DGuardPeel", "DGuardPexider",
+  "DGuardPiece", "DGuardProduct", "DGuardRecover", "DGuardRegular", "DGuardRestrict",
+  "DGuardRow", "DGuardShift", "DGuardShort", "DGuardSpectrum", "DGuardTuple",
+  "DInitial", "DInitialArc", "DInitialBase", "DInitialBounds", "DInitialBox",
+  "DInitialBundle", "DInitialChance", "DInitialPayoff", "DInitialPending", "DInitialRank",
+  "DInitialRun", "DInitialSizes", "DInitialSpectral", "DInitialStart", "DInitialThin",
+  "DInitialVector", "DInitialWidth", "DInitialZero", "DOrderBox", "DOrderCap",
+  "DOrderIterate", "DOrderPad", "DOrderStep", "DOutputRound", "DOutputScore",
+  "DPacket", "DPacketBlock", "DPacketBudget", "DPacketChance", "DPacketDefs",
+  "DPacketEstimate", "DPacketGood", "DPacketMove", "DPacketRelation", "DPacketStep",
+  "DPaper", "DRealDensity", "DScale", "DSchedule", "DScheduleBounds",
+  "DScheduleChoice", "DScheduleCounts", "DScheduleFrame", "DScheduleFront", "DScheduleInputs",
+  "DSchedulePower", "DScheduleRef", "DScheduleRetention", "DScheduleRound", "DScheduleRun",
+  "DScheduleStage", "DScheduleTerminal", "DScheduleWidth", "DSpectral", "DStatement",
+  "DTable", "DTransfer", "DTransferBox", "DTransferCodes", "DTransferConstants",
+  "DTransferCore", "DTransferCube", "DTransferDescription", "DTransferError", "DTransferFace",
+  "DTransferFaceEval", "DTransferMatch", "DTransferPatch", "DTransferPaths", "DTransferPayoff",
+  "DTransferPin", "DTransferPrepare", "DTransferRates", "DTransferReference", "DTransferRoute",
+  "DTransferSamples", "DTransferSeed", "DTransferStage", "DTransferState", "DTransferTerminal",
+  "DTransport", "DTransportBatches", "DTransportBox", "DTransportBudget", "DTransportChildren",
+  "DTransportColumn", "DTransportCommon", "DTransportEndpoint", "DTransportEnlarge", "DTransportExpand",
+  "DTransportGrowth", "DTransportKernel", "DTransportLayer", "DTransportLoss", "DTransportMenu",
+  "DTransportMoves", "DTransportPath", "DTransportPaths", "DTransportPropagation", "DTransportProposals",
+  "DTransportPrune", "DTransportReach", "DTransportRecover", "DTransportReindex", "DTransportRows",
+  "DTransportShared", "DVector", "DVectorArray", "DVectorFreeze", "DVectorGain",
+  "DVectorGrid", "DVectorPredict", "DVectorPuncture", "DVectorTable", "DVerified",
+  "DetectBasic", "Dualize", "Extract", "Form", "FormBudget",
+  "Fourier", "Frozen", "IntervalStep", "Iteration", "JointParts",
+  "LBase", "LBranch", "LCCost", "LCExpansion", "LCExtend",
+  "LCFibre", "LCNormalize", "LCPath", "LCRadix", "LCRoot",
+  "LCShape", "LCStair", "LCStar", "LCTree", "LColours",
+  "LECohen", "LEInverse", "LESpec", "LFiniteSign", "LHDetect",
+  "LHDigits", "LHEnergy", "LHForm", "LHGrid", "LHInterp",
+  "LHScales", "LHSpec", "LHTensor", "LIActive", "LICut",
+  "LIResidue", "LISplit", "LIUniform", "LInfinite", "LLCross",
+  "LLDen", "LLInterp", "LLMultiplicity", "LLNode", "LLOrbit",
+  "LLOrbitBase", "LLRoots", "LLScalar", "LLSize", "LLSpec",
+  "LLStair", "LLStep", "LLabel", "LNBinary", "LNBudget",
+  "LNCost", "LNCover", "LNGrid", "LNGridGrowth", "LNGrowth",
+  "LNLogCost", "LNNear", "LNParams", "LNPrime", "LNSign",
+  "LNSize", "LNStairCost", "LNTest", "LRAsymptotic", "LRBand",
+  "LRBudget", "LRColour", "LRCycle", "LRDepth", "LRInterval",
+  "LRScale", "LRWidth", "LResults", "LSBandSpec", "LSBands",
+  "LSCompact", "LSCondition", "LSFlip", "LSHierarchy", "LSMoment",
+  "LSRealize", "LSRestrict", "LSSigned", "LSTrial", "LSTrialCount",
+  "LinearReturn", "LocalAffine", "ManyForms", "Marginal", "Mask",
+  "MaskConstants", "MaskDefs", "MaskFejer", "MaskRelations", "MaskRows",
+  "MaskTarget", "MaskTrials", "Midpoint", "Mixed", "MonomialReturn",
+  "Packing", "PackingInduction", "PackingStep", "PairSelection", "Pinning.Arrangement",
+  "PrimePartition", "Progression", "Quiet", "ScalarWeyl", "Selection",
+  "Tail", "TargetBohr", "UpperBudget", "VanDerWaerden", "VectorReturn",
+  "WeightedCube", "WeylCollision", "WeylDegree", "WeylDetect", "WeylDifference",
+  "WeylKernel", "WeylRemove", "WordFloor",
+]

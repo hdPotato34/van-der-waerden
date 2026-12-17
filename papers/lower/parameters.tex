@@ -1,0 +1,87 @@
+\section{Parameters and the label lemma}\label{sec:params}
+
+For nonnegative integers $u$ put $K_u=2^{6u^8}$. In the following let $u$
+be sufficiently large and $1\le t\le 2u^4$ an integer. Take
+\begin{align*}
+  K&=K_{u+3}, & n&=u^2, &
+  b&=2^{\left\lfloor (6u^8-\lfloor t^2/2\rfloor-u^7)/n\right\rfloor},
+  &m&=b^n,\\
+  D_i&=5^i b, & D&=D_t, & M&=D^n, & U&=100n,\\
+  B&=K^{100b^2},& H&=UD+2,& Q&=B^{m^t}, & T&=32u^{12}.
+\end{align*}
+The use of $K_{u+3}$ in the base $B$ will allow neighbouring
+levels to be treated together. The exponent $6u^8$ makes the
+unconstrained choice of depth an integer, namely $2u^4$.
+All estimates in this section and the next three are uniform
+in the indicated range of $t$. We have
+\begin{equation}\label{eq:scales}
+ \begin{split}
+   \log_2 m&=6u^8-t^2/2-u^7+O(u^2),\qquad \log_2 b=\Theta(u^6),\\
+   \log_2 M&=\log_2 m+O(u^6),\qquad
+            2^t\le b,\quad M\le K_u,\quad \max\{D,m^t\}\le2^T.
+ \end{split}
+\end{equation}
+These follow by taking logarithms, using $tn\le2u^6$.
+For any prime $p$ in the range
+\begin{equation}\label{eq:prime}
+                        Q^m/2\le p\le Q^m
+\end{equation}
+we have
+\begin{equation}\label{eq:large}
+ \log_2\log p\ge(t+1)(6u^8-t^2/2-2u^7).
+\end{equation}
+Indeed $\log p\ge m^{t+1}\log B-\log 2\ge m^{t+1}$.
+Bertrand's postulate supplies such a prime. In particular $p>K$.
+
+\begin{lemma}[Labels]\label{lem:labels}
+For each $p$ as in \eqref{eq:prime} there is a finite set of
+labels and a map $\lab:\Z/p\Z\to\{\text{labels}\}$ with the
+following properties. We also write $\lab(x)$ for the periodic
+extension to $x\in\Z$.
+\begin{enumerate}
+\item One entry of $\lab(x)$ is $\fl{B^H\fr{x/p}}$, with
+$\fr{z}=z-\lfloor z\rfloor$.
+\item Suppose $J\subseteq[K]$, the integers $x_j$ for $j\in J$
+are distinct modulo $p$, and $x_j=a+dj$ on $J$ for some real
+$a,d$. If all $\lab(x_j)$ agree, then $|J|\le2^t$.
+\item For any length $h\ge2$, the log number of distinct words
+$(\lab(x_j))_{j\in[h]}$ is at most
+\begin{equation}\label{eq:wc}
+            (1+\log h)\,2^{6u^8-u^7/2}
+\end{equation}
+for each of the following two families of integer sequences.
+The first has $x_j=a+dj$. The second has
+$x_j=\lambda\lfloor a+dj\rfloor$. The parameters $a,d$ are
+real, and in the second family $\lambda$ can be any integer.
+\end{enumerate}
+\end{lemma}
+
+In the first family integrality is imposed on the $x_j$.
+The second family is used on the integers. The bound
+\eqref{eq:wc} applies even for $h>K$, when we make no
+multiplicity assertion for the full word.
+
+\subsection{Root and records}
+
+Use the index set $I_i=[D_i]^n$ at depth $i$. Order the
+$m$ entries of $I_0$ in any fixed way, numbering them from
+$0$ to $m-1$. The root is the vector
+\[
+               y_v(x)=\fr{Q^v x/p}\qquad (0\le v<m).
+\]
+The order just chosen identifies this vector with an array on
+$I_0$. We shall give each array several children on $I_{i+1}$
+until depth $t$. At every node, including the root and all
+leaves, the label records $\lfloor B^H y_v\rfloor$ for every
+entry of the array at that node. All representatives lie in
+$[0,1)$. This gives the first assertion of Lemma~\ref{lem:labels}.
+
+For $x\ne x'\pmod p$ there is a root entry for which
+\begin{equation}\label{eq:root}
+                |y_v(x)-y_v(x')|\ge 1/(2Q).
+\end{equation}
+In fact set $\alpha=\|(x-x')/p\|_{\T}\in[1/p,1/2]$, where
+$\|\cdot\|_{\T}$ is distance to the nearest integer.
+Take the first $v\ge0$ with $Q^v\alpha\ge1/(2Q)$.
+As $p\le Q^m$, $v\le m-1$, and $Q^v\alpha\le1/2$.
+It is the distance modulo one in that coordinate.

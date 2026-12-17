@@ -1,0 +1,255 @@
+\section{Recording and localizing partial functions}\label{sec:records}
+
+There are two different size requirements. For the box selection we
+will have to handle many possible descriptions at each input.
+For localization we only have to handle fixed descriptions, but
+must use the same step on many separate domains. We first
+specify the information retained in one description.
+
+\subsection{Records}
+
+A \emph{recorded function} is a partial function on a set of
+axes, with values in $\F$, supplied with a finite tree as follows.
+The root is this function. At a node with active axes $S$, the
+values preserve additive quadruples along each coordinate line
+of the domain. Thus any two ordered pairs on the same line with
+equal differences have equal differences of values. Initially
+these are equalities in $\F$, including differences across the
+cut between $p-1$ and $0$.
+
+For each $i\in S$ the node has an ordered list of children on
+$S\setminus\{i\}$. Their domains contain the projection of the
+parent domain, and we call their values the \emph{guards} in
+direction $i$. For a line meeting the domain and a modular
+progression on that line of step $v$ and length $w\ge2$, the
+values at the hits agree with an affine function of the
+progression index if
+\begin{equation}\label{eq:guards}
+            \|v\xi/p\|\le e^{-b}/w
+                          \qquad\text{for all these guards }\xi .
+\end{equation}
+Here $b$ is the budget of the node. A zero-variable node is
+constant. We bound the size of a record by counting all its
+nodes with repetition, and bound its budget by the maximum
+over its nodes.
+
+\paragraph{Families on a common domain.}
+We use a weaker formulation that retains the properties needed
+under restriction. On $D\subseteq\F^n$ take a finite indexed
+family $\mathcal S$ of nodes, with a declared set $I(f)$ of
+active axes for each node. On $D$ the value of $f$ depends
+only on $I(f)$ and preserves additive quadruples along each
+field coordinate line, as above. In direction $i\in I(f)$
+use as guards \emph{all} $g\in\mathcal S$ with
+$I(g)\subseteq I(f)\setminus\{i\}$. Require the progression
+property on hits in $D$, with bound \eqref{eq:guards}
+at budget $L$. In this formulation there is a physical step
+$v_0$. An index progression of field step $h$ uses $v=v_0h$
+in \eqref{eq:guards}. Initially $v_0=1$.
+
+These requirements are preserved by restricting the domain,
+raising the budget and taking the union of node families on a
+common domain. Indeed all the old guards are still present.
+A record gives such a family by pulling its nodes back by
+projection to the root domain. We never need to reverse this
+operation. Indeed, on a diagonal domain each coordinate line
+may have only one hit, so its line condition gives no information
+about additive quadruples on a projection. We may also substitute
+$t_i+e x_i$ on axes $i\in R$ and arbitrary constants on the
+others. Take the inverse image of the domain and use active
+sets $I(f)\cap R$ and step $v_0 e$. Equal field differences
+remain equal, and each old guard for a remaining direction
+pulls back to one of the new guards. This proves the assertion
+for any nonzero field multiplier $e$, including translations
+across the cut. In particular the common domain after several
+such substitutions can include points outside the current
+integer box. The identically zero function may be recorded with
+no active axes.
+
+\begin{lemma}[Preparation]\label{lem:prep}
+Suppose there are at most $e^M$ admissible families on $\F^n$,
+and at an input $y$ we consider any frequencies of magnitude
+at least $e^{-b}$ in at least one family. More precisely a
+frequency $\xi$ is eligible when $|c(y,\xi)|\ge e^{-b}$
+in such a family. For $M\ge1$, $b\ge2$, $0<\alpha\le1/4$,
+put $X=2+M+b+\alpha^{-1}$. There is a number
+\[
+                         L_0\le X^{(n+2)^{O(1)}}
+\]
+such that if $\log p\ge L_0$, a single collection of at most
+$e^{L_0}$ recorded functions, each of size and budget at most
+$L_0$, supplies all the eligible values at every input
+outside an exceptional set of measure at most $\alpha/8$.
+\end{lemma}
+
+\begin{proof}
+For one family on $j$ axes at a threshold $e^{-b'}$,
+$b'\ge2$, we allow exception $e^{-b'}$. If $j=0$, list
+the at most $e^{2b'}$ eligible values by
+\eqref{eq:admissible-mass}. Otherwise put
+\[
+             t=b'+\log(4n+4),\qquad A=C_0t
+\]
+for a sufficiently large absolute $C_0$. Work on the full
+set of eligible pairs. For each axis separately, as long as
+the remaining pairs project onto a set of density at least
+$e^{-t}$, choose one remaining ordinate per such input. Apply
+Corollary~\ref{cor:guards} with parameter $t$ in this direction,
+removing only the pairs of the chosen restriction. Each
+restriction has density at least $e^{-A}$ and supplies at most
+$C_0t^4$ guards per row in one common lower family at threshold
+$e^{-A}$. By \eqref{eq:admissible-mass} this takes at most
+$e^{2b'+A}$ pieces per axis.
+
+Prepare the lower family from each piece recursively at budget
+$b_+=4A$. Remove the residual projections and the pullbacks
+of all lower exceptions. Their total measure is at most
+\[
+                  n e^{-t}+n e^{2b'+A-b_+}\le e^{-b'} .
+\]
+At every remaining pair specify one covering graph per axis,
+the lengths and ordered records of all their guards, and,
+for each guard $\xi$ in direction $i$, the bin of
+$\xi y_i/p\bmod1$ in $\lceil2e^A\rceil$ equal intervals.
+A fixed record defines a partial function on the inputs
+admitting that record, since one of its graphs already
+determines the value. Each child is likewise a function on
+the projected inputs, irrespective of the omitted coordinate.
+On a fixed line the chosen graph fixes the guard list.
+The bins put the difference of any two hits in the small
+Bohr set of Corollary~\ref{cor:guards}, so the value difference
+is determined by the field difference. The progression property
+holds with budget $A$ by the same corollary.
+
+Start at $b'=b+M+\log(8/\alpha)$ and include the choice of
+initial family in the record. The union of initial exceptions
+costs at most $\alpha/8$. The budgets $b',t,A,b_+$ are bounded
+by $b_*=(8C_0)^{n+1}(b+M+\log(8/\alpha)+\log(4n+4))$.
+The tree has at most $(2+nC_0b_*^4)^{n+1}$ nodes. At each
+node, given its family, the log number of choices excluding
+child records is at most $O((n+1)(1+b_*)^5)$, including
+the bins. These bounds, the starting family cost $M$ and the
+prime conditions all fit the indicated $L_0$.
+\end{proof}
+
+\subsection{A common step on separate domains}
+
+\begin{lemma}[Reference boxes]\label{lem:reference}
+Consider $q\ge1$ copies of $[N]^n$ with a common physical step
+$v_0$, $v_0N\le p$. In each box let $D_j$ be a subset of
+relative density at least $e^{-d}$ and suppose we are given on
+$D_j$ a family as above, of size and budget at most $L$.
+Let $d,L\ge1$. For an absolute $C$, put
+\[
+              J=((q+1)(2+L+d))^{C(n+1)^4}.
+\]
+If $\log N\ge J^3$, there are integers $e,W\ge1$ common
+to the boxes, $eW\le N$, $W\ge N^{1/J}$, and in each box
+a product of index progressions of step $e$ and lengths
+in $[W,2W)$. In that product a subset of $D_j$ has relative
+density at least
+\[
+                    \exp(-2^{C(n+1)^2}(1+d))
+\]
+and satisfies $\|v_0 e f/p\|\le W^{-6}$ for every given
+function $f$ in that box.
+\end{lemma}
+
+\begin{proof}
+We give the interpolation and simultaneous approximation steps
+explicitly.
+
+\paragraph{Interpolation from a ternary grid.}
+Suppose a collection of functions on a subset of relative
+density $\delta$ in a product of $s\le n$ intervals agrees
+with affine functions on the hits of every coordinate line.
+Take three independent uniform indices $a_i,b_i,z_i$ on
+each axis. All $3^s$ corners belong to the subset with
+probability at least $\delta^{3^s}$. Indeed, triple one
+variable at a time. Conditional on the others, the probability
+of the current test is cubed, so Jensen gives the bound.
+When the shortest side has length at least $2n\delta^{-3^n}$,
+the probability of some $a_i=b_i$ is at most $\delta^{3^n}/2$.
+Fix distinct anchors on each axis leaving a set of completions
+$z$ of relative density at least $\delta^{3^n}/2$. Every
+function on these points is a polynomial of degree at most
+one in each variable. Successive interpolation expresses its
+value as the sum over choices $t_i\in\{a_i,b_i\}$ of $f(t)$
+times the product of the corresponding factors
+$(z_i-b_i)/(a_i-b_i)$ or $(z_i-a_i)/(b_i-a_i)$.
+All needed evaluations belong to the subset. The side
+lengths are at most $p$, so these field denominators are
+nonzero. The anchors are shared by all the functions.
+
+\paragraph{Flattening with the final step.}
+Suppose we have at most $qL$ polynomials in total, of total
+degree at most $n$, in the current box indices. Use a common
+lower width $W$, current physical step $v$, and put
+\[
+ T=(qL+1)(n+1)^n,\qquad
+ K=2^{20(n+2)}\lceil T\rceil^4,\qquad J_0=256(n+2)K .
+\]
+Treat degrees $i=n,n-1,\ldots,0$. At current width bound $W'$
+and step $v'$ apply Lemma~\ref{lem:sim} in degree $i+1$
+to all the current degree-$i$ coefficients $a$ from every
+box, with phases $v'a/p$. There are at most $\lceil T\rceil$
+entries, padding with zero if necessary. It supplies
+$1\le l\le\sqrt{W'}$ with
+\[
+                  \|l^{i+1}v'a/p\|\le(W')^{-1/K}.
+\]
+Split by index residues modulo $l$ and divide each chain into
+lengths in $[U',2U')$, where $U'=\lfloor(W')^{1/J_0}\rfloor$.
+We have $lU'\le W'$. In each box select one of the products
+with at least the preceding relative density of the current
+subset. The new step is $v'l$ and the new lower width $U'$.
+Substitute the new indices in each polynomial. Set the terms
+of degree $i$ aside and carry only lower terms into the next
+stage. The set-aside coefficients are $l^i a$, and every
+subsequent step multiplier through the end of this flattening
+has product at most $U'$. Thus a set-aside term contributes
+phase norm at most
+\[
+          U'(2U')^i(W')^{-1/K}\le(U')^{-8}
+\]
+at the final step, even at further restricted points.
+Here each term is evaluated in the indices in use when it
+was set aside. Only the remaining step multipliers can increase
+its phase bound.
+Each $U'\ge(W')^{1/(2J_0)}$, so the final lower width $w$
+is at least $W^{1/(2J_0)^{n+1}}$. Summing the errors costs
+at most $(n+1)T w^{-8}\le w^{-6}$. The estimates just used
+hold, for instance, if $\log W\ge(2J_0)^{n+2}\log(4T)$.
+The extra power in $i+1$ was needed for the change of step.
+
+\paragraph{Order of the operations.}
+Process the nodes in increasing number of active variables from
+zero through $n$. At zero they are constants. At a later
+stage the guards of any new node have already been made
+small at the current step, with bound $W^{-6}$ on the
+current subset. Since each side has length below $2W$ and
+$W^2\ge2e^L$, condition \eqref{eq:guards} holds on a line
+as soon as that line has a hit. A guard omitting that axis
+has one value on the whole line of hits. The new functions
+are thus affine on those hits, with constant values in every
+inactive direction. Apply the interpolation step
+separately in each box to the new nodes. Include all the
+previous nodes using their existing polynomial formulas.
+Perform one common flattening on all these polynomials.
+Keep the full substituted polynomials for the next flattening.
+Terms set aside during a degree sweep are omitted only for
+the rest of that sweep.
+At every stage the density selection is separate in each
+box. In particular we never multiply the $q$ densities.
+
+There are at most $n+1$ interpolations and at most $(n+1)^2$
+degree steps. The log inverse densities are bounded by
+$(d+2)3^{n(n+1)}$. The loss in the exponent of the width is
+at most $(2J_0)^{(n+1)^2}$, and
+$\log(2J_0)=O((n+1)\log(n+2)+\log(2qL))$.
+These bounds give the asserted estimates with the stated $J$.
+Increasing $C$ ensures from $\log N\ge J^3$ all the intermediate
+size conditions, including the interpolation and guard
+inequalities. The inequalities for step times lower width
+multiply to $eW\le N$.
+\end{proof}

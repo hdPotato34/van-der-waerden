@@ -1,0 +1,96 @@
+\section{What a repeated label implies}\label{sec:lift}
+
+Suppose the hypotheses of Lemma~\ref{lem:labels}(2) hold and
+$|J|\ge2^t+1$. On these slots each entry at depth $i$ agrees
+with a real polynomial in the slot of degree at most $2^i$.
+We give the details because an equality modulo one for a
+parent would be insufficient when squaring its entries.
+
+\begin{lemma}\label{lem:lift}
+Let $e$ be an integer with $1\le e\le b$ and let $J\subseteq[K]$ with $|J|\ge e+1$.
+Suppose $g_0$ is a real polynomial of degree at most $e$,
+$g(j)-g_0(j)\in\Z$ on $J$, and the real numbers $g(j)$ lie
+in a single interval of length $B^{-H}$. There is a real
+polynomial of degree at most $e$ agreeing with $g$ on $J$.
+For its coefficient $z$ at degree $e$ we have
+\begin{equation}\label{eq:lift}
+      |z|\le B^{1-H},\qquad
+      \Delta(z-[X^e]g_0)\in\Z,
+\end{equation}
+where $\Delta$ is the Vandermonde determinant on any fixed
+$e+1$ of the slots in increasing order. In particular
+$1\le\Delta\le K^{e(e+1)/2}$.
+\end{lemma}
+
+\begin{proof}
+Interpolate on the fixed $e+1$ slots. At any further slot
+the determinant of the $e+2$ rows with columns
+$1,j,\ldots,j^e,g(j)$ is integral, by subtracting $g_0$
+from the last column. Subtracting a common cell endpoint
+instead and expanding along that column bounds the absolute
+value by
+\[
+                 (e+2)K^{e(e+1)/2}B^{-H}<1 .
+\]
+The determinant vanishes. Nonsingularity on the fixed slots
+now gives equality at every further slot. Cramer's rule on
+the fixed slots gives the integrality assertion in
+\eqref{eq:lift}, by applying it to the integer differences.
+For $z$ itself subtract the same cell endpoint in the replaced
+column. Since $e\ge1$, this leaves the determinant unchanged
+and gives $|\Delta z|\le(e+1)K^{e(e-1)/2}B^{-H}$.
+The stated bounds follow from $B=K^{100b^2}$.
+\end{proof}
+
+\paragraph{Iteration.}
+At the root, $x_j$ is affine in $j$, hence each coordinate
+is affine modulo one. Apply Lemma~\ref{lem:lift} with $e=1$.
+At each subsequent node, the actual real polynomials at its
+parent give an unreduced polynomial in \eqref{eq:child} of
+at most twice the degree. All entries of a given coordinate
+on $J$ lie in one bin since the labels agree. Thus the lemma
+applies at every depth $i$ with $e=2^i\le b$. At the final
+depth there need only be $e+1$ slots, which suffice.
+
+Let $z$ be the vector of coefficients at degree $2^i$ for
+a node at depth $i$. Whenever $z\ne0$, write
+$\tau=-\log_B\norm{z}_\infty^2$. By \eqref{eq:lift},
+\begin{equation}\label{eq:taulow}
+                         \tau\ge2H-2 .
+\end{equation}
+At the root any distinct pair from $J$ gives
+$\norm{z}_\infty\ge(2KQ)^{-1}$ by \eqref{eq:root}, so
+$z\ne0$ and $\tau\le2m^t+2\log_B(2K)\le3m^t$.
+
+Consider a node of depth $i<t$ with $z\ne0$ and
+$\tau\le3m^t$. Put $d=D_i$. Take the largest $l\in\{1,\ldots,n\}$
+such that $Ud^l\le\tau$, which exists by \eqref{eq:taulow}.
+Take the largest power $G$ of two at most $\tau/(U d^l)$.
+Since $G\le3m^t/(U d^l)\le2^T$ by \eqref{eq:scales},
+it belongs to the allowed list.
+Lemma~\ref{low:lem:detect} gives a child and an entry with
+\[
+                    B^{-3G}\le F=(R*z*z)_a\le2B^{-2G}.
+\]
+The coefficient at degree $2^{i+1}$ of the unreduced
+child polynomial in that entry is exactly $F$.
+If $z'_a$ is the coefficient after lifting, then
+$\Delta(z'_a-F)$ is an integer by \eqref{eq:lift}. Since
+$\Delta\le K^{b(b+1)/2}\le B^{1/100}$, we have
+\[
+            |\Delta(z'_a-F)|\le
+                K^{b(b+1)/2}(B^{1-H}+2B^{-2G})<1 .
+\]
+Consequently $z'_a=F$, the new leading vector is nonzero
+and $\tau'\le6G$.
+
+If $l<n$, maximality gives $G<d$, contradicting
+$\tau'\ge2H-2$. We must therefore have $l=n$, in which case
+\[
+                   \tau'\le\frac{6\tau}{U d^n}
+                             \le\frac{6\tau}{100m}.
+\]
+This step can be iterated, always with $\tau'\le3m^t$.
+At depth $t$ it gives $\tau'\le3(6/100)^t<1$, again
+contradicting \eqref{eq:taulow}. This proves
+Lemma~\ref{lem:labels}(2).

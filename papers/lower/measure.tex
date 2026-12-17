@@ -1,0 +1,93 @@
+\section{A family of quadratic measurements}\label{sec:measure}
+
+Write $*$ for convolution of finitely supported arrays on $\Z^n$,
+extending arrays by zero. Fix a depth $0\le i<t$ and abbreviate
+$d=D_i$, $I=[d]^n$, $P=3d-1$. Axis indices run from $0$ to
+$n-1$. At this node use one child for each choice
+\[
+              1\le l\le n,\qquad G=2^g\ (0\le g\le T),
+                 \qquad 0\le h\le 3U
+\]
+with integral $l,g,h$. The number of choices is
+$w=n(T+1)(3U+1)$. Define for each axis $v$ and $r\in[d]$
+\[
+      e_v=\begin{cases}d^v&v<l,\\1&v\ge l,\end{cases}
+        \qquad \lambda_{v,r}=B^{G e_v}+r .
+\]
+Use the integer kernel supported on $[P+1]^n$ given there by
+\begin{equation}\label{low:eq:kernel}
+        R_a=B^{G h d^l}
+              \sum_{\rho\in I}\prod_{v=0}^{n-1}
+                         \lambda_{v,\rho_v}^{P-a_v}.
+\end{equation}
+The child of $y$ is
+\begin{equation}\label{eq:child}
+                  y'=\fr{R*y*y},
+\end{equation}
+with fractional parts taken entry by entry. This specifies the
+whole labelling. Since $P+2(d-1)<5d=D_{i+1}$, the child fits
+on $I_{i+1}$. No entry of the convolution is discarded.
+
+The purpose of $R$ is to include in a single array many
+positive definite quadratic forms, with their sizes controlled
+simultaneously. Here is the exact property we need.
+
+\begin{lemma}\label{low:lem:detect}
+For $0\ne z\in\R^I$ put $\tau=-\log_B \norm{z}_\infty^2$.
+If
+\begin{equation}\label{low:eq:target}
+                    U G d^l\le\tau\le 2U G d^l ,
+\end{equation}
+then some $h$ and some entry $a$ satisfy
+\[
+           B^{-3G}\le (R*z*z)_a\le 2B^{-2G}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $Z(X)=\sum_{\nu\in I}z_\nu\prod_v X_v^{\nu_v}$ and
+$\lambda_\rho=(\lambda_{v,\rho_v})_v$. For $0\le q<d^l$
+write $q=\sum_{v<l}q_vd^v$ in base $d$, padding with $q_v=0$
+for $v\ge l$. Take the entry $a_v=P-q_v$. All pairs of array
+indices $\nu,\mu$ then have $a-\nu-\mu\in[P+1]^n$ since
+$P-3(d-1)\ge0$. Expanding the entry gives
+\begin{equation}\label{eq:form}
+ F_{h,q}:=(R*z*z)_a
+   =B^{G h d^l}\sum_{\rho\in I}
+       \left(\prod_v\lambda_{v,\rho_v}^{q_v}\right)
+                                      Z(\lambda_\rho)^2 .
+\end{equation}
+
+First we compare $F_{0,0}$ with $\norm{z}_\infty^2$.
+The nodes in one variable are distinct integers. In its
+Lagrange interpolation formula the denominator of each basis
+polynomial has absolute value at least one, and the sum of the
+absolute coefficients of its numerator is at most
+\[
+               (1+2B^{G e_v})^{d-1}\le B^{2dG e_v}.
+\]
+Multiplying the interpolation formulas over the axes and
+using $d\sum_v e_v\le 3n d^l$ gives
+\[
+       \norm{z}_\infty\le |I| B^{6nG d^l}
+                              \max_\rho|Z(\lambda_\rho)|.
+\]
+Indeed $d\sum_{v<l}d^v\le2d^l$ and the other axes contribute
+at most $nd$. Direct evaluation gives the reverse comparison
+with the same factor. Since $|I|\le M\le K\le B$, we obtain
+\begin{equation}\label{eq:baseform}
+       B^{-15nG d^l}\norm{z}_\infty^2
+           \le F_{0,0}\le B^{15nG d^l}\norm{z}_\infty^2.
+\end{equation}
+
+Now read the forms in order of $h d^l+q$. For each $\rho$ the
+weight of $Z(\lambda_\rho)^2$ is $B^{G(hd^l+q)}$ times a factor
+in $[1,(1+d/B)^{nd}]\subseteq[1,2]$. The last inclusion follows
+from $nd^2/B\le1/2$ by \eqref{eq:scales} and the choice of $B$.
+All summands are nonnegative, and \eqref{eq:baseform} gives
+a positive sum. The ratio of consecutive forms thus lies in
+$[B^G/2,2B^G]$, including at any change of digits.
+By \eqref{low:eq:target}, \eqref{eq:baseform} and $U=100n$,
+the first value is below $B^{-3G}$ and $F_{3U,0}>1$.
+The first value at least $B^{-3G}$ proves the assertion.
+\end{proof}

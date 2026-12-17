@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\XeTeXrevision\else
+  \ifdefined\directlua\else\usepackage[utf8]{inputenc}\fi
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{microtype,xcolor}
+\definecolor{navy}{HTML}{163D60}
+\definecolor{greenblue}{HTML}{10605A}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=greenblue,urlcolor=greenblue,
+ pdfauthor={Dominic H}, pdftitle={A double exponential bound for arithmetic progressions in dense sets},
+ pdfsubject={Common progression partitions for completion functions}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\G}{\mathbb F_p}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\sgnspan}[1]{\left[#1\right]_{\pm}}
+\newcommand{\ds}{\dim_{\pm}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\DeclareMathOperator{\Ent}{H}
+\begin{document}
+\begin{center}
+ {\LARGE\bfseries A double exponential bound for\\[3pt]
+ arithmetic progressions in dense sets\par}
+ \vspace{9pt}
+ {\large Dominic H\par}
+ \vspace{4pt}
+ {\small 17 December 2026\par}
+ \vspace{4pt}
+ {\small Lean proofs and sources\quad \url{https://github.com/hdPotato34/van-der-waerden}\par}
+\end{center}
+\begin{abstract}
+We prove that every subset of density at least $1/r$ in an interval
+of length at least $\exp\exp(k^{128}\log^2(2r))$ contains a nonconstant
+$k$-term arithmetic progression for $k\ge3$ and $r\ge2$. In particular
+this gives the same bound for the van der Waerden number $W(r,k)$.
+The main result on functions approximates a family of progression
+completion counts on a common partition into long progressions.
+An entropy argument gives a predictor on a punctured cube. To
+remove one shift we smooth the law of two lists of observations.
+The frequencies used for smoothing have small joint dissociated
+dimension on every grid of differences. We use this constraint to
+transfer identities for the frequencies between different points
+of a box, with new terms depending on fewer variables.
+We provide a Lean verification of the quantitative conclusions.
+\end{abstract}
+
+\input{results}
+\input{grid}
+\input{smoothing}
+\input{descent}
+\input{spectra}
+\input{mask}
+\input{guards}
+\input{simultaneous}
+\input{records}
+\input{packets}
+\input{propagation}
+\input{transfer}
+\input{schedule}
+\input{relative}
+\input{dual}
+\input{verification}
+
+\paragraph{Relation to the combined manuscript.}
+This is the standalone version of Part~I of
+\emph{Upper and lower bounds for van der Waerden numbers}
+by the same author.
+
+\paragraph{Verification and contributions.}
+The \href{https://github.com/hdPotato34/van-der-waerden/blob/v1.0.0/VERIFICATION.md}{verification guide}
+in version 1.0.0 of the companion repository lists the Lean and
+Mathlib versions and the commands for rebuilding and replaying
+the proofs.
+The axioms found in the checked proofs are propositional
+extensionality, classical choice and quotient soundness.
+The formal results are the specified statements. Some of the
+intermediate arguments and bounds differ in the exposition.
+
+OpenAI Codex contributed to the mathematical arguments, writing,
+Lean formalization and verification.
+
+\clearpage
+\appendix
+\input{numerical}
+
+\clearpage
+\input{references}
+\end{document}

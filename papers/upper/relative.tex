@@ -1,0 +1,158 @@
+\section{Density increments from completion functions}
+\label{sec:relative}
+
+The discrepancy in a progression count at density $\delta$ has
+scale $\delta^k$. A direct use of this discrepancy gives a density
+gain of the same order. To obtain a \emph{relative} gain we keep
+the exceptional slot fixed, estimate the contribution from its
+upper tail, and only then take the complement of a truncated test.
+In particular the number of increments is logarithmic in the
+reciprocal density for fixed $k$.
+
+\begin{lemma}\label{lem:increment}
+Let $k\ge3$ be an integer and $r\ge2$ be real. Put
+\[
+ s=k-1,\quad \lambda=1+\frac{1}{65536k^2},\quad
+ \xi=\frac{r^{-k}}{32768k^3},\quad
+ H=\big((3+k)/\xi\big)^{(k+1)^{C_{\rm app}}},\quad B=4H\log(4/\xi),
+\]
+where $C_{\rm app}$ is an admissible power in Theorem~\ref{thm:approx}. Suppose $\log n\ge B$
+and $A\subseteq I=[0,n)\cap\Z$ has density $\delta\ge1/r$ and
+contains no nonconstant $k$-term progression. Then some ordinary
+progression contained in $I$ has length at least $L=n^{1/(2H)}$
+and density of $A$ at least $\lambda\delta$.
+\end{lemma}
+
+\begin{proof}
+We have $n\ge16kr^k$ by the size assumption. Choose a prime
+$2n<p<4n$ by Bertrand's postulate and identify $I$ with a subset
+of $\F$. Unsubscripted averages in this proof use the whole group.
+
+\paragraph{Completion functions.}
+Write
+\[
+  \Lambda(g_0,\ldots,g_{k-1})=\E_{x,y\in\F}\prod_{j=0}^{k-1}g_j(x+jy).
+\]
+For any distinguished slot $i$, consider inputs $g_j$ at the
+other slots that take at most two values in $[0,1]$. The function
+\[
+             V(t)=\E_{y\in\F}\prod_{j\ne i}g_j(t+(j-i)y)
+\]
+gives $\Lambda=\E g_i V$ by changing variables. The $s$ letters
+$g_j(t+(j-i)y)$ satisfy \eqref{eq:invariance} since $p>k$. Their total log alphabet size is
+at most $k$. Here $v_j(z)=-z/(j-i)$. Theorem~\ref{thm:approx} with $a=1$, $M=k$
+and error $\xi$ uses precisely the parameter $H$.
+
+\paragraph{An upper estimate under the absence of an increment.}
+Suppose the conclusion of the lemma fails. Each such $V$ has
+an approximant $V_*$ with values in $[0,1]$, constant on an
+ordinary progression partition of $[p]$ with at most $p/p^{1/H}$
+parts, and with $\|V-V_*\|_1\le\xi$. The partition may depend on $V$.
+Intersecting it with $I$ gives ordinary progressions. Those of length
+less than $L$ together have normalized mass at most
+\[
+                      Lp^{-1/H}\le n^{-1/(2H)}\le\xi.
+\]
+Consequently for any function $W$ constant on this partition and
+taking values in $[0,U]$ we have
+\begin{equation}\label{eq:relative-upper}
+         \E(1_A-\lambda\delta1_I)W \le U\xi .
+\end{equation}
+Indeed, each long intersection contributes at most zero by the
+assumed failure of the increment. Taking $W=V_*$ and using
+$|1_A-\lambda\delta1_I|\le2$ gives
+\begin{equation}\label{eq:relative-replace}
+              \E 1_A V\le\lambda\delta\,\E 1_I V+3\xi .
+\end{equation}
+This also holds when $\lambda\delta>1$.
+
+\paragraph{Choosing a signed discrepancy.}
+A modular $k$-term progression lying in $I$ has zero integer
+second differences, since each is divisible by $p$ and has absolute
+value less than $p$. If nonconstant, it is therefore an ordinary
+progression, possibly in reverse order. Thus $A$ has at most $n$
+ordered progressions including the constant ones.
+In $I$ there are at least $n^2/(8k)$ by taking starts $0\le x<n/2$
+and positive steps up to $\lfloor n/(2k)\rfloor$. Hence
+\[
+  \Lambda(\delta1_I,\ldots,\delta1_I)-\Lambda(1_A,\ldots,1_A)
+     \ge \frac{\delta^k n^2/(8k)-n}{p^2}
+     \ge \frac{\delta^k}{256k}.
+\]
+Replacing the inputs of the first average by $1_A$ one at a time,
+some slot $i$ therefore has a completion function $T$ with
+\begin{equation}\label{eq:relative-deficit}
+          \E(\delta1_I-1_A)T\ge \tau,\qquad
+          \tau=\frac{\delta^k}{256k^2}\ge128k\xi .
+\end{equation}
+Each other input defining $T$ is either $1_A$ or $\delta1_I$.
+
+\paragraph{Controlling the upper tail.}
+Set $U=4\delta^{k-1}$ and $D=\{t\in I:T(t)>U\}$.
+The quantity $\E 1_D T$ is itself a progression average with
+$1_D$ in slot $i$. Keep this slot fixed and apply
+\eqref{eq:relative-replace} once to each slot containing $1_A$,
+extracting the scalar $\lambda\delta$ after each replacement and
+leaving $1_I$ at that slot. The new completion functions still have
+two-valued inputs in $[0,1]$, including the fixed $1_D$.
+The scalar multiplying any error term is at most
+$\lambda^{k-1}<3$, even when $\lambda\delta>1$.
+After all replacements the other $k-1$ inputs supply a factor
+at most $\lambda^{k-1}\delta^{k-1}$. Thus
+\[
+  \E 1_D T\le 3\delta^{k-1}\E 1_D+9k\xi
+             \le \tfrac34 \E 1_D T+9k\xi .
+\]
+It follows that $\E 1_D T\le36k\xi$. With $T_0=\min(T,U)$, the sign
+in \eqref{eq:relative-deficit} now gives
+\[
+       \E(\delta1_I-1_A)T_0
+       \ge\tau-\delta\,\E 1_D T\ge \tau/2 .
+\]
+
+Take the partition and approximant $T_*$ for $T$ as above.
+Then $W=U-\min(T_*,U)$ is constant on the parts and lies in $[0,U]$.
+Since $\E(\delta1_I-1_A)=0$ and truncation is contractive,
+\[
+ \begin{aligned}
+  \E(\delta1_I-1_A)T_0
+   &\le \xi+\E(1_A-\delta1_I)W\\
+   &\le \xi+U\xi+U(\lambda-1)\delta\\
+   &\le 5\xi+\tau/64<\tau/2 ,
+ \end{aligned}
+\]
+using \eqref{eq:relative-upper}. This contradiction proves the lemma.
+In particular if $\lambda\delta>1$, the original assumptions at this
+length were impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the same parameters throughout the iteration. Rescaling an
+ordinary progression to an interval preserves the absence of
+nonconstant progressions. Put $b=\log(2r)$ and
+$m=\lceil 2^{17} k^2\log r\rceil+1$. We have $\lambda^m>r$
+because $\log\lambda\ge(\lambda-1)/2$. If
+$\log N\ge (2H)^m B$, Lemma~\ref{lem:increment} can be applied
+$m$ times, since each step retains at least $1/(2H)$ of the
+logarithmic length. This would give density greater than one.
+Consequently
+\[
+                    N_0=\left\lceil\exp((2H)^m B)\right\rceil
+\]
+suffices for the density assertion. For integral $r$ apply it
+to a largest colour class to obtain $W(r,k)\le N_0$.
+
+Finally $\log(2(3+k)/\xi)\le 20kb$, $B\le(2H)^2$ and
+$m+3\le 2^{18}k^2b\le k^{14}b$. The ceiling costs at most a
+factor two in $\log N_0$. Thus
+\[
+       \log\log N_0\le(m+3)\log(2H)
+          \le k^{18}(k+1)^{C_{\rm app}} b^2\le k^C b^2
+\]
+for an absolute $C$, using $20k\le k^4$. In particular when
+$C_{\rm app}=82$, as proved in Appendix~\ref{sec:numerical}, $(k+1)^3\le k^4$ for
+$k\ge3$ implies $(k+1)^{82}\le k^{110}$ and we may take $C=128$.
+This gives both assertions, since an integer
+$N$ at or above the real threshold in the statement is at least
+$N_0$.
+\end{proof}

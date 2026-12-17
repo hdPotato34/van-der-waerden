@@ -1,0 +1,104 @@
+\ifdefined\Combined
+\subsection{Density and approximation}\label{sec:verify}
+\else
+\section{Formal verification}\label{sec:verify}
+\fi
+
+The accompanying Lean 4 development proves the following
+numerical versions. The names are in the namespace
+\texttt{Scales.Double}.
+\begin{center}
+\small
+\begin{tabular}{lll}
+\hline
+Result & Power & Lean declaration\\
+\hline
+Theorem~\ref{thm:main}, real $r$ & $128$ & \texttt{density\_real}\\
+Inverted estimate for $r_k(N)$ & $64$ in denominator
+    & \texttt{avoiding\_card}\\
+Theorem~\ref{thm:main}, least $W(r,k)$ & $128$ &
+    \texttt{van\_der\_waerden}\\
+Theorem~\ref{thm:approx} & $82$ & \texttt{common\_approximation}\\
+Corollary~\ref{cor:dual} & $85$ & \texttt{uniformity\_tests}\\
+\hline
+\end{tabular}
+\end{center}
+
+The file \texttt{DStatement.lean} gives both arithmetic
+progression conclusions for integer parameters using only
+finite sets, natural numbers, colourings and the real logarithm.
+The definition of $W$ in \texttt{DVerified.lean} uses the least
+forcing length. Its existence and minimality are proved for
+$k\ge3$, $r\ge2$. The two partition results in
+\texttt{DPaper.lean} use a bijection from the disjoint union
+of the progression index sets to the whole interval. Thus the
+length bound holds for every part, including parts at the ends.
+
+\paragraph{Proof organization.}
+The density and common approximation proofs both use \texttt{spectral} in
+\texttt{DSpectral.lean}, the box estimate of
+Section~\ref{sec:drop} for the moving letters in a table with
+a common alphabet. The order of the axes is immaterial. The
+formal construction takes the initial scale $M^{(n+2)^{25}}$,
+including the cost of preparing records. The width divisor
+per round is this scale raised to $(n+2)^{38}$. The total
+cost, including the size hypotheses, fits $M^{(n+2)^{66}}$
+by $(n+1)(n+4)\le(n+2)^3$. In dimension zero it uses
+simultaneous approximation directly.
+
+The formal entropy estimates use a probability mass kernel,
+so its values are the densities of Section~\ref{sec:smooth}
+divided by $p$. The formal relative entropy is real-valued.
+Absolute continuity is established where needed, before
+applying inequalities that require the support condition.
+
+The grid predictor in the formalization uses exponential
+weights. Instead of the conditional entropy calculation of
+Section~\ref{sec:grid}, the update at a cell uses a coordinate
+of largest rounded prediction error and its sign. The total
+gain is bounded by the log number of possible arrays. The
+common approximation then uses the centred payoff and gluing
+of Section~\ref{sec:drop}. The general test corollary uses
+$\eta=\epsilon/(16K)$, allowing a factor of two for radial
+projection.
+
+\paragraph{A shorter route for the density estimate.}
+The arithmetic progression proof in Lean is independent of the
+common partition conclusion. We describe the main difference.
+In the absence of an increment on progressions of length at
+least $L$, the signed function
+\[
+                 w=(1_A-\lambda\delta1_I)/2
+\]
+has sum at most $L$ on \emph{every} ordinary progression in
+$[p]$, by intersecting with $I$. Test the output of a scalar
+table against $w$. In the shift reduction one can now select
+a single cyclic segment $z+v[W]$ supporting a large score.
+For the next table give the root the signed weight on that
+segment, zero outside the segment in its new index field.
+A progression of indices inside $[W]$ maps to a progression
+with at most one wrap modulo $p$ since $vW\le p$. Hence the
+sum bound changes from $L$ to $2L$. When no shift coordinates remain,
+the output is constant, so a large score would violate the sum
+bound. The precise iteration is \texttt{Order.score\_tiny}.
+
+For this argument the scalar predictor and true completion
+need to agree after a possibly discontinuous modification,
+including the truncated complement in Section~\ref{sec:relative}.
+For integer $r$ put $m=2^{19}k^3r^k$. For uniform $j\in[m]$, give $x\in[0,1]$
+the bin
+\[
+             b_j(x)=\left\lfloor
+               \frac{\lfloor m^2x\rfloor+j}{m}\right\rfloor .
+\]
+Since $\sum_{j\in[m]} b_j(x)=\lfloor m^2x\rfloor$ and the bins
+are monotone, $\Pr_j(b_j(x)\ne b_j(y))\le m|x-y|+1/m$.
+For each predictor and target, averaging fixes one displacement
+with a small mean probability of disagreement. On the agreement
+event every function of the bin agrees. The resulting one-sided
+estimate holds simultaneously for all postprocessings with
+values in $[0,U]$ for the specified bound $U$. The result is
+\texttt{Order.post\_estimate}. Applying the upper-tail
+calculation and iterating gives power $127$ for integral
+reciprocal densities. The final unit of slack covers rounding
+up the forcing length or replacing a real $r$ by $\lceil r\rceil$.

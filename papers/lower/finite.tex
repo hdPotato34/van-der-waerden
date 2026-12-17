@@ -1,0 +1,76 @@
+\section{Colourings and signs on prime cycles}\label{sec:finite}
+
+\begin{proof}[Proof of Theorem~\ref{thm:colour}]
+Let $u$ be determined by
+\[
+                  K_u\le2k\log r<K_{u+1}.
+\]
+In particular $u\to\infty$ uniformly in $r\ge2$ as $k\to\infty$,
+and $k\le K_{u+1}$. Use the parameters of Section~\ref{sec:params}
+with
+\[
+            t=\min\{2u^4,\lfloor\log_2 k\rfloor-1\}.
+\]
+Take a prime $p$ as in \eqref{eq:prime}. In a nonconstant
+progression modulo $p$ the $k$ entries are distinct, and we
+may lift the start and step to integers and use the periodic
+labelling. By Lemma~\ref{lem:labels} each word has at least
+$k/2^t$ distinct labels.
+
+Colour each label independently and uniformly in $r$ colours.
+The probability that a given word is monochromatic is at most
+\[
+       r^{1-k/2^t}\le\exp\left(-\frac{k\log r}{2^{t+1}}\right)
+                     \le\exp(-K_u/2^{t+2}),
+\]
+since $2^{t+1}\le k$. The log number of words is at most
+$(1+\log k)2^{6u^8-u^7/2}=o(K_u/2^{t+2})$ by
+$\log k=O(u^8)$ and $t\le2u^4$. The union bound proves
+existence.
+
+To evaluate \eqref{eq:large}, $L=6u^8+O(u^7)$ and
+$\sqrt{2L/3}=2u^4(1+O(1/u))$. Thus
+\[
+     t+1=s\left(1+O\left(\frac1u+\frac1{\log k}\right)\right).
+\]
+Indeed the two arguments in the minimum have these relative
+errors separately. Since $s^2/2\le L/3$, the same comparison
+applies to $6u^8-t^2/2-2u^7$ and $L-s^2/2$. This proves
+the claimed uniform estimate.
+\end{proof}
+
+We record a tail estimate that will also be used under
+conditioning. If $\sigma_i$ are independent uniform signs,
+$|c_i|\le m_i$, $\sum_i m_i=h$ and $0\le m_i\le R$, then
+\begin{equation}\label{eq:tail}
+       \Pr\left(\left|\sum_i c_i\sigma_i\right|\ge\eta h\right)
+                 \le 2\exp\left(-\frac{\eta^2 h}{2R}\right)
+                      \quad(\eta,h,R>0).
+\end{equation}
+Indeed $\cosh x\le e^{x^2/2}$ bounds the moment generating
+function at $z$ by $\exp(z^2\sum_i m_i^2/2)$, and
+$\sum_i m_i^2\le Rh$. Apply Markov's inequality to both
+signs at $z=\eta/R$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cycle}]
+Use $K_u\le k<K_{u+1}$ and $t=2u^4$. Give the labels
+independent uniform signs. For each word arising from a nonzero
+step modulo $p$, apply \eqref{eq:tail}
+with the multiplicities of its labels, $R=2^t$, $h=k$ and
+$\eta=2^{-u}$. The log count \eqref{eq:wc} is
+$o(2^{-2u}K_u/2^t)$, so some signing has discrepancy below
+$2^{-u}k$ for every such word. By \eqref{eq:large},
+\[
+  \log_2\log p\ge8u^{12}-4u^{11},\qquad
+  \log_2 k=6u^8+O(u^7).
+\]
+As $8/6^{3/2}=\sqrt{8/27}$, this gives the claimed
+constant after conversion to natural logarithms.
+\end{proof}
+
+For example, one can restrict these signs to $[p]$.
+One can also periodically extend them to $\Z$ when only
+steps $1,\ldots,p-1$ are required. Every multiple of the
+period would then give constant progressions. To control
+all large steps in the same signing we shall use an infinite
+sequence of grids.

@@ -1,0 +1,178 @@
+\section{Counting words by the integer parts}\label{sec:count}
+
+We next treat arbitrary words of labels, with no repeated-label
+assumption. Throughout this section fix a length $h\ge2$ and a
+statistic $e:[h]\to\Z$ with $|e(j)|\le h$. We allow the root
+to be any sequence of vectors of the form
+\begin{equation}\label{eq:rootgeneral}
+             y_j=\fr{A+jC+e(j)F},
+\end{equation}
+for real arrays $A,C,F$. Addition and multiplication by a
+scalar are entrywise. This includes the affine radix orbit,
+with $F=0$.
+
+\subsection{The representation along one path}
+
+Embed all arrays by zero padding into the common group
+$\Gamma=(\Z/D\Z)^n$ of order $M$. Convolution on this group
+agrees with ordinary convolution in \eqref{eq:child} by the
+support bound there. The intermediate representations below
+may use the whole group. Write $\delta$ for the array with
+value one at zero and zero elsewhere, the convolution identity.
+All powers of arrays in this section are convolution powers,
+including $X^{*0}=\delta$.
+
+At a node of depth $i$ we represent the current vector at slot
+$j$ by
+\begin{equation}\label{eq:raw}
+       y_j=\fr{Y_j},\qquad
+       Y_j=\sum_{\alpha}P_{\alpha,j}*L_\alpha.
+\end{equation}
+The $L_\alpha$ are common to all slots. Their entries may be
+taken in $[0,1)$, and may vary with the choice of word.
+The $P_{\alpha,j}$ are integer arrays. When reaching this node
+we will already know them for all slots. They are all the
+products, with exponents in the indicated ranges, of the
+following generators.
+\begin{center}
+\begin{tabular}{lc}
+\hline
+Generator & Maximum exponent\\
+\hline
+$j\delta$, $e(j)\delta$ & $2^i$ each\\
+$N_{\nu,j}$ from depth $\nu$, $0\le\nu<i$ & $2^{i-\nu}$\\
+\hline
+\end{tabular}
+\end{center}
+Here $N_{\nu,j}$ is one entire array of negative integer
+parts, defined at the earlier node on this path. Exponent
+vectors index the products even when their values happen to
+coincide. Formula \eqref{eq:rootgeneral} gives this representation
+at depth zero by using three of the four products. Reducing
+each entry of $L_\alpha$ modulo one leaves $y_j$ unchanged
+since every $P_{\alpha,j}$ is integral.
+
+For the current node set $N_{i,j}=-\lfloor Y_j\rfloor$,
+entrywise. This corrects the reduced expression $Y_j$. The
+correction can differ from the one for the original convolution.
+The record and this array are both determined by
+$\lfloor B^H Y_j\rfloor$, as $B^H$ is a positive integer.
+Once these integers are fixed we have an \emph{exact} equality
+\[
+                   y_j=\sum_\alpha P_{\alpha,j}*L_\alpha+N_{i,j}.
+\]
+Regard the last summand as the new generator with coefficient
+array $\delta$. Denote the resulting exponent vectors and
+arrays by $\alpha,\widehat P_{\alpha,j},\widehat L_\alpha$,
+with the new exponent set to zero on the old terms.
+To pass to a child with kernel $R$ expand $R*y_j*y_j$ and
+group by $\beta=\alpha+\alpha'$. The new coefficient array is
+\begin{equation}\label{eq:grouping}
+                 L'_\beta=
+        \fr{\sum_{\alpha+\alpha'=\beta}
+                     R*\widehat L_\alpha*\widehat L_{\alpha'}} .
+\end{equation}
+Use zero when there are no such pairs. This works because
+$\widehat P_{\alpha,j}*\widehat P_{\alpha',j}$ is the same
+integer array for every pair with sum $\beta$. This identity
+uses commutativity and associativity of convolution.
+The powers of old generators have at most doubled, and the
+new exponent is at most two. The real coefficients in
+\eqref{eq:grouping} are multiplied \emph{before} reduction.
+Only products by integer arrays are used to discard integer
+parts. Thus \eqref{eq:raw} holds at the child.
+
+\subsection{A simultaneous floor code}
+
+The following elementary observation gives a convenient count
+including ties. It avoids any dependence on the size of $R$.
+
+\begin{lemma}\label{lem:code}
+Let $D_0$ be an $a$ by $v$ integer matrix with entries of
+absolute value at most $b_0\ge1$. As $z$ varies in $[-1,1]^v$
+the number of distinct vectors $\lfloor D_0z\rfloor$ is at most
+\[
+                  \big(2a b_0(vb_0+1)+1\big)^v .
+\]
+\end{lemma}
+\begin{proof}
+For $w=\lfloor D_0 z\rfloor$ use the code $D_0^{\mathsf T}w$.
+If $w,w'$ have the same code then
+\[
+         0=\langle z-z',D_0^{\mathsf T}(w-w')\rangle
+          =\langle D_0z-D_0z',w-w'\rangle .
+\]
+Each summand on the right is nonnegative, and strictly positive
+where the floors differ. Hence $w=w'$. Each code entry is an
+integer of absolute value at most $a b_0(vb_0+1)$.
+\end{proof}
+
+The number of types at depth $i$ is bounded by
+\begin{equation}\label{eq:types}
+    (1+2^i)^2\prod_{\nu=1}^i(1+2^\nu)
+               \le 2^{(i+5)(i+6)/2}.
+\end{equation}
+Set
+\[
+        V=M\,2^{(t+5)(t+6)/2},\qquad X=h+V+2+B^H .
+\]
+In \eqref{eq:raw} there are at most $V$ scalar real parameters,
+one per array entry and type. Let $C_i$ bound the absolute
+entries of all $P_{\alpha,j}$ at depth $i$. We may take
+\[
+                              C_i=X^{16^{i+1}}.
+\]
+Indeed $h^2$ suffices at the root. At depth $i$ each entry
+of $N_{i,j}$ has absolute value at most $VC_i+1\le C_i^3$.
+Each product of old generators with doubled bounds splits as
+a convolution of two old products by splitting every exponent.
+Its entries have absolute value at most $MC_i^2\le C_i^3$.
+Each power through two of the new generator has bound
+$MC_i^6\le C_i^7$. Convolving the two resulting arrays costs
+at most $C_i^{11}\le C_{i+1}$, as asserted.
+
+For any fixed $P_{\alpha,j}$, the $hM$ entries of $B^H Y_j$
+over all slots are linear forms in at most $V$ real variables
+with integer coefficients bounded by $B^H C_i$. On a fibre of
+the earlier observations we may let the arrays $L_\alpha$ range
+over the full unit cube for this upper bound.
+This follows also by writing a convolution entry as
+$\sum_x P_{\alpha,j}(a-x)L_\alpha(x)$.
+By Lemma~\ref{lem:code} the number of choices of all the
+new floors is at most $C_i^{10V}$. Here $h,M,V,B^H\le C_i$,
+so the base in the lemma is at most
+$2C_i^2 C_i^2(C_i^3+1)+1\le C_i^{10}$.
+
+We can encode every path independently, repeating its earlier
+observations. At one path the conditional counts just proved
+multiply, since the preceding floors fix the integer arrays.
+There are at most $(w+1)^{t+1}$ paths of length at most $t$,
+including the empty one. Summing the geometric series in the
+exponent along each path, we obtain the bound
+\begin{equation}\label{low:eq:cost}
+       X^{\,16^{t+3} V (w+1)^{t+1}}
+\end{equation}
+for the number of words at fixed $e$.
+
+\subsection{The additional floor on a grid}
+
+For $x_j=\lambda\lfloor a+dj\rfloor$ take
+\[
+       e(j)=\fl{\fr{a}+j\fr{d}},\qquad
+       x_j=\lambda(\lfloor a\rfloor+j\lfloor d\rfloor+e(j)).
+\]
+Then $0\le e(j)\le h$ and the root again has the form
+\eqref{eq:rootgeneral}. Applying Lemma~\ref{lem:code} with
+$a$ there equal to $h$, $v=2$, $b_0=h$ gives at most
+$(2h^2(2h+1)+1)^2$ choices of $e$.
+
+To finish the count, note that
+\begin{align*}
+    \log_2 V&\le6u^8-u^7+O(u^6),\\
+    \log_2\big(16^{t+3}(w+1)^{t+1}\big)&=O(u^4\log u),\\
+    \log X&\le (1+\log h)\,2^{O(u^6)} .
+\end{align*}
+For the last bound use $\log_2 b,\log_2 D=O(u^6)$, so that
+$H\log B=2^{O(u^6)}$. The resulting log count, including the
+extra $O(\log h)$ for the grid, is at most \eqref{eq:wc}
+for all sufficiently large $u$. This finishes the label lemma.

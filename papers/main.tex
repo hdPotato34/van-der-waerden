@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\XeTeXrevision\else
+  \ifdefined\directlua\else\usepackage[utf8]{inputenc}\fi
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{microtype,xcolor}
+\definecolor{navy}{HTML}{163D60}
+\definecolor{greenblue}{HTML}{10605A}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=greenblue,urlcolor=greenblue,
+ pdfauthor={Dominic H}, pdftitle={Upper and lower bounds for van der Waerden numbers},
+ pdfsubject={Density increments, iterated convolution and progression discrepancy}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\G}{\mathbb F_p}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\sgnspan}[1]{\left[#1\right]_{\pm}}
+\newcommand{\ds}{\dim_{\pm}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\DeclareMathOperator{\Ent}{H}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\lab}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\cst}{c_*}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Combined}{}
+\setcounter{tocdepth}{1}
+\begin{document}
+\begin{center}
+ {\LARGE\bfseries Upper and lower bounds for\\[3pt]
+ van der Waerden numbers\par}
+ \vspace{9pt}
+ {\large Dominic H\par}
+ \vspace{4pt}
+ {\small 17 December 2026\par}
+ \vspace{4pt}
+ {\small Lean proofs and sources\quad \url{https://github.com/hdPotato34/van-der-waerden}\par}
+\end{center}
+\begin{abstract}
+We prove $\log\log W(r,k)\le k^{128}\log^2(2r)$ for $r\ge2$,
+$k\ge3$, and $\log\log W(2,k)\ge
+(\sqrt{8/(27\log 2)}-o(1))(\log k)^{3/2}$. In particular
+$W(2,k)$ eventually exceeds $\exp(k^A)$ for every fixed $A$.
+We also give a lower bound uniform in the number of colours.
+For the upper bound we prove a density theorem by approximating
+progression completion counts on a common partition into long
+progressions. For the lower bound we iterate quadratic measurements
+by convolution. We obtain signings of prime cycles with discrepancy
+$o(k)$ on every nonconstant progression of length $k$ and a single
+signing of the integers with a uniform estimate over a growing
+range of steps. The principal bounds have been formalized in Lean.
+\end{abstract}
+
+\section*{The bounds}
+\phantomsection\label{sec:bounds}
+Put $[N]=\{0,\ldots,N-1\}$. Write $W(r,k)$ for the least
+$N$ such that every $r$-colouring of $[N]$ contains a
+monochromatic progression $a+d[k]$ with $d>0$ \cite{vdW}.
+We use natural logarithms unless a base is indicated.
+
+\medskip
+\noindent\textbf{Main theorem.}
+\emph{For integers $r\ge2$, $k\ge3$,}
+\begin{equation*}
+                  \log\log W(r,k)\le k^{128}\log^2(2r).
+\end{equation*}
+\emph{For each $c<\sqrt{8/(27\log 2)}$ and all sufficiently large
+$k$ depending only on $c$,}
+\[
+                  c(\log k)^{3/2}<\log\log W(r,k)
+                         \qquad(r\ge2).
+\]
+\emph{More precisely, put $L=\log_2(k\log r)$ and
+$s=\min\{\sqrt{2L/3},\log_2 k\}$. For each $\epsilon>0$ and
+all sufficiently large $k$ depending only on $\epsilon$,}
+\[
+       (1-\epsilon)s(L-s^2/2)<\log_2\log W(r,k)
+                         \qquad(r\ge2).
+\]
+
+\begin{proof}
+Apply Theorem~\ref{thm:main} of Part~\ref{part:upper} to a
+largest colour class, with the integer threshold computed
+in Section~\ref{sec:relative}. For the lower bound,
+Theorem~\ref{thm:colour} of Part~\ref{part:lower} provides
+an avoiding colouring on a prime cycle of length $p$ with
+$\log_2\log p\ge(1-\epsilon)s(L-s^2/2)$.
+Restriction gives $p<W(r,k)$. At $r=2$, we have
+$s=\sqrt{2L/3}$ for large $k$, and
+$(\log 2)s(L-s^2/2)\sim\sqrt{8/(27\log 2)}\,(\log k)^{3/2}$.
+A binary colouring is allowed for every $r\ge2$.
+\end{proof}
+
+In particular $\log\log W(2,k)>A\log k$ eventually for every
+fixed $A$, by taking any fixed positive $c$ below the stated
+constant. Thus $W(2,k)>\exp(k^A)$ eventually.
+
+\paragraph{Two counts of possible observations.}
+The proofs use a common question in opposite ways. How many
+different arrays can the inputs to a progression produce?
+In Part~\ref{part:upper}, each input is unchanged in one direction.
+On a large grid there are too few input arrays to make every
+output hard to predict. This leads to a density increment.
+In Part~\ref{part:lower} we design labels with few possible words
+along progressions. Provided that no label occurs too often in
+one word, a random colouring of the labels can break every word
+at once. The two parts may be read independently.
+
+\clearpage
+{\small\tableofcontents}
+
+\clearpage
+\part{Progressions in dense sets}\label{part:upper}
+\input{upper/results}
+\input{upper/grid}
+\input{upper/smoothing}
+\input{upper/descent}
+\input{upper/spectra}
+\input{upper/mask}
+\input{upper/guards}
+\input{upper/simultaneous}
+\input{upper/records}
+\input{upper/packets}
+\input{upper/propagation}
+\input{upper/transfer}
+\input{upper/schedule}
+\input{upper/relative}
+\input{upper/dual}
+
+\clearpage
+\part{Iterated convolution and discrepancy}\label{part:lower}
+\input{lower/results}
+\input{lower/parameters}
+\input{lower/measure}
+\input{lower/lifting}
+\input{lower/count}
+\input{lower/finite}
+\input{lower/grids}
+\input{lower/signs}
+\input{lower/infinite}
+
+\clearpage
+\section{Formal verification}\label{sec:lean}
+
+\subsection{One forcing length}
+The two developments can be compiled independently.
+In \texttt{VanDerWaerden.lean}, the theorem
+\texttt{same\_forcing} proves by reflexivity that their
+predicates on $(r,k,N)$ agree. Both use the interval $[N]$,
+positive differences and a palette with $r$ available colours.
+The table lists conclusions in the namespace
+\texttt{VanDerWaerden}. The first two use the order predicates
+\texttt{IsLeast} and \texttt{IsGreatest}. In particular the
+second produces an attained maximum over avoiding subsets, with
+both the density estimate and its inversion.
+\begin{center}
+\small
+\begin{tabular}{ll}
+\hline
+Conclusion & Declaration\\
+\hline
+Least forcing length on the finite interval & \texttt{least\_interval}\\
+Extremal cardinality $r_k(N)$ and both estimates & \texttt{largest\_avoiding}\\
+Uniform estimate with $L,s$ and the upper bound & \texttt{bounds}\\
+Prime $k<p<W(r,k)$ with growth and avoidance & \texttt{prime\_sandwich}\\
+Natural logarithm bounds with any fixed $c<\cst$ & \texttt{two\_sided}\\
+$W(r,k)>\exp(k^A)$ eventually for each real $A$ & \texttt{superexponential}\\
+\hline
+\end{tabular}
+\end{center}
+In the last four statements the threshold for $k$ precedes the universal
+quantifier over $r$. The upper bound also holds for every
+$k\ge3$, as recorded below.
+For the binary estimate, \texttt{two\_sided} uses the signing in
+\texttt{discrepancy\_primes} with relative error strictly below
+one. This directly supplies an avoiding colouring for every palette.
+
+\input{upper/verification}
+\input{lower/verification}
+
+\paragraph{Verification and contributions.}
+The \href{https://github.com/hdPotato34/van-der-waerden/blob/v1.0.0/VERIFICATION.md}{verification guide}
+in version 1.0.0 of the companion repository lists the Lean and
+Mathlib versions and the commands for rebuilding and replaying
+the proofs.
+The axioms found in the checked proofs are propositional
+extensionality, classical choice and quotient soundness.
+The formal results are the specified statements. Some of the
+intermediate arguments and bounds differ in the exposition.
+
+OpenAI Codex contributed to the mathematical arguments, writing,
+Lean formalization and verification. The earlier results
+\cite{Paired,One,Cohen} are separate works in Cinna Davis's collection.
+
+\clearpage
+\appendix
+\input{upper/numerical}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\input{references}
+\end{document}

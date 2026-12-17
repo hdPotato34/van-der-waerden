@@ -1,0 +1,248 @@
+\section{Short lists controlling a row}\label{sec:guards}
+
+For $S\subseteq\F$ and $\rho>0$ put
+\[
+          B(S,\rho)=\{d\in\F:\|\xi d/p\|\le\rho\ (\xi\in S)\}.
+\]
+The frequencies controlling a row must have large coefficients
+in a single admissible family in one fewer variable. In particular
+a family built from a separate restriction on each row would
+not suffice. We first record how to prescribe one side of a
+convolution as the source of the frequencies.
+
+\begin{lemma}\label{lem:biased}
+Suppose $A,B:\F\to[0,1]$ have means at least $\beta>0$.
+Set $a=A/\E A$, $b=B/\E B$, $g=a*b$,
+$H=\lceil\log_2(2/\beta)\rceil$ and $l=8H+100$.
+There is $\Lambda$ of size at most $2^{118}H^4$ with
+$|\widehat B(\xi)|\ge\beta 2^{-l}$ for $\xi\in\Lambda$
+such that for $d\in B(\Lambda,2^{-l}/(1+|\Lambda|))$,
+\[
+              \tfrac12\E_x |g(x+d)-g(x)|\le 2^{-45}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:entropy} with densities $a,b$, constant
+letters and $m=2^{100} H l^2$. Both deficits are at most $H$.
+The total variation error on convolving $g$ by $K$ a total
+of $l$ times is at most $l\sqrt{H/(2m)}\le2^{-50}$.
+Retain frequencies satisfying $\widehat K_m(\xi)\ge1/2$ and
+$|\widehat b(\xi)|\ge2^{-l}$. Removing those failing the first
+condition costs at most $2^{-l}/\beta$ in sup norm, by
+$\sum_\xi|\widehat a(\xi)\widehat b(\xi)|\le1/\beta$.
+Removing those failing the second costs at most
+$2^{-l}/\sqrt\beta$ in $L^2$ by Parseval.
+Take a maximal dissociated subset $\Lambda$ of the retained
+frequencies. It has size at most $16mH\le2^{118}H^4$
+by \eqref{eq:chang}. On the specified shifts the remaining
+polynomial changes by at most $2\pi 2^{-l}/\beta$ in sup norm,
+since each frequency is a signed sum from $\Lambda$.
+The triangle inequality gives the claim.
+\end{proof}
+
+\subsection{Pairing the two sides of a relation}
+
+\begin{lemma}\label{lem:row}
+Suppose $0<b\le1$ and $0\le Y\le X$ on $\F^2$, with
+$x(a)=\sum_r X(a,r)\le1$, $\sum_{a,r}Y(a,r)\ge bp$ and
+$D_8(X)\le 2^{-100}R_8(Y)$. There is an absolute $C$ such that,
+writing $h=1+\log(1/b)$, there are a set $S\subseteq\F$,
+a radius $\zeta\ge e^{-Ch}$, and a subset $Y_*$ of the support
+of $Y$ satisfying
+\[
+       |S|\le Ch^4,\qquad
+       |\widehat x(\xi)|\ge e^{-Ch}\ \ (\xi\in S),\qquad
+       \sum_{(a,r)\in Y_*}Y(a,r)\ge b^{16}p/8 .
+\]
+On these points, whenever $a-a'\in B(S,\zeta)$,
+the difference $r-r'$ is a function only of $a-a'$.
+On the hits of any modular progression of length $w\ge2$
+and step $v$ with $v\in B(S,\zeta/w)$, the ordinates agree
+with a single affine function of the abscissa.
+\end{lemma}
+
+\begin{proof}
+Take eight points $(a_i,r_i)$ on the left of a relation
+$\sum_i a_i=\sum_i b_i$ and eight $(b_i,s_i)$ on the right.
+Use weight $Y$ at the first left position and $X$ at the other
+fifteen positions. Divide the total product weight by $p^{15}$
+and call the result $M_0$. We have
+\[
+           M_0\ge R_8(Y)+D_8(Y)\ge b^{16}.
+\]
+Indeed the middle expression is the squared $L^2$ norm of the
+eightfold normalized convolution of the projection of $Y$, of
+mean at least $b^8$. In the probability law obtained by
+normalization the chance of unequal ordinate sums is
+at most $D_8(X)/M_0\le2^{-100}$.
+
+For each total $z$ choose a most likely value $f(z)$ of the
+right ordinate sum given right abscissa sum $z$, under the
+product of the eight right weights. Use arbitrary values on
+empty fibres. Given the left tuple, the conditional right law
+is exactly that product law on the corresponding fibre. The
+modal choice has error at most that of the prediction by
+the left ordinate sum. Consequently
+\begin{equation}\label{eq:modal}
+       \Pr\Big(\sum_i r_i\ne f\big(\sum_i a_i\big)\Big)
+                                                    \le2^{-99}.
+\end{equation}
+
+\paragraph{Producing four independent inputs.}
+Write $b_{2i-1}+b_{2i}=a_i+d_i$ for $1\le i\le4$, so that
+$d_4=\sum_{j=5}^8 a_j-d_1-d_2-d_3$. The eight $a_i$, the first
+three $d_i$ and the four odd-indexed $b_i$ parametrize all
+abscissae bijectively. Summing out the right ordinates and
+averaging over each odd-indexed abscissa introduces the factor
+$y(a_i+d_i)$, where $y=x*x$.
+For $1\le i\le4$ put
+\[
+    W_i(a,r)=X_i(a,r)y(a+d_i),\qquad
+    m_i=p^{-1}\sum_{a,r}W_i(a,r),\qquad M=\prod_{i=1}^4m_i ,
+\]
+where $X_1=Y$ and $X_i=X$ otherwise. The data
+$d_1,d_2,d_3,(a_j,r_j)_{5\le j\le8}$ carry the subprobability
+measure defined by
+\[
+       \int H_1\,d\lambda
+       =\E_{d_1,d_2,d_3}\,p^{-4}
+         \sum_{(a_j,r_j)_{5\le j\le8}} H_1\prod_{j=5}^8 X(a_j,r_j).
+\]
+We have $\int M\,d\lambda=M_0$. At fixed data of positive
+weight, the first four pairs on the left are independent, with
+probability masses $W_i(a,r)/(pm_i)$. If $e$ denotes the
+conditional probability of failure in \eqref{eq:modal},
+$\int Me\,d\lambda\le2^{-99}M_0$.
+
+Take $\beta=b^{16}/4$. Discard data with $M<\beta$ or
+$e>2^{-80}$. Their mass with weight $M$ is at most
+$\beta+2^{-19}M_0<M_0/2$. Fix remaining data, so
+$1\ge m_i\ge\beta$ for every $i$. Put
+\[
+       U=a_1+a_2,\quad R=r_1+r_2,\qquad
+       V=a_3+a_4,\quad T=r_3+r_4 .
+\]
+The pairs $(U,R)$ and $(V,T)$ are independent and
+$\Pr(R+T\ne\Phi(U+V))\le2^{-80}$ for a translate $\Phi$
+of $f$ with a constant subtracted. Choose conditional modal
+values $P(U)$ of $R$ and $Q(V)$ of $T$. Each has error at
+most $2^{-80}$. For example, conditioning on $U,V,T$,
+the predictor $\Phi(U+V)-T$ cannot outperform $P(U)$.
+It follows that
+\begin{equation}\label{eq:pexider}
+            \Pr(P(U)+Q(V)\ne\Phi(U+V))\le3\cdot2^{-80}.
+\end{equation}
+
+\paragraph{Recovering frequencies of the full projection.}
+Apply Lemma~\ref{lem:biased} to the projections of $W_1,W_2$
+and to those of $W_3,W_4$, writing $\Lambda$ for the union
+of the two lists. With $H,l$ as there, put
+$\rho=2^{-l}/(1+|\Lambda|)$ and $B_0=B(\Lambda,\rho)$.
+Each of $U,V$ changes by at most $2^{-45}$ in total variation
+under translation by any $d\in B_0$. For each $\xi\in\Lambda$
+there is $j=2$ or $4$ such that
+\[
+     \beta 2^{-l}\le
+       \left|\sum_\nu\widehat x(\xi-\nu)\widehat x(\nu)^2
+                                      e_p(\nu d_j)\right|,
+\]
+by the form $x(a)y(a+d_j)$ of the second projection.
+Put $\omega=\beta 2^{-l}/4$.
+The terms with $|\widehat x(\xi-\nu)|<\omega$ contribute
+at most $\omega\sum_\nu|\widehat x(\nu)|^2\le\omega$ in
+absolute sum. Those with $|\widehat x(\nu)|<\omega$ contribute
+at most $\omega\sum_\nu|\widehat x(\xi-\nu)\widehat x(\nu)|
+\le\omega$. Choose a remaining term for each $\xi$ and let $S$
+contain both frequencies $\xi-\nu,\nu$ of each chosen term.
+Thus $|S|\le2|\Lambda|$, each coefficient has magnitude at
+least $\omega$, and $B(S,z)\subseteq B(\Lambda,2z)$ for any
+$z>0$. The convolution square from pairing the right entries
+is used precisely here.
+
+\paragraph{Determining increments.}
+Compare \eqref{eq:pexider} at $(U,V)$ and $(U+d,V-d)$ for
+$d\in B_0$. Their joint laws differ by at most $2^{-44}$
+in total variation. Thus
+\[
+          \Pr(P(U+d)-P(U)\ne Q(V)-Q(V-d))\le2^{-42}.
+\]
+The two increments are independent. Their agreement probability
+is bounded by the largest atom of the first. Choose $\psi(d)$
+such that
+\begin{equation}\label{eq:increment-law}
+                \Pr(P(U+d)-P(U)=\psi(d))\ge1-2^{-42}.
+\end{equation}
+If $d,e,d+e\in B_0$, use \eqref{eq:increment-law} at $U$
+for $d,d+e$ and at $U+d$ for $e$. The total probability of
+failure is at most $3\cdot2^{-42}+2^{-45}<1$, so
+$\psi(d+e)=\psi(d)+\psi(e)$.
+
+Choose an integer $J\ge1$ with
+$J\log(8/7)>|\Lambda|\log(4/\rho)$ and $J=O(1+H^5)$.
+Set $\zeta=\rho/(4J)$. For some $\theta\in[\rho/2,\rho]$,
+$B'=B(\Lambda,\theta)$ satisfies
+\begin{equation}\label{eq:overlap}
+        |B'\setminus(B'-c)|\le |B'|/8
+                                \qquad(c\in B(\Lambda,2\zeta)).
+\end{equation}
+In fact $|B(\Lambda,\rho/2)|\ge p(\rho/4)^{|\Lambda|}$
+by splitting each phase circle into $\lceil2/\rho\rceil$ bins
+and subtracting a fixed point of the largest cell. Divide
+$[\rho/2,\rho]$ into $J$ equal steps. At some step the size
+grows by at most $8/7$. Use the larger endpoint for $\theta$.
+Translation by $c$ sends the smaller set into the larger one,
+giving \eqref{eq:overlap}.
+
+For $u\in\F$ write $G_u=\{d\in B':P(u+d)-P(u)=\psi(d)\}$.
+By \eqref{eq:increment-law} and Markov's inequality, the event
+\[
+                    |G_U|>7|B'|/8,\qquad R=P(U)
+\]
+has probability at least $1/2$. For two occurrences $u,u'$
+with $c=u-u'\in B(S,\zeta)$, \eqref{eq:overlap} gives a
+$d\in G_u$ with $d+c\in G_{u'}$. Since $u+d=u'+d+c$,
+$P(u)-P(u')=\psi(d+c)-\psi(d)=\psi(c)$.
+
+Fix $(a_2,r_2)$ retaining probability at least $1/2$ over
+the first point, and take $Y_*$ to be the successful first
+points in the support of $W_1$. Their $Y$-mass is at least
+$m_1p/2\ge b^{16}p/8$. Cancelling the fixed second point gives
+$r-r'=\psi(a-a')$ under the claimed condition. On a progression
+as in the statement all $iv$ with $|i|<w$ are in $B(S,\zeta)$,
+so $\psi(iv)=i\psi(v)$ by the additive identity. This gives
+slope $\psi(v)/v$ for $v\ne0$ and constant values for $v=0$.
+Finally $H=O(h)$, $|\Lambda|=O(h^4)$ and both
+$\log(1/\zeta),\log(1/\omega)$ are $O(h)$, as required.
+\end{proof}
+
+\begin{corollary}\label{cor:guards}
+For an absolute $C$, let $b\ge2$ and $\log p\ge Cb$.
+For an admissible $c$ on $j\ge1$ variables, suppose a graph
+$r=f(y)$ on a domain of density at least $e^{-b}$ satisfies
+$|c(y,f(y))|\ge e^{-b}$. Designate any axis.
+There is a restriction to density at least $e^{-Cb}$ and
+one admissible $g$ on the remaining $j-1$ variables with
+the following properties on each retained row $h$.
+There is a list $S(h)$ of at most $Cb^4$ frequencies with
+$|g(h,\xi)|\ge e^{-Cb}$. The two conclusions on differences
+and progressions of Lemma~\ref{lem:row} hold on this row
+with $S=S(h)$ and $\zeta=e^{-Cb}$.
+\end{corollary}
+
+\begin{proof}
+Place the designated axis last and apply Lemma~\ref{lem:mask}
+to $X_h(a,r)=|c(h,a,r)|^2$ and its restriction $Y_h$ to the
+graph with $\tau=\gamma=e^{-b}$. Its hypotheses follow from
+\eqref{eq:admissible-mass} and Lemma~\ref{lem:product}.
+For $b_1=(e^{-2b}/2)^{15000}$ we need $p\ge1/b_1$, which
+is ensured by the stated bound. Use Lemma~\ref{lem:row}
+on the masked weights for each of the fraction at least
+$b_1$ of rows supplied by the mask. The selected points
+have joint density at least $b_1^{17}/8$, since their weights
+are at most one and the ordinates come from a graph.
+The full masked projection has Fourier coefficients
+$g(h,\xi)=c_W(h,\xi)$, admissible by Lemma~\ref{lem:closed}.
+All row-dependent choices were made after this common mask.
+The estimates follow from $\log(1/b_1)=O(b)$.
+\end{proof}

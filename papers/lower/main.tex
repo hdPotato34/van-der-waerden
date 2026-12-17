@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\XeTeXrevision\else
+  \ifdefined\directlua\else\usepackage[utf8]{inputenc}\fi
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{microtype,xcolor}
+\definecolor{navy}{HTML}{163D60}
+\definecolor{greenblue}{HTML}{10605A}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=greenblue,urlcolor=greenblue,
+ pdfauthor={Dominic H}, pdftitle={Iterated convolution and lower bounds for van der Waerden numbers},
+ pdfsubject={Discrepancy on prime cycles and a single signing of the integers}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\lab}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\cst}{c_*}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\begin{center}
+ {\LARGE\bfseries Iterated convolution and lower bounds\\[3pt]
+ for van der Waerden numbers\par}
+ \vspace{9pt}
+ {\large Dominic H\par}
+ \vspace{4pt}
+ {\small 17 December 2026\par}
+ \vspace{4pt}
+ {\small Lean proofs and sources\quad \url{https://github.com/hdPotato34/van-der-waerden}\par}
+\end{center}
+
+\begin{abstract}
+We prove $\log\log W(2,k)\ge(\sqrt{8/(27\log 2)}-o(1))(\log k)^{3/2}$
+and give a bound uniform in the number of colours. In particular
+$W(2,k)$ eventually exceeds $\exp(k^A)$ for every fixed $A$.
+For each sufficiently large $k$ there is a prime cycle of the
+indicated size with discrepancy $o(k)$ on all nonconstant
+progressions of length $k$.
+We also construct a single signing of the integers whose longest
+monochromatic progression of step $d$ has length at most
+$\exp(((27\log 2/8)^{1/3}+o(1))(\log\log d)^{2/3})$.
+The construction iterates integral quadratic measurements of
+chosen real representatives of torus points. Convolution permits the integer parts arising
+at all preceding levels to be collected by their multiplicities.
+We give a Lean verification of the finite and infinite conclusions.
+\end{abstract}
+
+\input{results}
+\input{parameters}
+\input{measure}
+\input{lifting}
+\input{count}
+\input{finite}
+\input{grids}
+\input{signs}
+\input{infinite}
+\input{verification}
+
+\paragraph{Relation to the combined manuscript.}
+This is the standalone version of Part~II of
+\emph{Upper and lower bounds for van der Waerden numbers}
+by the same author.
+
+\paragraph{Verification and contributions.}
+The \href{https://github.com/hdPotato34/van-der-waerden/blob/v1.0.0/VERIFICATION.md}{verification guide}
+in version 1.0.0 of the companion repository lists the Lean and
+Mathlib versions and the commands for rebuilding and replaying
+the proofs.
+The axioms found in the checked proofs are propositional
+extensionality, classical choice and quotient soundness.
+The formal results are the specified statements. Some of the
+intermediate arguments and bounds differ in the exposition.
+
+OpenAI Codex contributed to the mathematical arguments, writing,
+Lean formalization and verification. The earlier results
+\cite{Paired,One,Cohen} are separate works in Cinna Davis's collection.
+
+\clearpage
+\input{references}
+\end{document}

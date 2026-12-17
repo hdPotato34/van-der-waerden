@@ -1,0 +1,292 @@
+\section{Reducing the number of active coordinates}\label{sec:transfer}
+
+For a fixed test $g:\F^n\to[-1,1]$, a box of width $N$,
+and a set $E$ of its retained indices, use the score
+\[
+       \Phi_a(o,v,N,E)=\E_{x\in[N]^n}g(o+vx)
+                                      -a\big(1-|E|/N^n\big).
+\]
+Here $g$ can include the penalties for the two original deletions.
+A round will select a single smaller box, preserve a lower bound
+on this score and reduce the number of variables in the functions
+we have to handle.
+
+\subsection{The data of a round}
+
+Use the available packets and $Q\ge1$ tasks of
+Section~\ref{sec:propagate}. On $E$ all available packets are
+good and each task has \eqref{eq:task} with budget $L\ge2$.
+There are at most $\exp L$ possible descriptions per task.
+A description gives
+\begin{enumerate}
+\item a domain $D\subseteq\F^n$ and a family $\mathcal S$ on
+$D$ as in Section~\ref{sec:records}, of size and budget at most
+$L$ with physical step $v$,
+\item a subfamily $\mathcal A\subseteq\mathcal S$ whose members
+have at most $s$ active axes, and an integer matrix $H$ of
+maximum absolute row sum at most $\exp L$.
+\end{enumerate}
+At an index $x$ assigned this description we require $x\in D$ and
+\begin{equation}\label{eq:slots}
+                     F(x)=H\mathcal A(x),
+\end{equation}
+writing $\mathcal A(x)$ for the column of values. We identify
+indices with their field representatives. The assignment is
+arbitrary. Only the nodes in $\mathcal A$ have the arity bound.
+We keep all nodes of $\mathcal S$ for future use as guards.
+
+Here are the parameters for a round. The next section gives a
+choice satisfying the inequalities throughout the iteration.
+Let $0<\gamma\le1/4$, and set
+\[
+ \delta=\frac{\gamma}{100Q},\qquad
+ \sigma=\exp(-2^n(L+1)),\qquad \tau=\delta\sigma^3/128,\qquad
+ P=\log(4/\sigma).
+\]
+Take $J,b_*,Q_*$ satisfying Lemma~\ref{lem:growth},
+\eqref{eq:bridgecount} and \eqref{eq:menu}. Put
+\begin{equation}\label{eq:pathcost}
+ B=100(1+\rho)^2\big(L+1+J\log(2B_0)\big).
+\end{equation}
+Choose the next integer width $U\ge2$. For $s>0$, let
+$J_{\rm ref}$ and $\beta_0$ be the exponent loss $J$ and
+density lower bound of Lemma~\ref{lem:reference} at
+$q=Q$, $d=\log(8/\sigma)$ and budget $L$. Require
+\begin{align}
+ \log N&\ge J_{\rm ref}^3,\qquad
+ N^{1/J_{\rm ref}}\ge\max\{U^2,nU/\gamma,2\exp B\},
+                               \label{eq:U}\\
+ M&\ge 2Q/(\gamma\beta_0\tau),\qquad
+ K_{\rm anc}\ge 2nQ\exp(B)M4^n/\gamma,     \label{eq:samples}\\
+ L'&\ge \max\{4nL,\ B+\log(4n),\
+                  B+\log M+n\log4+2n\log K_{\rm anc}\}. \label{eq:Lnew}
+\end{align}
+Here $M,K_{\rm anc}$ are positive integers counting samples. When $s=0$
+the only corresponding requirements, with $t=8Q\rho$, are
+\begin{equation}\label{eq:terminal}
+      N\ge U^{2(t+1)},\qquad U\ge\max\{n/\gamma,2\exp B\},
+      \qquad L'\ge B .
+\end{equation}
+
+\begin{proposition}\label{prop:round}
+Under these conditions, for each $a\ge2$ there is a new box of
+width $U$ and step $ve$, $eU\le N$, given by the substitution
+$x=l+ez$ in the old indices, $z\in[U]^n$. Its retained indices
+map to retained indices in the old box. The score satisfies
+\begin{equation}\label{eq:fail}
+           \Phi_{100na}(\text{old})\le
+                    \Phi_a(\text{new})+20a\gamma .
+\end{equation}
+All enlarged packets are good on the new retained set.
+On this set the same tasks admit \eqref{eq:task} with
+budget $L'$, the new width, step and auxiliary sets, and
+\eqref{eq:slots} with $s-1$ in place of $s$ if $s>0$.
+When $s=0$ the new identities have $F=0$.
+\end{proposition}
+
+\subsection{One starting set per task}
+
+Write $\beta=1-|E|/N^n$. For now suppose $\beta\le1/(100n)$.
+Take $\Omega$ from Lemma~\ref{lem:growth}. In each task take a
+largest description class $S_0$ in $\Omega$. Its measure in
+$X=[N]^n$ is at least $\exp(-L-1)$, and it is contained in
+the domain $D$ of its description. Use the full $n$ coordinates
+even when some nodes use fewer. For $u\in X$ write
+$\mathcal N(u)$ for the set of $z$ for which every corner
+obtained by selecting each coordinate from $u$ or $z$ belongs
+to $S_0$. Call a pair $(u,y)$ bad if
+$\mu(\mathcal N(u)\cap\mathcal N(y))<\tau$.
+
+\begin{lemma}\label{lem:core}
+There exists $F_0\subseteq S_0$ with $\mu(F_0)\ge\sigma/4$
+such that each $u\in F_0$ has at most a fraction $\delta$
+of bad partners in $F_0$.
+\end{lemma}
+
+\begin{proof}
+Put $m(z)=\mu(\mathcal N(z))$ and let $b(z)$ be the
+unconditional mass of bad pairs in $\mathcal N(z)^2$.
+Doubling one axis at a time and using Jensen as in the ternary
+grid argument gives $\E m\ge\sigma$. By symmetry of the
+neighbourhood relation $\E b\le\tau$. Choose $z$ such that
+$m(z)-\sigma b(z)/(2\tau)\ge\sigma/2$. Then $m(z)\ge\sigma/2$
+and $b(z)\le 2\tau/\sigma$. From $\mathcal N(z)$ remove points
+whose bad partners there have unconditional measure greater
+than $\delta\sigma/4$. The loss is at most
+$8\tau/(\delta\sigma^2)=\sigma/16$, giving the claim.
+\end{proof}
+
+Use these $F_0$ as starting sets in Lemma~\ref{lem:growth}.
+Lemmas~\ref{lem:paths} and \ref{lem:substitute} give a set
+$Z\subseteq E$ of measure at least $1-8n\beta-\gamma$ and,
+for each task, an actual source $u(x)=x+c\in F_0$ for every
+$x\in Z$. In the fixed description of this task we have
+\begin{equation}\label{eq:one}
+        K(x)=P_x H\mathcal A(u(x))+C'_x\mathcal K'(x)+\xi'_x .
+\end{equation}
+Here $K(x)$ denotes the primary packet.
+The label $(c,P_x)$ takes at most
+$3^J(2B_0^J+1)^{\rho^2}\le\exp B$ values. By \eqref{eq:row},
+both matrix row bounds in \eqref{eq:one}, for $P_x H$ and
+$C'_x$, are at most $\exp B$, and each error has phase norm
+at step $v$ at most $\exp(B)N^{-4}$. No choices for $C'_x$
+or $\xi'_x$ enter the label.
+
+\subsection{Choosing a step before choosing the origin}
+
+Suppose $s>0$. Although the distribution of $u(x)$ on $F_0$
+may be very uneven, Lemma~\ref{lem:core} gives
+\[
+ \E_{y\in F_0}
+       \Pr_{x\in X}(x\in Z,\ (u(x),y)\text{ bad})\le\delta.
+\]
+Use the half or more of $F_0$ where this probability is at
+most $2\delta$ as a reference domain for the task. Apply
+Lemma~\ref{lem:reference} to these $Q$ domains, each of measure
+at least $\sigma/8$, with the entire node family in each
+description. It gives a common multiplier $e$ and lower width
+$W\ge N^{1/J_{\rm ref}}$, $eW\le N$. In each task we have a
+rectangle $t_0+e\prod_i[w_i]$, $W\le w_i<2W$, and a patch of
+relative density $b\ge\beta_0$ in this rectangle consisting of
+reference points $y$ with
+\begin{equation}\label{eq:quiet}
+            \|ve f(y)/p\|\le W^{-6}\qquad(f\in\mathcal S).
+\end{equation}
+For $x\in Z$ let $r(x)$ be the fraction of the whole rectangle
+in the patch and making a bad pair with $u(x)$. Set $r=0$
+elsewhere. Exchanging averages gives $\E_X r\le2\delta b$.
+Discard from $Z$ all points with $r(x)>b/2$ in any task.
+This costs at most $4Q\delta\le\gamma$. The density $b$ cancels
+in this estimate, before we restrict the original box.
+
+If $s=0$, all components of $H\mathcal A$ are constant on
+the chosen domain by the empty active set condition. There
+are at most $Q\rho$ scalars $c_0$ in these vectors. Place
+the vectors of phases $jv c_0/p$ for $0\le j\le U^t$ in
+$U^8$ equal bins per scalar. Two vectors lie in the same
+product of bins. Subtract their indices to obtain
+$1\le e\le U^t$ such that $\|ve c_0/p\|\le U^{-8}$ for
+every scalar. Here no further points are discarded.
+
+In both cases we now have a subset $Z_1\subseteq E$ of measure
+at least $1-8n\beta-2\gamma$, and $neU\le\gamma N$.
+Choose $l$ uniformly in $X$ and first read $l+ez$ modulo $N$.
+For each $z$ this index is uniform. The expected score with
+penalty $a$ and retained set pulled back from $Z_1$ is exactly
+the old full mean of $g$ minus $a(1-\mu(Z_1))$. The probability
+that \emph{any} index wraps is at most $neU/N\le\gamma$.
+Since the score ranges in $[-1-a,1]$, some nonwrapping choice
+has score at least this expectation minus $(2+a)\gamma$.
+Fix such a choice. All subsequent losses are fractions of
+this particular new box.
+
+At $s=0$ absorb the first term of \eqref{eq:one} into the error.
+By \eqref{eq:terminal} at step $ve$ the resulting phase norm
+in each row is at most
+\[
+                \exp(B)(U^{-8}+U^t N^{-4})\le U^{-4}.
+\]
+This finishes the construction in that case.
+
+\subsection{Matching all entries of a vector at once}
+
+Take $s>0$ and fix a task. For $x=l+ez\in Z_1$, put $u=u(x)$.
+Choose $r_i$ independently uniform in $[w_i]$ and $d$ uniform
+in $X$ independently. Form
+\[
+ y_i=t_{0,i}+e(z_i+r_i-\varepsilon_i w_i),\qquad
+ q_i=l_i+ez_i+d_i-\varepsilon'_i N ,
+\]
+where the two wrap vectors have binary entries, reducing the
+parentheses modulo $w_i$ and the second index modulo $N$.
+This uses $U\le W$ and the nonwrapping choice of $l$.
+For each fixed $z$, $y$ is uniform on the reference rectangle
+and $q$ is uniform on $X$, independently. With probability
+at least $\beta_0\tau/2$, $y$ belongs to the patch and
+$q\in\mathcal N(u)\cap\mathcal N(y)$. Indeed the probability
+of a patch hit making a good pair is at least $b/2$.
+
+Use one list of $M$ independent such trials per task, shared by
+all points and components. The probability of no success is at
+most $(1-\beta_0\tau/2)^M\le 2/(M\beta_0\tau)$. By averaging
+and \eqref{eq:samples} fix the lists with combined loss at most
+$\gamma$ of the new box. At a success choose a code consisting
+of $(c,P_x)$, the trial index and the two wrap vectors. There
+are at most $\exp(B)M4^n$ possible codes per task.
+
+Follow the path from $u$ to $q$ changing one coordinate at a
+time, then the reverse of the corresponding path from $y$ to
+$q$. Every vertex belongs to $S_0$. For a specified code each
+of the $2n$ ordered edges is given by two field maps
+\[
+                     a_j+ez,\qquad b_j+ez
+\]
+whose offsets agree outside the changing coordinate $i$. These
+are maps on all of $\F^n$ once the wrap bits are fixed.
+
+\paragraph{Fixing the changing coordinate.}
+For each possible code and edge take $K_{\rm anc}$ independent uniform
+anchors in $[U]$ for $z_i$, shared by the other indices.
+An anchor is usable if both maps after replacement of $z_i$
+lie in the old field domain $D$. Neither substituted endpoint
+needs to remain in the old integer box. The anchor need not
+give the same successful trial or
+reproduce the wraps. For fixed other indices let $\theta$ be
+the fraction of $z_i$ for which both maps are in $D$. Averaged
+over $z_i$ and the anchors, the probability of both original
+points lying in $D$ with no usable anchor is
+\[
+                     \theta(1-\theta)^{K_{\rm anc}}\le 1/(K_{\rm anc}+1).
+\]
+A union bound over all tasks, codes and edges costs at most
+$\gamma$ by \eqref{eq:samples}. Fix anchors with this bound.
+The union over codes permits the choice of code at an individual
+point to depend on all coordinates.
+
+For a successful code with usable anchors, the two old and two
+anchored points on each edge lie on the same field line in $D$
+with identical pair differences. Thus the difference of any
+node values along that edge is exactly its anchored difference.
+For nodes with $i$ inactive the difference is zero. Pull back
+the entire family $\mathcal S$ by each of the $4n$ anchored
+maps and restrict to the intersection of the inverse images of
+$D$. The resulting family on this domain has at most $4nL$
+nodes and the properties in Section~\ref{sec:records} at step
+$ve$. Every successful point assigned these data lies in this
+domain.
+
+Let $G$ be the column of pulled-back nodes with at most $s-1$
+active axes. For each $f\in\mathcal A$ sum the two signed faces
+of every edge with changing axis in $I(f)$. Each face used
+belongs to $G$ because it fixes an active coordinate. Telescoping
+therefore gives, at the assigned point,
+\[
+          \mathcal A(u)-\mathcal A(y)=T G(z),
+                       \qquad \|T\|_{\rm row}\le4n .
+\]
+Here $T$ is integral, determined by the ordered edges, active
+sets and face indexing. In \eqref{eq:one} take the new vector
+to be $P_x H T G(z)$ and the error to be
+$\xi'_x+P_x H\mathcal A(y)$. The auxiliary entries are evaluated
+at precisely the same physical point. By \eqref{eq:quiet} the
+error at the new step has phase norm in each row bounded by
+\[
+          \exp(B)(W^{-6}+eN^{-4})\le W^{-2}\le U^{-4},
+\]
+using $eW\le N$ and \eqref{eq:U}. The new matrix has row bound
+$4n\exp B$. Specifying a code and at most $2n$ anchor choices
+gives at most $\exp(B)M4^n K_{\rm anc}^{2n}$ descriptions. This proves
+all the bounds in \eqref{eq:Lnew}.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:round}]
+For $\beta\le1/(100n)$ the new score is at least the old full
+mean minus
+\[
+          a(8n\beta+2\gamma)+(2+a)\gamma+2a\gamma .
+\]
+This implies \eqref{eq:fail}. If $\beta>1/(100n)$, take $e=1$,
+mark every index failed and choose a nonwrapping origin by the
+same averaging argument. The old penalty exceeds $a$ and
+$nU\le\gamma N$, so \eqref{eq:fail} still holds. All retained
+point assertions are then vacuous.
+\end{proof}

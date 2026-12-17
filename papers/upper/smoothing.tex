@@ -1,0 +1,217 @@
+\section{Smoothing observations of a sum}\label{sec:smooth}
+
+We need a controlled set of frequencies for the conditional
+law of two observations given a sum. A different choice for
+each possible observation would cost too much. We choose a kernel
+from the whole left observation. It also has a useful monotonicity
+when we adjoin further observations. The use of total variation
+for convolution almost periods is motivated by \cite{HKL},
+and the use of random translates by \cite{CS}.
+
+Write $e_p(x)=\exp(2\pi i x/p)$ and $\|x/p\|$ for distance
+to the nearest integer. Use normalized convolution
+$f*g(x)=\E_z f(z)g(x-z)$ and
+$\widehat f(\xi)=\E_x f(x)e_p(-\xi x)$.
+A kernel is a probability density with respect to uniform measure.
+Convolution of a joint law with a kernel adds an independent
+sample from the kernel to its first coordinate.
+
+\subsection{A translation experiment}
+
+Take independent pairs $(Z,A)$ and $(V,B)$ with $Z,V\in\F$
+and $A,B$ finite letters, with arbitrary laws within pairs.
+Put
+\[
+       P=\law(Z+V,A,B),\qquad
+       D_L=\log p-\Ent(Z\mid A),\qquad
+       D_R=\log p-\Ent(V\mid B).
+\]
+Take $j\ge1$ independent copies of the left pair. Observe
+\[
+       O_j=((Z_i-Z_1,A_i))_{1\le i\le j}.
+\]
+Given $O_j$, let $Z'_1$ be an independent resample of $Z_1$
+from its conditional law. Let $K_j$ be the density of
+$Z'_1-Z_1$. Set $K_0=1$ and $K=m^{-1}\sum_{0\le j<m}K_j$
+for an integer $m\ge1$. All depend only on the left law.
+
+\begin{lemma}\label{lem:entropy}
+For these kernels
+\begin{equation}\label{eq:entropy}
+       \KL(P\mid P*K)\le D_R/m,\qquad
+       \TV(P,P*K)\le\sqrt{D_R/(2m)} .
+\end{equation}
+Each $K_j$ is symmetric and
+\begin{equation}\label{eq:kernel}
+ \begin{split}
+ \widehat K_j(\xi)
+   &=\E|\E(e_p(\xi Z_1)\mid O_j)|^2\qquad(j\ge1),\\
+ 0\le\widehat K_j(\xi)&\le\widehat K_{j+1}(\xi)\le1
+                \quad(j\ge0),\qquad
+       \E K_j\log K_j\le jD_L .
+ \end{split}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Observe $B$ and then $m$ probes $W_i=(Z_i+V,A_i)$ using
+independent left samples and the \emph{same} right pair.
+Compare with a reference experiment having the same marginal
+law of $B$ and an independent uniform $V$. Before discarding
+$V$, the divergence of the true law from the reference is
+$D_R$, since the conditional generation of the probes agrees.
+The divergence after discarding $V$ is at most $D_R$.
+
+By the chain rule, the latter divergence is a sum over $0\le j<m$.
+The $j$th term compares the true experiment through probe $j+1$
+with the following experiment. Generate the true history
+$B,W_1,\ldots,W_j$, then use the reference conditional law
+for the next probe. To generate this last probe, draw $V'$ from
+the reference posterior given the history, and draw a fresh
+independent left pair $(Z,A)$. For $j\ge1$ the posterior weight
+at $V+d$ is proportional to
+\[
+                    \prod_{i\le j}\mu(Z_i-d,A_i),
+\]
+where $\mu$ is the joint mass function of the left pair.
+Indeed the reference prior is uniform and ignores $B$.
+The product gives precisely the conditional resampling weights
+at $Z_1-d$ for fixed $O_j$. Consequently $V'-V$ has density
+$K_j$ after averaging the old samples, by symmetry of the
+difference of two conditionally independent copies. This
+displacement is independent of $V,B,Z,A$, since the displayed
+weights use only the old left samples. For $j=0$ it is uniform.
+
+Project both experiments to the last probe together with $B$.
+They give $P$ and $P*K_j$, so
+$\sum_{j<m}\KL(P\mid P*K_j)\le D_R$ with $j$ starting at zero.
+Convexity and the total variation inequality prove \eqref{eq:entropy}.
+
+Conditional independence gives the multiplier formula.
+Conditional Jensen proves monotonicity by refinement, including
+the comparison to $K_0$ since the zero frequency has multiplier one.
+Convexity of divergence from uniform measure gives, for $j\ge1$,
+\[
+ \E K_j\log K_j
+ \le \log p-\Ent(Z_1\mid O_j)
+ =\log p+\Ent(O_j)-j\Ent(Z,A)
+ \le jD_L .
+\]
+For the equality, $(Z_1,O_j)$ determines the whole sample and
+conversely. For the last step use the $j-1$ nontrivial differences
+and the $j$ letters to bound $\Ent(O_j)$. The claim for $K_0$
+is immediate.
+\end{proof}
+
+\paragraph{Dissociated dimension.}
+For $S\subseteq\F$ let $\sgnspan S$ be its set of signed sums
+with coefficients in $\{0,1,-1\}$, using each element at most
+once. Call $S$ dissociated if only the zero coefficient vector
+sums to zero, and let $\ds S$ be the largest size of a
+dissociated subset. Every maximal dissociated subset spans $S$
+by signed sums, by testing the addition of one more element.
+
+If $K'$ is a kernel with $\E K'\log K'\le D$, then
+\begin{equation}\label{eq:chang}
+          \ds\{\xi:|\widehat K'(\xi)|\ge1/2\}\le16D .
+\end{equation}
+Indeed take any dissociated subset $\Lambda$ and unit scalars
+$c_\xi$ making $\E_x K'(x)\Re(c_\xi e_p(\xi x))\ge1/2$.
+The product $Q(x)=\prod_{\xi\in\Lambda}
+(1+\tfrac14\Re(c_\xi e_p(\xi x)))$ has mean one by dissociation.
+Using $\log(1+t)\ge t-t^2$ for $|t|\le1/4$ and nonnegativity
+of divergence from $Q$ gives
+$|\Lambda|/16\le\E K'\log Q\le D$.
+This is the entropy form of the large spectrum argument of
+Chang \cite{Chang}.
+
+\subsection{The conditional law and a grid of parameters}
+
+Suppose $Z,V$ are uniform and $A=A(Z),B=B(V)$ are deterministic
+letters with log alphabet sizes at most $M$ each, $M\ge1$.
+For each $x$ the joint probabilities of the letters given
+$Z+V=x$ are
+\[
+       p_{ab}(x)=(\ind_{A=a}*\ind_{B=b})(x).
+\]
+For $0<\alpha\le1/4$ put
+\[
+ L=M+\log(100/\alpha),\qquad l=\lceil4L\rceil,\qquad
+ m=\lceil 10^4 M l^2/\alpha^2\rceil .
+\]
+
+\begin{lemma}\label{lem:smooth}
+There are real trigonometric polynomials $q_{ab}$ with
+\begin{equation}\label{eq:smooth}
+ \E_x\sum_{a,b}|p_{ab}(x)-q_{ab}(x)|\le\alpha,\qquad
+ \sum_{a,b,\xi}|\widehat q_{ab}(\xi)|\le e^M .
+\end{equation}
+Every frequency used by $q_{ab}$ satisfies
+\[
+    \widehat K_m(\xi)\ge1/2,\qquad
+              |\widehat{\ind_{A=a}}(\xi)|\ge e^{-4L}.
+\]
+\end{lemma}
+
+\begin{proof}
+By Parseval and Cauchy--Schwarz,
+\[
+       \sum_{a,b,\xi}|\widehat p_{ab}(\xi)|
+ \le(\sum_a\sqrt{\Pr(A=a)})(\sum_b\sqrt{\Pr(B=b)})\le e^M .
+\]
+Convolve the array $l$ times by $K$. By \eqref{eq:entropy},
+telescoping and contraction, the first error in \eqref{eq:smooth}
+so far is at most $l\sqrt{2M/m}$. Outside the indicated
+half-spectrum the multiplier is at most $2^{-l}$
+by \eqref{eq:kernel}, so removing those terms costs at most
+$2^{-l}e^M$. For each pair, dropping the further terms failing
+the left coefficient condition costs at most $e^{-4L}$ in
+$L^2$ by Parseval on $\ind_{B=b}$. The resulting total error
+is at most
+$l\sqrt{2M/m}+2^{-l}e^M+e^{2M-4L}<\alpha$.
+All operations preserve conjugate symmetry and can only
+decrease the absolute coefficient sum.
+\end{proof}
+
+For $y\in\F^n$ consider left letters of the form
+\begin{equation}\label{eq:left}
+          A_y(u)=\big(\phi_\nu(u+\nu\cdot y)\big)_
+                             {\nu\in\{0,1\}^n}
+\end{equation}
+with the sum of the log alphabet sizes at most $M$.
+The right letter may depend arbitrarily on $y$, subject to the
+same bound $M$ on its log alphabet size at each $y$.
+Fix polynomials as in Lemma~\ref{lem:smooth} for each $y$
+before choosing a payoff or a box.
+Let $\Gamma(y)$ be the union over $a,b$ of the actual supports
+of the Fourier transforms of the polynomials in Lemma~\ref{lem:smooth}.
+For $t$ with coordinates in a product write $t[i:z]$ for
+replacement of its $i$th coordinate by $z$.
+
+\begin{lemma}\label{lem:gridrank}
+For each axis $i$, every fixed choice of the other coordinates
+and any two lists $u_j,v_k$ in $\F$ of the same length $h\ge1$,
+\begin{equation}\label{eq:gridrank}
+      \ds\bigcup_{1\le j,k\le h}\Gamma(y[i:v_k-u_j])
+                                \le 16mMh .
+\end{equation}
+The individual sets have dissociated dimension at most $16mM$,
+also for $n=0$.
+\end{lemma}
+
+\begin{proof}
+Translating the argument of a letter by a constant leaves all
+its multipliers unchanged. Indeed translate all uniform samples by
+that constant in the same direction. Their differences are unchanged
+and the phase inside the conditional mean in \eqref{eq:kernel}
+changes by a constant of modulus one. Refining a letter can only
+increase every multiplier, by conditional Jensen.
+
+Form the joint letter of all $A_{y[i:v_k-u_j]}(z+u_j)$.
+For each $\nu$ the argument of its component uses $u_j$ alone
+if $\nu_i=0$ and $v_k$ alone if $\nu_i=1$, in addition to $z$
+and fixed offsets. The joint letter therefore has log alphabet
+size at most $Mh$. Its $m$-probe half-spectrum contains the
+displayed union. Apply \eqref{eq:chang} and \eqref{eq:kernel},
+using $D_L\le Mh$. The individual bound follows the same way.
+\end{proof}

@@ -1,0 +1,139 @@
+\ifdefined\Combined
+\section{Prime cycles and one signing of the integers}\label{sec:start}
+Our construction treats progressions in cyclic groups and on
+the whole integer line. We use colourings
+\else
+\section{Results and method}\label{sec:start}
+
+Write $[k]=\{0,\ldots,k-1\}$ and use natural logarithms except
+where a base is indicated. Let $W(r,k)$ be the least $N$ such
+that every $r$-colouring of $[N]$ contains a monochromatic
+progression $a+d[k]$ with $d>0$ \cite{vdW}. We use colourings
+\fi
+of $\Z/p\Z$ with $p$ prime. On this group we test every
+$a+d[k]$ with $d\ne0$ in the group. A colouring of the group
+avoiding all these progressions gives $W(r,k)>p$ by restriction
+to the representatives, for $2\le k\le p$.
+
+\begin{theorem}\label{thm:colour}
+For $k\to\infty$, uniformly over integers $r\ge2$, put
+\[
+          L=\log_2(k\log r),\qquad
+          s=\min\{\sqrt{2L/3},\log_2 k\}.
+\]
+There is a prime $p>k$ with an $r$-colouring of $\Z/p\Z$
+avoiding every nonconstant monochromatic progression of length $k$,
+and
+\[
+             \log_2\log W(r,k)>\log_2\log p
+                      \ge (1-o(1))\,s(L-s^2/2).
+\]
+\end{theorem}
+
+Define the constants
+\[
+         \cst=\sqrt{\frac{8}{27\log 2}},
+       \qquad C_*=\cst^{-2/3}=\left(\frac{27\log 2}{8}\right)^{1/3}.
+\]
+In particular $\log\log W(2,k)\ge(\cst-o(1))(\log k)^{3/2}$.
+For fixed $r$ the exponent $3/2$ here concerns the \emph{double}
+logarithm. Even $\log W(2,k)$ grows faster than every polynomial
+in $k$.
+
+For a signing $f$ with values in $\{-1,1\}$ write
+\[
+                 S_k(f;a,d)=\sum_{i\in[k]} f(a+id).
+\]
+
+\begin{theorem}\label{thm:cycle}
+For each sufficiently large $k$ there is a prime $p>k$ with
+$\log\log p\ge(\cst-o(1))(\log k)^{3/2}$ and a signing of
+$\Z/p\Z$ such that
+\[
+                   \max_{a,\ d\ne0}|S_k(f;a,d)|=o(k).
+\]
+\end{theorem}
+
+The next result concerns just one signing for all lengths. It
+also controls the small steps, including any fixed positive step.
+
+\begin{theorem}\label{thm:infinite}
+There exists $f:\Z\to\{-1,1\}$ such that, for every $c<\cst$,
+\begin{equation}\label{eq:inf}
+ \sup_{\substack{a\in\Z\\1\le d\le\exp\exp(c(\log k)^{3/2})}}
+                   |S_k(f;a,d)|=o(k).
+\end{equation}
+For every $C>C_*$ and $\eps>0$, if $d$ is sufficiently large
+and $k\ge\exp(C(\log\log d)^{2/3})$, then
+$|S_k(f;a,d)|\le\eps k$ for every $a\in\Z$.
+In particular, if $L_f(d)$ denotes the supremum of the lengths
+of monochromatic progressions of positive step $d$, then all
+$L_f(d)$ are finite and
+\[
+          L_f(d)\le \exp\big((C_*+o(1))(\log\log d)^{2/3}\big)
+                    \qquad (d\to\infty).
+\]
+\end{theorem}
+
+\paragraph{Background.}
+Erd\H{o}s and Graham \cite[pp.~331, 333]{EG} discussed both
+progressions with a prescribed proportional discrepancy and
+Cohen's question about long monochromatic progressions for
+infinitely many steps. Beck \cite{Beck} gave an upper bound
+on the latter scale of order $\log d$ for a single colouring.
+
+For three colours Fox and Hunter \cite{FH} proved
+$W(3,k)>2^{k(\log^* k)/4}$ for large $k$, where $\log^*$
+denotes the iterated logarithm. For two colours Campos, Fox
+and Schildkraut \cite{CFS} obtained
+$W(2,k)\ge(1-o(1))k2^{k-1}$ without a primality condition.
+The September preprint \cite[Theorem~1.1]{OpenAI} proved
+$W(r,k)>k^{10^{-5}k\lfloor\log_2 r\rfloor}$ for large $k$,
+uniformly in $r\ge2$.
+
+We build on the work of OpenAI Codex in Cinna Davis's collection. The paired-scales construction \cite{Paired}
+keeps discrepancy below $\eps k$ at every start for steps up to
+$\exp(c_\eps k^{3/2}/\sqrt{\log k})$ for fixed $0<\eps<1$
+and large $k$. Its extension \cite{One} uses the asymmetric
+local lemma to obtain a single signing for each fixed $\eps$.
+The proof for Cohen's question \cite{Cohen} gives one colouring
+with $L_f(d)=O(\log d/\log\log d)$. We use shared integer
+corrections as in \cite{Paired} and nested grids and tuples
+of labels as in \cite{Cohen,One}.
+\ifdefined\Combined\else
+For comparison, the companion manuscript \cite{Upper} gives
+$\log\log W(r,k)\le k^{128}\log^2(2r)$ for $k\ge3$, $r\ge2$.
+\fi
+
+\paragraph{How the exponent arises.}
+The aim is to label the points so that a label repeats few times
+in a progression and the number of different sequences of labels
+is small. A random colouring of the labels can then handle all
+these sequences at once. Write $m$ for the dimension of a starting
+torus. After $t$ rounds of quadratic measurements on chosen
+real representatives, each label occurs at most $2^t$ times on
+a progression of distinct residues of length at most $K$,
+the cutoff defined in Section~\ref{sec:params}. Meanwhile $\log p$
+can be about
+$m^{t+1}$ up to smaller factors. The main difficulty is to keep
+the logarithm of the number of sequences below the scale
+required for random colouring.
+
+Each round outputs an entire convolution. Among its entries
+one finds positive quadratic forms in a controlled geometric
+sequence. This gives the detection argument in
+Sections~\ref{sec:measure} and~\ref{sec:lift}. Keeping the
+other entries preserves the algebra of convolution. It makes
+it possible to group all products of earlier integer parts by
+their exponent vectors, regardless of their order. This costs
+roughly $2^{t^2/2}$ types per path. We bound the log count
+of sequences by $m2^{t^2/2}$ up to lower order factors.
+Taking $\log_2 m$ just below $L-t^2/2$ leads to the objective
+$t(L-t^2/2)$ and its maximum in Theorem~\ref{thm:colour}.
+
+On the integers we also need the argument to survive rounding
+of a progression onto a grid. A multiplier makes three equal
+labels force exact collinearity of the rounded indices. At level $u$,
+independent sign changes on classes of tuples preserve all tests
+of levels at most $u-2$. We count the earlier tests at levels
+$u-1$ and $u$ within the current block to bound their effect.

@@ -1,0 +1,109 @@
+\section{Predicting a value from a punctured cube}\label{sec:grid}
+
+\paragraph{Finite probability conventions.}
+For probability laws $P,Q$ on a finite set use
+\[
+ \TV(P,Q)=\tfrac12\sum_z|P(z)-Q(z)|,\qquad
+ \KL(P\mid Q)=\sum_{P(z)>0}P(z)\log\frac{P(z)}{Q(z)} .
+\]
+The divergence is infinite if $P$ charges a zero of $Q$.
+Entropy is $\Ent(P)=-\sum_{P(z)>0}P(z)\log P(z)$.
+Conditional entropy averages the entropy on each nonempty
+fibre. We use
+$I(X;Y\mid Z)=\Ent(X\mid Z)-\Ent(X\mid Y,Z)$.
+Expanding the logarithms gives the symmetric expression
+$\E_{X,Z}\KL(\law(Y\mid X,Z)\mid\law(Y\mid Z))$.
+
+For clarity, the elementary inequalities used below follow from
+convexity of $t\log t$. Grouping atoms can only decrease divergence
+by Jensen's inequality with weights proportional to $Q$. This
+also proves joint convexity by grouping over a mixing variable.
+Writing the ratio of two joint probabilities as the product
+of their marginal and conditional ratios gives the chain rule
+for divergence. The same factorization gives the chain rule
+for entropy. Entropy is at most the log alphabet size by
+comparison to the uniform law. Finally
+$\TV(P,Q)\le\sqrt{\KL(P\mid Q)/2}$ by grouping on $\{P>Q\}$
+and its complement. For a fixed second binary law the second
+derivative of the divergence in the first probability is
+$1/t+1/(1-t)\ge4$ and the minimum is zero at equality.
+Endpoints follow by continuity or the support convention.
+The difference of expectations of a $[0,1]$-valued function
+is at most the total variation.
+
+\begin{lemma}\label{lem:grid}
+In the setting of Theorem~\ref{thm:approx}, let $0<\eta\le1/4$.
+There are letters $\phi_\nu:\F\to\mathcal B_\nu$ for
+$\nu\in\{0,1\}^s\setminus\{0\}$ and a table
+$D:\prod_\nu\mathcal B_\nu\to[0,1]^a$ such that
+\begin{equation}\label{eq:grid}
+  \E_{x,h}\norm{F(x)-D((\phi_\nu(x+\nu\cdot h))_{\nu\ne0})}_\infty
+     \le\eta,\qquad
+  \sum_\nu\log|\mathcal B_\nu|\le q^s a\log(8/\eta),
+ \qquad q=\lceil 8M/\eta^2\rceil ,
+\end{equation}
+where $x\in\F$ and $h\in\F^s$ are independent uniforms.
+\end{lemma}
+
+\begin{proof}
+Take independent uniform $x,u$ as in the theorem and independent
+uniform $z_{ij}\in\F$ for $1\le i\le s$ and $j\in[q]$.
+For each $\beta\in[q]^s$ put
+\[
+      X_\beta=x+\sum_i z_{i,\beta_i},\qquad
+      U_\beta=u+\sum_i v_i(z_{i,\beta_i}).
+\]
+Write $L$ for the full array of all $Y_i(X_\beta,U_\beta)$.
+By \eqref{eq:invariance} the $i$th letter does not depend on the
+index $\beta_i$. Indeed one can apply the displayed invariance
+at the pair with both $i$th summands omitted. Thus $\Ent(L)\le Mq^{s-1}$. Write $T_\beta(L)$ for
+the table output at a cell. Crucially,
+\begin{equation}\label{eq:target}
+       \E(T_\beta(L)\mid x,(z_{ij}))=F(X_\beta)
+\end{equation}
+because $U_\beta$ is then uniform.
+
+Round each coordinate of $F$ down to a multiple of $\eta/4$
+and call the resulting vector $V$. Put $V_\beta=V(X_\beta)$.
+In a fixed ordering of the cells let $P_\beta$ denote all
+earlier $V$-values. Telescoping the conditional entropies of $L$
+gives
+\[
+       \sum_{\beta} I(L;V_\beta\mid P_\beta)\le Mq^{s-1}.
+\]
+Fix a cell where the summand is at most $M/q$. By
+\eqref{eq:target}, the conditional mean of $T_\beta(L)$
+given $P_\beta,V_\beta$ is within $\eta/4$ of $V_\beta$ in
+sup norm. The same bound holds for $F(X_\beta)-V_\beta$.
+Define $D_0(P_\beta)=\E(T_\beta(L)\mid P_\beta)$, assigning
+zero at unused arguments. Comparing the two conditional laws
+of $L$ by total variation, simultaneously for all $a$ outputs,
+gives
+\[
+   \E\norm{F(X_\beta)-D_0(P_\beta)}_\infty
+        \le \eta/2+\sqrt{M/(2q)}\le\eta .
+\]
+This also applies if the chosen cell is first in the ordering.
+
+Permute each axis to place the chosen cell at $0$. Set
+$x'=X_0$, $h_i=z_{i1}-z_{i0}$ and
+$c_{ij}=z_{ij}-z_{i1}$ for $j\ge1$, with $c_{i1}=0$.
+Then $x',h$ and the $c_{ij}$ for $j>1$ are independent uniform.
+Indeed retaining also the $z_{i0}$ gives a bijective change
+of variables. Every other cell has input
+\[
+       x'+\nu\cdot h+\sum_{i:\nu_i=1}c_{i,\beta_i},
+                    \qquad \nu_i=\ind_{\{\beta_i\ne0\}}.
+\]
+Fix the free $c_{ij}$ by averaging. Group the preceding rounded
+values by $\nu$ to give $\phi_\nu$. Each uses at most $a\log(8/\eta)$
+nats per cell. The original conditional table with its inputs
+in the specified order gives $D$, proving \eqref{eq:grid}.
+\end{proof}
+
+We will use $X^{(n+2)^{O(1)}}$ for a bound $X^{(n+2)^C}$ with
+an absolute $C$, for $X\ge2$. The constant may increase between
+occurrences. Products of at most $(n+2)^{O(1)}$ such bounds
+still have this form. Repeatedly raising a bound to an absolute
+power need not preserve it. We will track the recurrences at
+the two places where the number of iterations grows with $n$.

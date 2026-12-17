@@ -1,0 +1,206 @@
+\section{A simultaneous return for monomials}\label{sec:sim}
+
+To make a collection of affine phases almost constant along a
+progression we need one common step. At higher orders we will
+apply the following lemma to coefficients of a fixed total degree.
+The dependence on both the degree and the number of coefficients
+will matter.
+
+\begin{lemma}\label{lem:sim}
+Let $k,t\ge1$ be integers and $E=2^{20(k+1)}t^4$.
+If $m\ge2$ is real and $\log m\ge E$, then for any
+$a=(a_1,\ldots,a_t)\in\R^t$ some integer $1\le q\le\sqrt m$ satisfies
+\[
+                  \max_{1\le i\le t}\|q^k a_i\|\le m^{-1/E}.
+\]
+\end{lemma}
+
+Here $\|\cdot\|$ denotes distance to the nearest integer.
+Much sharper exponents for simultaneous polynomial approximation
+in the asymptotic regime have been studied by Maynard \cite{May}
+and Lau \cite{Lau}. We give a self-contained uniform estimate.
+As in the recurrence argument of Green and Tao
+\cite[Appendix A]{GT}, a failed return produces a short integral
+frequency. We keep a finite set of such frequencies. After a
+change of scale, the new frequency gives many disjoint translates
+of the old set. A count in an integer box bounds the number of
+times this can happen.
+
+\subsection{Inverse estimates in one variable}
+
+Write $e(u)=\exp(2\pi i u)$. We will use the following observation.
+If $M$ is a positive integer, $0<\alpha\le1$, $\alpha M\ge4$ and
+$0<\epsilon\le\alpha/16$, then
+\begin{equation}\label{eq:linear-return}
+ \#\{0\le h<M:\|\theta h\|\le\epsilon\}\ge\alpha M
+ \quad\Longrightarrow\quad
+ \exists\,1\le d\le 2/\alpha,\quad
+ \|\theta d\|\le\frac{64\epsilon}{\alpha^2M}.
+\end{equation}
+Indeed, some two consecutive hits in the ordered list differ
+by $d\le M/(\alpha M-1)\le2/\alpha$. Put $u=\|\theta d\|\le
+2\epsilon$. We may assume $u>0$. Some residue class modulo $d$
+has hit density at least $\alpha$ and length $L\ge\lfloor M/d\rfloor
+\ge\alpha M/4$. Lift its phases to a real progression of step
+$\pm u$. At most $Lu+2$ integers are within $\epsilon$ of its span,
+and each accounts for at most $2\epsilon/u+1$ hits. Thus
+\[
+ \alpha L\le(Lu+2)(2\epsilon/u+1)
+              \le4\epsilon L+8\epsilon/u,
+\]
+which gives \eqref{eq:linear-return}.
+
+\begin{lemma}\label{lem:scalar-inverse}
+Let $B\ge4$ be real, $k\ge1$ an integer and $H_k(B)=B^{2^{4k}}$. Suppose
+$M\ge H_k(B)$ and $1\le N\le M$ are integers. For a real
+polynomial $P$ of degree at most $k$ write $\theta=[x^k]P$.
+If
+\[
+             \left|\sum_{n=1}^N e(P(n))\right|\ge 4M/B ,
+\]
+then there is an integer $1\le l\le H_k(B)$ with
+$\|l\theta\|\le H_k(B) M^{-k}$.
+\end{lemma}
+
+\begin{proof}
+The case $k=1$ follows from the geometric sum bound
+$1/(2\|\theta\|)$ when $\theta\notin\Z$, and is immediate otherwise.
+For the step from $k$ to $k+1$ put $H=H_k(B^2)$, so
+$M\ge H_{k+1}(B)=H^8$. For $0\le h<N$ let
+\[
+        S_h=\sum_{n=1}^{N-h} e(P(n+h)-P(n)).
+\]
+Expanding the squared sum gives $16M^2/B^2\le2\sum_{h<N}|S_h|$.
+As $|S_h|\le M$, at least $4M/B^2$ shifts satisfy
+$|S_h|\ge4M/B^2$. Their degree-$k$ coefficients are
+$(k+1)\theta h$, where now $\theta=[x^{k+1}]P$.
+Apply the induction hypothesis with reference length $M$ and
+actual length $N-h$. A common integer $1\le l_0\le H$ then gives
+\[
+     \|l_0(k+1)\theta h\|\le H M^{-k}
+          \qquad\text{for at least } M/H^2\text{ shifts}.
+\]
+Indeed there are at most $H$ choices for $l_0$ and $H\ge B^2$.
+Use \eqref{eq:linear-return} with $\alpha=H^{-2}$ and
+$\epsilon=HM^{-k}$. Its hypotheses follow from $M\ge H^8$.
+For some $d\le2H^2$ we obtain
+\[
+    \|d l_0(k+1)\theta\|\le64 H^5 M^{-(k+1)}.
+\]
+Both $64H^5$ and $d l_0(k+1)$ are at most $H^8$, since
+$H\ge\max(4,k+1)$. This proves the induction.
+\end{proof}
+
+\subsection{Detection of a separated frequency}
+
+Fix an integer $R\ge8$ and put
+\[
+ X=8tR,\qquad D=X^4,\qquad
+ \delta=X^{-8t^2},\qquad H=(4/\delta)^{2^{4k}} .
+\]
+For $\beta\in\R^t$ say there is a return by $N$ if
+$\max_i\|n^k\beta_i\|\le1/R$ for some $1\le n\le N$.
+Write $|b|_\infty=\max_i|b_i|$.
+
+\begin{lemma}\label{lem:detect}
+If $N\ge H$ is an integer and there is no return by $N$,
+there are $b\in\Z^t$ and an integer $1\le l\le H$ with
+\begin{equation}\label{eq:sep-freq}
+ |b|_\infty\le D,\qquad
+ \|b\cdot\beta\|\ge (8N^k)^{-1},\qquad
+ \|l b\cdot\beta\|\le H N^{-k}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider the nonnegative trigonometric polynomial
+\[
+       K(x)=\prod_{i=1}^t
+       \left| X^{-2}\sum_{u=0}^{X^2-1}e(ux_i)\right|^{4t}.
+\]
+Its Fourier coefficients are nonnegative, sum to one and are
+supported in $|b|_\infty\le D$. They give the distribution of the
+difference between two independent copies of the sum of $2t$
+uniform vectors in $\{0,\ldots,X^2-1\}^t$. This sum has at most
+$X^{3t}$ possible values since $2t<X$. The zero coefficient,
+a collision probability, is at least $X^{-3t}$ by Cauchy--Schwarz.
+If $\|x_i\|>1/R$ for some $i$, the corresponding normalized
+geometric sum has modulus at most $R/(2X^2)\le1/X$.
+Consequently $\E_{1\le n\le N}K(n^k\beta)\le X^{-4t}$.
+Since $X^{-3t}>X^{-4t}+\delta$, a frequency in the support satisfies
+\[
+                 \Re\,\E_{1\le n\le N}e(n^k b\cdot\beta)
+                      \le-\delta .
+\]
+The real part would be positive if $\|b\cdot\beta\|<(8N^k)^{-1}$.
+Lemma~\ref{lem:scalar-inverse} with $B=4/\delta$ gives the final
+inequality in \eqref{eq:sep-freq}.
+\end{proof}
+
+\subsection{Packing the frequencies}
+
+\begin{proof}[Proof of Lemma~\ref{lem:sim}]
+With the preceding parameters put
+\[
+ Q=8tD,\quad D_0=2tQD,\quad J=(4tD_0)^t,\quad
+ U=32J(2QH).
+\]
+We show that every $\beta\in\R^t$ returns by $U^{2t}$.
+If this fails, start with such a vector $\beta$, $M=U^{2t}$
+and $\mathcal B=\{0\}$. At stage $j$ the invariants are
+\[
+ \begin{gathered}
+   M=U^{2t-j},\qquad \text{no return for $\beta$ by $M$},\\
+   \mathcal B\subseteq\Z^t,\quad |\mathcal B|=Q^j,\qquad
+   |b|_\infty\le jQD,\quad \|b\cdot\beta\|\le M^{-k}
+                        \quad(b\in\mathcal B).
+ \end{gathered}
+\]
+Suppose $j<2t$. Put $M'=U^{2t-j-1}$ and $N=2QH M'$.
+Thus $M=32JN$ and $N\ge H$.
+By simultaneous linear approximation there are $1\le d\le J$
+and $z\in\Z^t$ with $y=d\beta-z$ satisfying
+$|y|_\infty\le1/(4tD_0)$. To see this, partition the unit cube
+into $J$ equal cubes and compare two of the $J+1$ points
+$u\beta\bmod1$, $0\le u\le J$.
+Every old $b$ satisfies $|b\cdot y|\le1/4$. Hence
+\[
+       |b\cdot y|=\|d b\cdot\beta\|\le d M^{-k}.
+\]
+There is no return for $d^k\beta$ by $N$. Apply
+Lemma~\ref{lem:detect} to this vector, writing $a$ for the new
+frequency and $l$ for its multiplier. Then
+\[
+   d^{k-1}|a\cdot y|\ \ge\ \|a\cdot d^k\beta\|
+                 \ \ge\ (8N^k)^{-1}
+                 \ >\ 2d^k M^{-k}.
+\]
+In particular $|a\cdot y|>2dM^{-k}$. Taking real scalar products
+with $y$ shows that the translates
+$\mathcal B+u a$, $0\le u<Q$, are disjoint.
+
+Use their union as the new set, replace $\beta$ by $(ld)^k\beta$
+and $M$ by $M'$. There is still no return since $ldM'\le M$.
+For $b\in\mathcal B$ the old bound gives
+$\|b\cdot d^k\beta\|\le N^{-k}$. For $a$ we have
+$\|l a\cdot d^k\beta\|\le H N^{-k}$. Thus
+\[
+ \|(b+ua)\cdot(ld)^k\beta\|
+      \le (l^k+u l^{k-1}H)N^{-k}\le (M')^{-k}.
+\]
+The bound on the coordinates increases by at most $QD$.
+This proves the induction step. At stage $2t$ the set would
+have $Q^{2t}$ elements in a box containing only
+$(4tQD+1)^t<Q^{2t}$ integer points, a contradiction.
+
+For clarity, $Q\le X^5$, $J\le X^{11t}$ and
+$H\le X^{(1+8t^2)2^{4k}}$. Since $X\le R^{3t}$, these give
+\[
+      U^{2t}\le X^{2t(7+11t+(1+8t^2)2^{4k})}
+                     \le R^{2^{4k+8}t^4}.
+\]
+Finally let $x=(\log m)/E\ge1$ and $R=\lceil8\exp x\rceil$.
+We have $\log R\le5x$ and $5\cdot2^{4k+8}t^4\le E/2$.
+The return with $\beta=a$ therefore has $q\le\sqrt m$ and
+error at most $1/R\le m^{-1/E}$.
+\end{proof}

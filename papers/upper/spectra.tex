@@ -1,0 +1,135 @@
+\section{Admissible spectra}\label{sec:spectra}
+
+We shall select part of a graph of large Fourier coefficients and
+describe it, one coordinate at a time, by affine functions. The step
+of a progression on which such a description holds will be constrained
+by a new spectrum in one fewer variable. We first specify a class
+of spectra for which we can repeat this operation.
+
+For $f\colon\F^j\to\mathbb C$ write
+$\widehat f(\xi)=\E_y f(y)e_p(-\xi\cdot y)$.
+A function is \emph{one-bounded} if its modulus is at most one.
+Let $\Omega=\F\times Z$ with product probability measure, uniform on
+the first coordinate and arbitrary on the finite set $Z$. Denote the
+first projection by $s$. A family $c\colon\F^n\times\F\to\mathbb C$
+is \emph{admissible} if it can be represented as
+\begin{equation}\label{eq:class}
+ c(h,r)=\E_{\omega\in\Omega} F_h(\omega)e_p(-r s(\omega))
+\end{equation}
+with one-bounded $F_h$ satisfying the following condition.
+On each coordinate line $h=h(t)$, where $t$ is the value of the
+varying coordinate, there are one-bounded functions $A,D$ on
+$\Omega$, a measure-preserving action $(T_t)_{t\in\F}$ of the additive
+group on $\Omega$, and a $\kappa\in\F$ such that
+\[
+ F_{h(t)}(\omega)=A(\omega)D(T_t\omega),
+ \qquad s(T_t\omega)=s(\omega)+\kappa t .
+\]
+The data may depend on the line and $\kappa$ may vanish.
+There is no line condition for $n=0$. We may also use a
+subprobability law on $Z$ by assigning the missing mass to an extra
+point where the functions vanish and the action translates only the
+first coordinate.
+
+Fixing any coordinates preserves admissibility. Moreover, Parseval
+applied to $y\mapsto\E_z F_h(y,z)$ gives
+\begin{equation}\label{eq:admissible-mass}
+ \sum_{r\in\F}|c(h,r)|^2=\E_y|\E_z F_h(y,z)|^2\le1.
+\end{equation}
+The main example has $Z$ a singleton and
+\[
+ F_h(y)=\prod_{\nu\in\{0,1\}^n} f_\nu(y+\nu\cdot h),
+ \qquad |f_\nu|\le1 .
+\]
+On varying coordinate $i$, split the factors according as $\nu_i=0$
+or $1$ and use $T_t y=y+t$. The functions at different vertices may
+be chosen independently.
+
+\begin{lemma}[Weighted additive relations]\label{lem:product}
+Let $c$ be admissible and fix a coordinate line $h(t)$. Suppose that
+$\psi\colon\F\to\F$ and $w\colon\F\to[0,\infty)$ satisfy
+$|c(h(t),\psi(t))|\ge\gamma>0$ whenever $w(t)>0$. Then, with
+$d=a+b-c'$,
+\begin{equation}\label{eq:pp}
+ \E_{a,b,c'} w(a)w(b)w(c')w(d)
+ \mathbf1_{\{\psi(a)+\psi(b)=\psi(c')+\psi(d)\}}
+ \ge \gamma^8(\E w)^4 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take independent $\omega,\omega'$ with the law on $\Omega$, and put
+$v=s(\omega)-s(\omega')$ and $W_v(t)=w(t)e_p(-v\psi(t))$.
+Expand the square in $\E_t w(t)|c(h(t),\psi(t))|^2$ and translate both
+samples by $T_x$ for a uniform $x$. This preserves their joint law
+and leaves $v$ unchanged. Writing
+$A_1(x)=A(T_x\omega)\overline{A(T_x\omega')}$ and defining $D_1$
+likewise, the action law gives
+\[
+ \gamma^2\E w\le \E_t w(t)|c(h(t),\psi(t))|^2
+ =\E_{\omega,\omega'}\E_{x,t} A_1(x)D_1(x+t)W_v(t).
+\]
+For fixed samples the inner average is
+$\sum_\xi\widehat A_1(-\xi)\widehat D_1(\xi)\widehat W_v(-\xi)$.
+By Cauchy--Schwarz and Parseval its modulus is at most
+$\max_\xi|\widehat W_v(\xi)|$. Taking fourth powers and applying
+Jensen's inequality gives
+\[
+ \gamma^8(\E w)^4\le \E_v\sum_\xi|\widehat W_v(\xi)|^4 ,
+\]
+since $v$ is uniform. In the expansion of the right hand side the
+sum over $\xi$ enforces $a+b=c'+d$ and supplies a factor $p$.
+The average over $v$ enforces the corresponding relation on the
+values of $\psi$. This yields \eqref{eq:pp}.
+\end{proof}
+
+\begin{lemma}[Closure under a common mask]\label{lem:closed}
+For $n\ge1$ write the variables as $(h,x)\in\F^{n-1}\times\F$.
+Let $c$ be admissible and let $W\colon\F^2\to[0,1]$ satisfy
+$\sum_{\alpha,u}|\widehat W(\alpha,u)|\le1$. The family
+\begin{equation}\label{eq:masked-spectrum}
+ c_W(h,\xi)=\E_x e_p(-\xi x)\sum_r |c(h,x,r)|^2 W(x,r)
+\end{equation}
+is admissible on $n-1$ variables.
+\end{lemma}
+
+\begin{proof}
+Write $W(x,r)=\sum_u w_u(x)e_p(ur)$, so
+$|w_u(x)|\le B_u:=\sum_\alpha|\widehat W(\alpha,u)|$ and
+$\sum_u B_u\le1$. Put $f_{h,x}(y)=\E_z F_{h,x}(y,z)$.
+Orthogonality gives
+\[
+ \sum_r|c(h,x,r)|^2W(x,r)
+ =\sum_u w_u(x)\E_y f_{h,x}(y+u)\overline{f_{h,x}(y)} .
+\]
+Indeed, summation over $r$ forces the two first coordinates of the
+samples in the square to differ by $u$, and cancels one factor $1/p$.
+
+Use $x$ as the new uniform first coordinate. Independently draw $u$
+with masses $B_u$, $y$ uniformly, and $z,z'$ independently with the
+old auxiliary law. For $B_u>0$ use the one-bounded function
+\[
+ G_h(x,u,y,z,z')=
+ \frac{w_u(x)}{B_u}F_{h,x}(y+u,z)\overline{F_{h,x}(y,z')}.
+\]
+Omit zero masses and use a zero summand for any missing mass.
+The displayed identity gives the representation \eqref{eq:class}
+for $c_W$.
+
+On a coordinate line in $h$, use for each $x$ the original action
+on both $(y+u,z)$ and $(y,z')$. It fixes their first-coordinate
+difference $u$, and hence defines an action on the new space fixing
+$x,u$. It preserves the auxiliary law because conditional on $u$
+the two original samples have the product law conditioned on that
+difference, an invariant event. The old unshifted factors
+$A(y+u,z)\overline{A(y,z')}$ together with $w_u(x)/B_u$ form the
+new unshifted factor. The corresponding product for $D$ gives the
+shifted factor. This verifies the line condition with new shift
+coefficient zero.
+\end{proof}
+
+The sum in \eqref{eq:masked-spectrum} uses the full squared spectrum.
+Restricting that sum to a prescribed graph would introduce a weight
+depending on $h$ and could destroy the line condition. We next choose
+a single $W$ that retains many points of the prescribed graph and
+controls additive relations in the full weighted spectrum.

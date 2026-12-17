@@ -1,0 +1,202 @@
+\section{Scheduling the reductions}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:abstract}]
+Take $m=\lceil32nR/\epsilon\rceil$ in Section~\ref{sec:packets}.
+Write $g_0$ for $g$ changed to $-1$ on the two deleted sets.
+Their measures are at most $\epsilon/8$ and $\epsilon/16$, so
+\begin{equation}\label{eq:deletecost}
+                   \E g_0\ge \E g-3\epsilon/8.
+\end{equation}
+Use $g_0$ in the score throughout. We work with the resulting
+lists $D$ at all inputs, even at auxiliary points outside the
+current box. An empty list is padded by zero functions.
+
+\paragraph{Stages and rounds.}
+Start with $[p]^n$ at step one, with all sets $C_i$ empty.
+There is just one packet, with all axes free. It includes
+$D(t)$ at the zero offsets. Choose the offsets as specified
+below. Retain every index where this packet is good.
+
+There are $n+1$ stages. At the beginning of \emph{each} stage
+start one task per currently available packet, using it as
+primary. For each packet entry choose one of its original
+records or zero. Substitute the physical coordinates with the
+prescribed offsets on the free axes, and the prescribed
+constants elsewhere. Take the intersection of the domains,
+the union of all the pulled-back nodes, and use a matrix
+selecting the roots. This is a description \eqref{eq:slots}
+by Section~\ref{sec:records}. There are at most
+$(\exp(L_0)+1)^\rho$ choices and at most $\rho L_0$ nodes.
+Thus an initial budget of $2\rho(L_0+1)$ suffices. The
+auxiliary coefficients and the error in \eqref{eq:task}
+are initially zero.
+
+In this stage keep the same $Q$ tasks for $n+1$ rounds of
+Proposition~\ref{prop:round} with $s=n,n-1,\ldots,0$.
+The sets of fixed values only increase. At the end of the
+stage each packet available at its start has an identity in
+terms of auxiliary packets available at its end and an error.
+Every auxiliary packet fixes at least one more coordinate than
+the primary packet. Earlier identities continue to hold on all
+retained points with the same physical arguments. Thus at the
+next stage every packet needed in these identities is among
+the tasks.
+
+\paragraph{Choice of parameters.}
+We give generous simultaneous bounds to exhibit the dependence
+on $n$. Let $d=n+2$, $X_0=2+R+L_0+1/\epsilon$ and choose
+large absolute constants $C_2,C_3$, depending at most on the
+constant in Lemma~\ref{lem:reference}. Put
+\[
+ \begin{array}{llll}
+ a_0=X_0^{d^{C_2}}, & S=a_0^{d^6}, & A=a_0^{d^{13}}, &
+ X=A^{d^5},\\
+ F=X^{C_3d^{20}}, & D_0=F^{n+1},&
+ \gamma=1/a_0, & Q_*=X,\\
+ z=16\log X, & H=\lceil z^2\rceil, & \eta=X^{-16},&
+ \Delta=\lceil A^{20}\rceil .
+ \end{array}
+\]
+We may assume $\log p\ge D_0^{n+4}$ by increasing the absolute
+power in $E$. In particular $E$ can dominate $D_0^{n+4}$
+because $\log D_0^{n+4}/\log X_0$ is polynomial in $d$.
+
+We have $1000(n+1)(1+\log a_0)\le z\le a_0$, $m\le a_0^2$,
+$\ell\le a_0^6$ and $\rho,B_0\le S$.
+Consequently
+\[
+          (1000 n\ell^4/\eta)^n2^{-H}\le\gamma .
+\]
+Indeed the log of the first factor is at most $2nz$, while
+$H\log 2\ge z^2/2$. Fix offsets by averaging
+\eqref{eq:good} so that initially at most $\gamma$ of the
+indices fail.
+
+Within each stage use successive budgets
+$L^{(i)}=S^{4+30i}$, $0\le i\le n+1$. They start above
+$2\rho(L_0+1)$ and end below $A$. With $L=L^{(i)}$ choose
+\begin{equation}\label{eq:cost}
+ J=b_*=\lceil S^5L\rceil,\qquad
+ M=\lceil\exp(S^{20}L)\rceil,\qquad
+ K_{\rm anc}=\lceil\exp(S^{22}L)\rceil,\qquad
+ U=\lceil N^{1/F}\rceil .
+\end{equation}
+These choices make the round budgets independent of the actual
+number of auxiliary coefficients.
+
+\paragraph{Number of packets.}
+Each axis acquires at most $\ell^3+8Jb_*\ell\le\Delta$ new
+fixed values per round. Indeed $J,b_*\le 2 S^5 A$, and
+$S^{10}\ell\le A^2$. Throughout the $(n+1)^2$ rounds,
+even allowing another $n+1$ rounds, we have
+\[
+             (1+(n+2)(n+1)\Delta)^n\le X .
+\]
+This follows by taking logs and using
+$n(21\log A+2\log(n+2)+2)\le d^5\log A$. This proves
+$Q\le X$ and the first inequality in \eqref{eq:menu}.
+The second follows from $Q_*=X$, $J,b_*\le X$,
+$\eta=X^{-16}$ and $1000X^{-11}\le\gamma$.
+
+\paragraph{Description budgets.}
+By $P=\log4+2^n(L+1)$ and $\log X\le S$, the choices
+of $J,b_*$ suffice in Lemma~\ref{lem:growth} and
+\eqref{eq:bridgecount}. Also $B\le S^{14}L$ by
+\eqref{eq:pathcost}. For $s>0$ we have
+\[
+       \log(1/\tau)\le S^3L,\qquad
+       \log(1/\beta_0)\le S^5 L.
+\]
+For the latter use
+$2^{C(n+1)^2}(1+\log 8+2^n(L+1))\le S^5L$ from the
+definition of $S$ with $C_2$ large. Taking logs in
+\eqref{eq:samples}, the right sides are bounded in log by
+$S^{10}L$ and $S^{21}L$, respectively, using
+$\log M\le S^{20}L+1$. The maximum in \eqref{eq:Lnew}
+is at most $S^{30}L=L^{(i+1)}$ since $\log K_{\rm anc}\le S^{22}L+1$.
+These inequalities use the linear dependence on $L$ obtained
+by transporting the entire vector in one description.
+
+\paragraph{Widths.}
+Each round retains at least a fraction $1/F$ of the logarithm
+of the width. Thus all widths, including the final one, have
+logarithm at least
+\[
+                 (\log p)/D_0^{n+1}\ge D_0^3 .
+\]
+For $s>0$, $J_{\rm ref}\le X^{O((n+1)^4)}$ by $Q\le X$,
+$L\le A$ and $\log(8/\sigma)\le S^2L$. Choose $C_3$ so
+$4J_{\rm ref}\le F$. Also $4(8Q\rho+1)\le F$.
+Now $\log N/F\le\log U\le 2\log N/F$ and
+$U\ge\max\{n/\gamma,2\exp B\}$. This gives \eqref{eq:U} or
+\eqref{eq:terminal}, as applicable. The product of step and
+width never increases. In particular the final width $W$ and
+step $v$ satisfy $W\ge p^{1/E}$ and $vW\le p$.
+
+\paragraph{Substitution and score.}
+For an identity completed at width $N_1$, the remaining
+multiplier is at most $N_1/W$. Each error of phase norm at
+most $N_1^{-4}$ at that time therefore has phase norm at most
+$W^{-4}$ at the final step. Beginning with the first packet,
+substitute the identities of successive stages. After $n+1$
+substitutions there are no auxiliary terms left, since each
+substitution strictly reduces the free set, and a packet with
+empty free set has no auxiliary packets. Each substitution
+uses an integer matrix with maximum absolute row sum at most
+$\exp X$. By the triangle inequality, on each final retained
+point every entry of the original packet has phase norm at most
+\[
+             (1+\exp X)^{n+1} W^{-4}\le W^{-2}/R ,
+\]
+as $R(1+\exp X)^{n+1}\le\exp D_0\le W^2$.
+Outside the original deleted sets the maximal dissociated
+sublist at that point has signed span containing every
+original frequency. Thus the desired phase condition holds
+on all retained points off those sets.
+
+Let $h=(n+1)^2$ and put $b_i=2(100n)^{h-i}$, $0\le i\le h$.
+Iterating \eqref{eq:fail} with output penalties $b_i$,
+$i=1,\ldots,h$, gives
+\[
+ \Phi_2(\text{final})\ge
+    \E g_0-\gamma\left(b_0+20\sum_{i=1}^h b_i\right)
+                              \ge\E g_0-\epsilon/4,
+\]
+where we used $\gamma(1000n)^{(n+2)(n+1)}\le\epsilon/4$.
+At an index marked failed the final contribution to the score
+is at most $-1$. At an index in the original deleted sets it
+is also at most $-1$. Everywhere else it is $g$ and the
+phase condition holds. Consequently the mean of $g_{v,W}$
+is at least this score. Together with \eqref{eq:deletecost}
+this proves the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:partition}]
+Use $R=\lceil16mM\rceil$ from Lemma~\ref{lem:gridrank}, with
+$m$ as in Lemma~\ref{lem:smooth}. For each left letter value
+$a$ take the family
+\[
+              c_a(y,\xi)=\widehat{\ind_{\{A_y=a\}}}(\xi).
+\]
+There are at most $e^M$ such families. By \eqref{eq:left}
+each indicator is a product of indicators at binary translates,
+including the zero vertex. This is the admissible example
+of Section~\ref{sec:spectra}. Every frequency in $\Gamma(y)$
+has a witness in one of these families at threshold $e^{-4L}$
+by Lemma~\ref{lem:smooth}. Lemma~\ref{lem:prep} with $b=4L$
+therefore supplies the second hypothesis of
+Theorem~\ref{thm:abstract} with $\epsilon=\alpha$ and
+$L_0\le((2+M)/\alpha)^{(n+2)^{O(1)}}$. The first hypothesis
+is \eqref{eq:gridrank}. Since $R$ is polynomial in $M+1/\alpha$,
+the theorem gives the stated $H_0$ by increasing its absolute
+power.
+
+For $n=0$ take a maximal dissociated subset of size at most $R$
+and $W=\lfloor p^{1/(20(R+1))}\rfloor$. By pigeonholing
+multiples in $W^4$ bins per frequency there is
+$1\le v\le W^{4R}$ with all the corresponding phase norms
+at most $W^{-4}$. Thus $vW\le p$ and all frequencies have
+phase norm at most $RW^{-4}\le W^{-2}$. The prime and width
+conditions follow by the same choice of absolute power.
+This completes the input used in Section~\ref{sec:drop}.
+\end{proof}

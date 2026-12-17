@@ -1,0 +1,65 @@
+\ifdefined\Combined
+\subsection{Colourings and discrepancy}\label{sec:formal}
+\else
+\section{Formal verification}\label{sec:formal}
+\fi
+
+Lean 4 proofs of the main theorems are included.
+The file \texttt{LResults.lean} gives statements using the ordinary
+real logarithm, finite index sets and functions into Boolean or
+finite types. Its theorems in the namespace
+\texttt{Scales.Convolution} are as follows.
+\begin{center}
+\small
+\begin{tabular}{ll}
+\hline
+Conclusion & Declaration\\
+\hline
+Theorem~\ref{thm:colour}, prime cycles for all $r$ &
+     \texttt{colours}\\
+Theorem~\ref{thm:cycle}, cyclic discrepancy &
+     \texttt{discrepancy\_primes}\\
+Theorem~\ref{thm:infinite}, one signing and the inverted bounds &
+     \texttt{integers}\\
+\hline
+\end{tabular}
+\end{center}
+A function on the natural numbers with $f(a\bmod p)=f(a)$
+represents a function on the prime cycle. The two signs are
+encoded by the Boolean values, with true giving $+1$.
+The double-logarithmic lower bound for every forcing length,
+hence also the least such length, is \texttt{Num.lower\_bound}
+in \texttt{LColours.lean}. The prime selected by
+\texttt{Num.all\_colours} has the required avoiding colouring,
+and \texttt{Num.after\_cycle} puts that same prime below every
+forcing length.
+
+The formal estimates start at $u=65536$. For instance
+\texttt{Num.prime\_colours} gives the factor $1-36/j$
+in Theorem~\ref{thm:colour} when $j\ge65536$ and $k\ge K_j$.
+For $K_u\le k\le K_{u+1}$, \texttt{Num.binary\_cycle} gives
+the coefficient $(1-13/u)\cst$ in the lower bound for
+$\log\log p$ and relative discrepancy less than $2^{-u}$.
+The infinite proof uses $\eta_u=2^{-u}$ and quantifies over
+all fixed $c<\cst$ and all fixed $C>C_*$. The additional
+rates in the paragraph after Theorem~\ref{thm:infinite}'s
+proof are consequences in the text.
+
+The code uses the zero-padded finite group already at the
+definition of the tree. It implements lifting by interpolation
+and clearing denominators. It counts successive floors on
+the fibres of the preceding observations, with the integer
+slot statistics as two extra generators. For the sign assignment,
+flips are applied just inside the current block. This keeps
+events outside that block invariant. The proof over finite
+sets of tests then passes to a compact product of Boolean spaces.
+
+The formal proof specializes several intermediate estimates.
+For example, \texttt{Hankel.detect} chooses a scale and proves
+$B^{-3G}\le F\le 2B^{-2}$, which suffices for lifting within
+one bin. Lemma~\ref{low:lem:detect} gives the sharper upper
+bound $2B^{-2G}$. The formal rounded-word count is specialized
+to the grids used here. It rounds $u^7/2$ down in the exponent
+of \eqref{eq:wc} and allows a factor $2^{1000u}$ on $K_{u+1}$
+in the logarithmic test count. The formal probability estimates
+absorb these losses.
