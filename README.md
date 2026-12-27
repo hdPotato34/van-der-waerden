@@ -12,6 +12,8 @@ $$
 \log\log W(r,k)\le k^{128}\log^2(2r).
 $$
 
+> **New upper bound.** The 27 December 2026 preprint [Paired addition defects and van der Waerden numbers](https://github.com/hdPotato34/van-der-waerden-paired-defects) ([PDF](https://github.com/hdPotato34/van-der-waerden-paired-defects/blob/main/paired-defects.pdf)) improves this estimate to $\log\log W(r,k)\ll k^3\log(2k)\log r$. Lean verification of the new bound is pending.
+
 For every $c<\sqrt{8/(27\log 2)}$, for all sufficiently large $k$ and every $r\ge 2$,
 
 $$
